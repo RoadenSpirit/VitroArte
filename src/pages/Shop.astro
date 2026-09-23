@@ -35,13 +35,12 @@ const pinterestAspects = [
       </div>
     </div>
 
-    <!-- Catálogo Layout Estilo Pinterest (CSS Columns Masonry) -->
-    <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6" id="products-grid">
+    <!-- Catálogo Layout Estilo Pinterest (CSS Columns Masonry con márgenes mínimos) -->
+    <div class="columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3" id="products-grid">
       {productos.map((prod, index) => (
         <div class="product-item break-inside-avoid transition-all duration-300" data-category={prod.categoria}>
           <Card
             img={prod.imagen}
-            img_dos={prod.imagen_secundaria}
             tittle={prod.nombre}
             price={prod.precio_usd}
             productId={prod.id}

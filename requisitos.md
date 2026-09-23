@@ -42,9 +42,9 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Desarrollar generación automática de Ticket de Compra (`#VA-XXXX`) desde el Carrito con derivación directa a WhatsApp.
 - [x] Compilación estática de producción verificada (`astro check && astro build` exitoso).
 - [x] Establecer esquema de trabajo del skill Impeccable (`PRODUCT.md`, `DESIGN.md`).
-- [x] Corrección de hover defectuoso en tarjetas de producto (transición suave con zoom `scale-105` y desvanecimiento condicional solo si existe imagen alternativa).
-- [x] Refinamiento de sombras desmedidas y tamaños sobredimensionados (ajustado de `shadow-2xl` y `h-[360px]` rígidos a `shadow-sm`/`shadow-lg` orgánicos con bordes sutiles).
-- [x] Implementación de Layout estilo Pinterest / Masonry (`columns-1 sm:columns-2 lg:columns-3` con `break-inside-avoid` y aspect ratios adaptados) para resaltar lámparas y vitrales en su proporción natural.
+- [x] Corrección y simplificación de Card: se eliminó el swap de imagen, manteniendo únicamente zoom suave (`scale-105`) con protagonismo absoluto a la imagen pura y barra de información ultra-compacta.
+- [x] Reducción armónica de escalas y fuentes exageradas en toda la web (Hero, BannerAbout, Galería, Movieprincipal, index, Shop).
+- [x] Reconfiguración del catálogo estilo Pinterest con densidad mejorada (`columns-2 md:columns-3 lg:columns-4`) y márgenes mínimos (`gap-3`) para un blend visual orgánico y continuo entre fotografías.
 
 ### Fase 4: Microservicio FastAPI (VPS)
 - [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
@@ -67,4 +67,5 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Sistema multimoneda dinámico y carrito con tickets de WhatsApp operativos.
 - [x] Limpieza profunda de anti-patrones de diseño y activos placeholders.
 - [x] Integración formal del flujo de trabajo Impeccable (tokens, producto, detector sin fallos).
-- [x] Reparación de hover, balance de sombras y catálogo estilo Pinterest.
+- [x] Simplificación de cards (imagen pura + hover scale suave) y ajuste de escala global.
+- [x] Catálogo Pinterest de alta densidad con márgenes mínimos para mezclar fotos orgánicamente.

@@ -29,12 +29,11 @@ import productos from "../data/productos.json";
       </div>
 
       <div class="lg:col-span-2">
-        <ul class="grid md:grid-cols-2 grid-cols-1 gap-6">
+        <ul class="grid grid-cols-2 gap-3">
           {productos.slice(0, 2).map((item) => (
             <li>
               <Card
                 img={item.imagen}
-                img_dos={item.imagen_secundaria}
                 tittle={item.nombre}
                 price={item.precio_usd}
                 productId={item.id}

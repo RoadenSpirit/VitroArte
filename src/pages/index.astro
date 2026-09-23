@@ -15,23 +15,22 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
   <Hero />
 
   <!-- Sección de Obras Destacadas en Portada -->
-  <section class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-gray-200">
+  <section class="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-gray-200">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-orange-600 block mb-1">Selección Exclusiva</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-gray-900">Piezas Disponibles</h2>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Selección Exclusiva</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Piezas Disponibles</h2>
       </div>
-      <a href="/Shop" class="mt-4 sm:mt-0 text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 group">
-        <span>Ver Todo el Catálogo</span>
+      <a href="/Shop" class="mt-2 sm:mt-0 text-xs font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group">
+        <span>Ver Catálogo Completo</span>
         <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
       {piezasDestacadas.map((prod) => (
         <Card
           img={prod.imagen}
-          img_dos={prod.imagen_secundaria}
           tittle={prod.nombre}
           price={prod.precio_usd}
           productId={prod.id}
@@ -44,13 +43,13 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
 
   <BannerAbout />
 
-  <!-- Galería de Vitrales y Trabajos Realizados -->
-  <section class="py-16 bg-[#f0f0ee]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center max-w-2xl">
-      <span class="text-xs font-bold uppercase tracking-widest text-orange-600 block mb-1">Portafolio Patrimonial</span>
-      <h2 class="text-3xl sm:text-5xl font-black text-gray-900">Vitrales &amp; Obras del Taller</h2>
-      <p class="mt-3 text-gray-600 text-base leading-relaxed font-light">
-        Muestra de proyectos arquitectónicos emplomados y lámparas confeccionadas para residencias y espacios históricos de Camagüey.
+  <!-- Galería de Vitrales y Trabajos Realizados con márgenes mínimos -->
+  <section class="py-12 bg-[#f0f0ee]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center max-w-xl">
+      <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Portafolio Patrimonial</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Vitrales &amp; Obras del Taller</h2>
+      <p class="mt-2 text-gray-600 text-xs sm:text-sm leading-relaxed font-light">
+        Muestra de proyectos arquitectónicos emplomados y lámparas confeccionadas en Camagüey.
       </p>
     </div>
     <Gallery />
