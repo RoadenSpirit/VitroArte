@@ -5,32 +5,56 @@ import Gallery from "../component/Gallery.astro";
 import Movieprincipal from "../component/Movieprincipal.astro";
 import Contact from "../component/Contact.astro";
 import Hero from "../component/Hero.astro";
+import Card from "../component/Card.astro";
+import productos from "../data/productos.json";
+
+const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
 ---
 
 <Layout>
-  <Hero/>
-  <BannerAbout/>
+  <Hero />
 
-	<div class="py-10 flex items-center min-h-14 justify-center flex-col">
-  <span class="font-extrabold leading-10 tracking-tight  text-[#201515] text-center sm:leading-none text-5xl sm:text-9xl">Galería</span>
-  <p class= "  justify-center align-baseline mt-3 md:text-5xl text-3xl  text-gray-600 text-center md:pt-10 pt-4 md:w-[70%] w-80 "><span class="uppercase font-semibold text-orange-600">Obras y Diseños</span> en iluminación y vitrales elaborados artesanalmente en nuestro taller.</p>
-	</div>
+  <!-- Sección de Obras Destacadas en Portada -->
+  <section class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-gray-200">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600 block mb-1">Selección Exclusiva</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-gray-900">Piezas Disponibles</h2>
+      </div>
+      <a href="/Shop" class="mt-4 sm:mt-0 text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 group">
+        <span>Ver Todo el Catálogo</span>
+        <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+      </a>
+    </div>
 
-  <Gallery/>
-  <Movieprincipal/>
-  <Contact/>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {piezasDestacadas.map((prod) => (
+        <Card
+          img={prod.imagen}
+          img_dos={prod.imagen_secundaria}
+          tittle={prod.nombre}
+          price={prod.precio_usd}
+          productId={prod.id}
+          es_encargo={prod.es_encargo}
+        />
+      ))}
+    </div>
+  </section>
+
+  <BannerAbout />
+
+  <!-- Galería de Vitrales y Trabajos Realizados -->
+  <section class="py-16 bg-[#f0f0ee]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center max-w-2xl">
+      <span class="text-xs font-bold uppercase tracking-widest text-orange-600 block mb-1">Portafolio Patrimonial</span>
+      <h2 class="text-3xl sm:text-5xl font-black text-gray-900">Vitrales &amp; Obras del Taller</h2>
+      <p class="mt-3 text-gray-600 text-base leading-relaxed font-light">
+        Muestra de proyectos arquitectónicos emplomados y lámparas confeccionadas para residencias y espacios históricos de Camagüey.
+      </p>
+    </div>
+    <Gallery />
+  </section>
+
+  <Movieprincipal />
+  <Contact />
 </Layout>
-
-<style>
-  .pan{
-    zoom: 0.75;
-    -moz-transform: scale(0.75);
-    -moz-transform-origin: 0 0;
-  }
-
-	p{
-    letter-spacing: .05em;
-  }
-</style>
-
-

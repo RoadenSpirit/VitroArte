@@ -40,6 +40,12 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Desarrollar Formulario de encargo personalizado de vitrales con canalización formateada a WhatsApp.
 - [x] Desarrollar generación automática de Ticket de Compra (`#VA-XXXX`) desde el Carrito con derivación directa a WhatsApp.
 - [x] Compilación estática de producción verificada (`astro check && astro build` exitoso).
+- [x] Refactorización de diseño siguiendo principios Impeccable:
+  - Eliminación de GIFs e imágenes de prueba externas (`Asets`, `ecemgo`, videos genéricos rotos).
+  - Composición asimétrica editorial en Hero con fotografía real patrimonial del vitral y tarjeta flotante de autor.
+  - Mosaico curado en "Sobre VitroArte" con obras reales del taller.
+  - Header de catálogo sobrio y elegante para iluminación y cristalería.
+  - Sección de piezas destacadas directamente en portada para activación comercial inmediata.
 
 ### Fase 4: Microservicio FastAPI (VPS)
 - [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
@@ -49,7 +55,7 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 
 ### Fase 5: Verificación y Despliegue
 - [ ] Pruebas end-to-end de envío de cotizaciones desde el frontend hacia el microservicio.
-- [ ] Guía paso a paso para vinculación con Hostinger Web Apps vía repositorio Git.
+- [ ] Sincronización continua de cambios a GitHub `RoadenSpirit/VitroArte` y verificación en vivo en Hostinger.
 
 ---
 
@@ -60,3 +66,4 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Creación del archivo base `requisitos.md` respetando la regla innegociable del proyecto.
 - [x] Migración y reutilización de todos los componentes visuales y fotografías originales sin empezar de cero.
 - [x] Sistema multimoneda dinámico y carrito con tickets de WhatsApp operativos.
+- [x] Limpieza profunda de anti-patrones de diseño y activos placeholders.
