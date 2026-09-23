@@ -1,33 +1,37 @@
 ---
 import Layout from "../layout/Layout.astro";
+import Hero from "../component/Hero.astro";
+import ValueProps from "../component/ValueProps.astro";
+import Card from "../component/Card.astro";
 import BannerAbout from "../component/BannerAbout.astro";
+import FeaturedWork from "../component/FeaturedWork.astro";
 import Gallery from "../component/Gallery.astro";
 import Movieprincipal from "../component/Movieprincipal.astro";
 import Contact from "../component/Contact.astro";
-import Hero from "../component/Hero.astro";
-import Card from "../component/Card.astro";
 import productos from "../data/productos.json";
 
+// Solo 3 piezas representativas con tamaño contenido y gran protagonismo a la imagen
 const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
 ---
 
 <Layout>
+  <!-- 1. Hero: Propuesta y llamado de acción centrado -->
   <Hero />
 
-  <!-- Sección de Obras Destacadas en Portada -->
-  <section class="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
+  <!-- 2. Catálogo Destacado Reducido y Equilibrado (3 piezas clave) -->
+  <section class="max-w-5xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-gray-200">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Selección Exclusiva</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Piezas Disponibles</h2>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Catálogo Selecto</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Luminarias de Autor</h2>
       </div>
-      <a href="/Shop" class="mt-2 sm:mt-0 text-xs font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group">
-        <span>Ver Catálogo Completo</span>
+      <a href="/Shop" class="mt-2 sm:mt-0 text-xs font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group transition">
+        <span>Ver Todas las Piezas</span>
         <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
       </a>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
       {piezasDestacadas.map((prod) => (
         <Card
           img={prod.imagen}
@@ -41,20 +45,30 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
     </div>
   </section>
 
+  <!-- 3. Propuesta de Valor: Por qué VitroArte (Pilaress de oficio y calidad) -->
+  <ValueProps />
+
+  <!-- 4. Sobre el Taller y la Tradición -->
   <BannerAbout />
 
-  <!-- Galería de Vitrales y Trabajos Realizados con márgenes mínimos -->
+  <!-- 5. Caso de Éxito / Obra Emblemática Patrimonial -->
+  <FeaturedWork />
+
+  <!-- 6. Muestra de Vitrales y Proyectos en Camagüey -->
   <section class="py-12 bg-[#f0f0ee]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center max-w-xl">
-      <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Portafolio Patrimonial</span>
-      <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Vitrales &amp; Obras del Taller</h2>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
+      <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Archivo Visual</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Vitrales &amp; Obras Realizadas</h2>
       <p class="mt-2 text-gray-600 text-xs sm:text-sm leading-relaxed font-light">
-        Muestra de proyectos arquitectónicos emplomados y lámparas confeccionadas en Camagüey.
+        Selección fotográfica de piezas arquitectónicas y decorativas creadas para residencias y espacios públicos.
       </p>
     </div>
     <Gallery />
   </section>
 
+  <!-- 7. Trayectoria de 14 años -->
   <Movieprincipal />
+
+  <!-- 8. Formulario de Encargos y Contacto -->
   <Contact />
 </Layout>

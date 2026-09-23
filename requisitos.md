@@ -42,9 +42,14 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Desarrollar generación automática de Ticket de Compra (`#VA-XXXX`) desde el Carrito con derivación directa a WhatsApp.
 - [x] Compilación estática de producción verificada (`astro check && astro build` exitoso).
 - [x] Establecer esquema de trabajo del skill Impeccable (`PRODUCT.md`, `DESIGN.md`).
-- [x] Corrección y simplificación de Card: se eliminó el swap de imagen, manteniendo únicamente zoom suave (`scale-105`) con protagonismo absoluto a la imagen pura y barra de información ultra-compacta.
-- [x] Reducción armónica de escalas y fuentes exageradas en toda la web (Hero, BannerAbout, Galería, Movieprincipal, index, Shop).
-- [x] Reconfiguración del catálogo estilo Pinterest con densidad mejorada (`columns-2 md:columns-3 lg:columns-4`) y márgenes mínimos (`gap-3`) para un blend visual orgánico y continuo entre fotografías.
+- [x] Corrección y simplificación de Card (imagen pura con zoom suave `scale-105` y pie ultra-compacto).
+- [x] Catálogo Pinterest de alta densidad con márgenes mínimos (`gap-3`).
+- [x] Rediseño integral de la página de inicio (Landing Page de alto impacto):
+  - Hero centrado con gradiente sutil ámbar, badge animado, tipografía sobria y métricas clave.
+  - Selección de catálogo reducida y armónica (3 piezas clave) con escala controlada.
+  - Nueva sección narrativa `ValueProps.astro` (Propuesta de valor: autor, técnica emplomada y atención personalizada).
+  - Nueva sección `FeaturedWork.astro` con caso de éxito patrimonial (Restaurante 1800 en Plaza San Juan de Dios, Camagüey).
+  - Flujo narrativo editorial continuo: Hero -> Catálogo Selecto -> Propuesta de Valor -> El Taller -> Caso Emblemático -> Archivo Visual -> Trayectoria -> Contacto.
 
 ### Fase 4: Microservicio FastAPI (VPS)
 - [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
@@ -69,3 +74,4 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Integración formal del flujo de trabajo Impeccable (tokens, producto, detector sin fallos).
 - [x] Simplificación de cards (imagen pura + hover scale suave) y ajuste de escala global.
 - [x] Catálogo Pinterest de alta densidad con márgenes mínimos para mezclar fotos orgánicamente.
+- [x] Landing page de alto estándar con storytelling estructurado, centrado estético y casos emblemáticos.

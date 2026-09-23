@@ -1,86 +1,61 @@
 ---
 ---
 
-<section class="relative overflow-hidden py-10 sm:py-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <!-- Columna Texto -->
-      <div class="lg:col-span-7 text-left space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200 text-orange-900 text-[11px] font-bold tracking-widest uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse"></span>
-          Taller de Autor • Camagüey
-        </div>
+<section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+  <!-- Sutil resplandor de fondo ámbar centrado -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-amber-400/10 via-orange-400/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-[1.05]">
-          Luz, Cristal <br>
-          <span class="text-orange-600 font-serif italic font-normal">&amp; Maestría</span>
-        </h1>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Badge de Prestigio con animación de pulso -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-950 text-xs font-bold tracking-widest uppercase mb-6 shadow-2xs hover:scale-105 transition-transform duration-300">
+      <span class="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></span>
+      Taller de Autor • Camagüey, Cuba
+    </div>
 
-        <p class="text-base sm:text-lg text-gray-600 font-light max-w-lg leading-relaxed">
-          Diseño y manufactura artesanal de lámparas contemporáneas, cristalería de autor y vitrales emplomados a medida.
-        </p>
+    <!-- Título Principal Impactante y Proporcionado -->
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-gray-900 tracking-tight leading-[1.08] max-w-4xl mx-auto">
+      La Luz Transformada en <br>
+      <span class="text-orange-600 font-serif italic font-normal">Obra de Arte</span>
+    </h1>
 
-        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <a
-            href="/Shop"
-            class="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition duration-200 text-sm group"
-          >
-            <span>Explorar Colección</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
+    <!-- Párrafo Descriptivo Centrado -->
+    <p class="mt-6 text-base sm:text-lg text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">
+      Diseño y manufactura artesanal de luminarias de autor y vitrales emplomados a medida. Piezas únicas que unen el legado arquitectónico colonial con el interiorismo contemporáneo.
+    </p>
 
-          <a
-            href="/#contactForm"
-            class="inline-flex items-center justify-center bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 font-semibold px-6 py-3 rounded-xl transition duration-200 text-sm shadow-xs"
-          >
-            Encargo de Vitrales
-          </a>
-        </div>
+    <!-- Botones de Acción Centrados -->
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+      <a
+        href="/Shop"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-orange-600 text-white font-bold px-7 py-3 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm group"
+      >
+        <span>Explorar Catálogo</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
 
-        <!-- Indicadores de confianza -->
-        <div class="pt-6 border-t border-gray-200/80 grid grid-cols-3 gap-4 text-left">
-          <div>
-            <span class="block text-xl sm:text-2xl font-black text-gray-900">+14</span>
-            <span class="text-[11px] text-gray-500 font-medium">Años de oficio</span>
-          </div>
-          <div>
-            <span class="block text-xl sm:text-2xl font-black text-gray-900">100%</span>
-            <span class="text-[11px] text-gray-500 font-medium">Hecho a mano</span>
-          </div>
-          <div>
-            <span class="block text-xl sm:text-2xl font-black text-gray-900">Obras</span>
-            <span class="text-[11px] text-gray-500 font-medium">Por encargo</span>
-          </div>
-        </div>
+      <a
+        href="/#contactForm"
+        class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-orange-600 border border-gray-300 hover:border-orange-600 text-orange-950 hover:text-white font-semibold px-7 py-3 rounded-xl transition-all duration-300 text-sm shadow-2xs"
+      >
+        Solicitar Vitral a Medida
+      </a>
+    </div>
+
+    <!-- Métrica de Reputación y Oficio Centrada -->
+    <div class="mt-12 pt-8 border-t border-gray-200/70 max-w-2xl mx-auto grid grid-cols-3 gap-6 text-center">
+      <div class="group">
+        <span class="block text-2xl sm:text-3xl font-black text-gray-900 group-hover:text-orange-600 transition-colors">+14</span>
+        <span class="text-xs text-gray-500 font-medium">Años de Trayectoria</span>
       </div>
-
-      <!-- Columna Visual Composición Real -->
-      <div class="lg:col-span-5 relative">
-        <div class="relative mx-auto max-w-sm lg:max-w-none">
-          <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-md bg-neutral-900 border border-gray-200/80">
-            <img
-              src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
-              alt="Vitral Restaurante 1800 Camagüey"
-              class="w-full h-full object-cover transform hover:scale-105 transition duration-700"
-            />
-          </div>
-
-          <!-- Tarjeta Flotante con Pieza de Catálogo -->
-          <div class="absolute -bottom-4 -left-3 sm:-left-6 bg-white/95 backdrop-blur-md p-3 rounded-xl shadow-md border border-gray-200/80 flex items-center gap-3 max-w-xs">
-            <img
-              src="/assets/legacy/collection/ProdoIMG1.jpg"
-              alt="Lámpara Colonial Ámbar"
-              class="w-12 h-12 rounded-lg object-cover"
-            />
-            <div>
-              <span class="text-[9px] font-bold uppercase tracking-wider text-orange-600 block">Pieza de Autor</span>
-              <h4 class="text-xs font-bold text-gray-900 leading-tight">Lámpara Colonial Ámbar</h4>
-              <span class="text-xs font-semibold text-gray-500">$120 USD</span>
-            </div>
-          </div>
-        </div>
+      <div class="group border-x border-gray-200">
+        <span class="block text-2xl sm:text-3xl font-black text-gray-900 group-hover:text-orange-600 transition-colors">100%</span>
+        <span class="text-xs text-gray-500 font-medium">Oficio Artesanal</span>
+      </div>
+      <div class="group">
+        <span class="block text-2xl sm:text-3xl font-black text-gray-900 group-hover:text-orange-600 transition-colors">Patrimonio</span>
+        <span class="text-xs text-gray-500 font-medium">Obras en Camagüey</span>
       </div>
     </div>
   </div>
