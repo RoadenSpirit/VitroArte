@@ -27,7 +27,7 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {piezasDestacadas.map((prod) => (
         <Card
           img={prod.imagen}
@@ -36,6 +36,7 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
           price={prod.precio_usd}
           productId={prod.id}
           es_encargo={prod.es_encargo}
+          aspectRatio="aspect-[4/5]"
         />
       ))}
     </div>

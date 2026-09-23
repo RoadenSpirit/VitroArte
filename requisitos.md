@@ -41,11 +41,10 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Desarrollar Formulario de encargo personalizado de vitrales con canalización formateada a WhatsApp.
 - [x] Desarrollar generación automática de Ticket de Compra (`#VA-XXXX`) desde el Carrito con derivación directa a WhatsApp.
 - [x] Compilación estática de producción verificada (`astro check && astro build` exitoso).
-- [x] Establecer esquema de trabajo del skill Impeccable:
-  - Generación de `PRODUCT.md` y `DESIGN.md`.
-  - Configuración del detector mecánico de anti-patrones de diseño (`detect.mjs`).
-  - Resolución de anti-patrones de contraste y jerarquía (`gray-on-color`).
-  - Detección mecánica en cero advertencias (`[]`).
+- [x] Establecer esquema de trabajo del skill Impeccable (`PRODUCT.md`, `DESIGN.md`).
+- [x] Corrección de hover defectuoso en tarjetas de producto (transición suave con zoom `scale-105` y desvanecimiento condicional solo si existe imagen alternativa).
+- [x] Refinamiento de sombras desmedidas y tamaños sobredimensionados (ajustado de `shadow-2xl` y `h-[360px]` rígidos a `shadow-sm`/`shadow-lg` orgánicos con bordes sutiles).
+- [x] Implementación de Layout estilo Pinterest / Masonry (`columns-1 sm:columns-2 lg:columns-3` con `break-inside-avoid` y aspect ratios adaptados) para resaltar lámparas y vitrales en su proporción natural.
 
 ### Fase 4: Microservicio FastAPI (VPS)
 - [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
@@ -68,3 +67,4 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Sistema multimoneda dinámico y carrito con tickets de WhatsApp operativos.
 - [x] Limpieza profunda de anti-patrones de diseño y activos placeholders.
 - [x] Integración formal del flujo de trabajo Impeccable (tokens, producto, detector sin fallos).
+- [x] Reparación de hover, balance de sombras y catálogo estilo Pinterest.

@@ -50,11 +50,13 @@ VitroArte evoca la nobleza del trabajo en vidrio templado, cristal texturizado, 
 - **Catálogo Funcional:** Grid responsivo (1 a 3 columnas) con tarjetas de producto bien delimitadas y sin saturación.
 
 ## Elevation & Depth
-- Sombras suaves y difusas (`shadow-md`, `shadow-xl`) que simulan la elevación de objetos físicos sobre una mesa de trabajo.
-- Cero sombras duras artificiales (evitando el estilo neobrutalista que choca con la elegancia del cristal).
+- Sombras contenidas y naturales (`shadow-sm`, `shadow-md`, `shadow-lg` discretos con bordes sutiles `border-gray-200/80`).
+- Se evitan sombras hipertrofiadas (`shadow-2xl`) y alturas fijas forzadas que distorsionan las proporciones del cristal.
 
-## Shapes
-- Radios redondeados suaves (`rounded-2xl` a `rounded-3xl` en contenedores y fichas; `rounded-full` en botones de acción y badges).
+## Shapes & Masonry (Pinterest Grid)
+- Formato responsivo estilo Pinterest con `columns-1 sm:columns-2 lg:columns-3` y `break-inside-avoid`.
+- Adaptación de proporciones orgánicas (`aspect-[3/4]`, `aspect-[4/5]`, `aspect-[1/1]`, `aspect-[4/3]`) respetando la geometría natural de las lámparas colgantes, de mesa y vitrales.
+- Hover suave y contenido (`scale-105`) con desvanecimiento cruzado únicamente cuando existe imagen secundaria real.
 
 ## Components
 - **Barra de Navegación:** Sticky superior con efecto traslúcido (`backdrop-blur-md`), selector dinámico de moneda y acceso directo al Drawer de compra.
