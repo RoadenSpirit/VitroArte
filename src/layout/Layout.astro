@@ -4,7 +4,7 @@ import Footer from "../component/Footer.astro";
 import CartDrawer from "../component/CartDrawer.astro";
 ---
 
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/jpeg" href="/assets/logo/Logo sin letras.jpg" />
@@ -12,13 +12,37 @@ import CartDrawer from "../component/CartDrawer.astro";
 		<meta name="generator" content={Astro.generator} />
 		<title>VitroArte | Iluminación de Autor, Cristalería y Vitrales</title>
 	</head>
-	<body class="bg-[#f7f7f6] text-gray-900 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white">
+	<body class="bg-[#f8f8f7] text-gray-900 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white antialiased overflow-x-hidden">
         <Nav />
         <main class="flex-grow">
           <slot/>
         </main>
         <CartDrawer />
 		<Footer/>
+
+        <!-- Script global para animación fluida de entrada al hacer scroll -->
+        <script>
+          const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.12
+          };
+
+          const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, observerOptions);
+
+          document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+              revealOnScroll.observe(el);
+            });
+          });
+        </script>
 	</body>
 </html>
 
@@ -26,14 +50,33 @@ import CartDrawer from "../component/CartDrawer.astro";
 @font-face {
 	font-family: 'goodnight';
 	src: url('/Fonts/goodnight_london_sans/Goodnight-London-Sans.ttf');
+    font-display: swap;
 }
 
 @font-face {
 	font-family: 'silver';
 	src: url('/Fonts/silver_buttercup/Silver Buttercup.ttf');
+    font-display: swap;
 }
 
 h1, h2, h3, h4 {
 	font-family: 'goodnight', system-ui, sans-serif;
 }
+
+/* Animaciones fluidas optimizadas con GPU */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
 </style>

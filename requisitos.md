@@ -50,6 +50,11 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
   - Nueva sección narrativa `ValueProps.astro` (Propuesta de valor: autor, técnica emplomada y atención personalizada).
   - Nueva sección `FeaturedWork.astro` con caso de éxito patrimonial (Restaurante 1800 en Plaza San Juan de Dios, Camagüey).
   - Flujo narrativo editorial continuo: Hero -> Catálogo Selecto -> Propuesta de Valor -> El Taller -> Caso Emblemático -> Archivo Visual -> Trayectoria -> Contacto.
+- [x] Refinamiento de escalas, proporción y animaciones fluidas:
+  - Eliminación de imágenes gigantes descontextualizadas en toda la web.
+  - Inclusión de tríptico visual de escala moderada en Hero para reflejar variedad de oficio (lámpara ámbar, vitral y flor de loto).
+  - Integración de animaciones fluidas `reveal-on-scroll` vía `IntersectionObserver` con aceleración por hardware.
+  - Reducción general de contenedores a anchos armónicos (`max-w-4xl` y `max-w-5xl`) para una lectura de lujo descansada.
 
 ### Fase 4: Microservicio FastAPI (VPS)
 - [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
@@ -75,3 +80,4 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Simplificación de cards (imagen pura + hover scale suave) y ajuste de escala global.
 - [x] Catálogo Pinterest de alta densidad con márgenes mínimos para mezclar fotos orgánicamente.
 - [x] Landing page de alto estándar con storytelling estructurado, centrado estético y casos emblemáticos.
+- [x] Proporciones refinadas sin imágenes gigantes y animaciones de scroll fluidas.

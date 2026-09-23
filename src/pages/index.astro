@@ -19,19 +19,19 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
   <Hero />
 
   <!-- 2. Catálogo Destacado Reducido y Equilibrado (3 piezas clave) -->
-  <section class="max-w-5xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-gray-200">
+  <section class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8 reveal-on-scroll">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 pb-2.5 border-b border-gray-200">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Catálogo Selecto</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Luminarias de Autor</h2>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Catálogo Selecto</span>
+        <h2 class="text-xl sm:text-2xl font-black text-gray-900">Luminarias de Autor</h2>
       </div>
-      <a href="/Shop" class="mt-2 sm:mt-0 text-xs font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group transition">
+      <a href="/Shop" class="mt-1.5 sm:mt-0 text-[11px] font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group transition">
         <span>Ver Todas las Piezas</span>
         <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
       {piezasDestacadas.map((prod) => (
         <Card
           img={prod.imagen}
@@ -55,12 +55,12 @@ const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
   <FeaturedWork />
 
   <!-- 6. Muestra de Vitrales y Proyectos en Camagüey -->
-  <section class="py-12 bg-[#f0f0ee]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
-      <span class="text-[11px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Archivo Visual</span>
-      <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Vitrales &amp; Obras Realizadas</h2>
-      <p class="mt-2 text-gray-600 text-xs sm:text-sm leading-relaxed font-light">
-        Selección fotográfica de piezas arquitectónicas y decorativas creadas para residencias y espacios públicos.
+  <section class="py-10 sm:py-12 bg-[#f0f0ee] reveal-on-scroll">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 text-center">
+      <span class="text-[10px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Archivo Visual</span>
+      <h2 class="text-xl sm:text-2xl font-black text-gray-900">Vitrales &amp; Obras Realizadas</h2>
+      <p class="mt-1.5 text-gray-600 text-xs leading-relaxed font-light">
+        Selección fotográfica de piezas arquitectónicas y decorativas creadas para residencias y espacios patrimoniales.
       </p>
     </div>
     <Gallery />

@@ -1,27 +1,27 @@
 
-<div class="flex min-h-60 items-center justify-center bg-transparent py-16" id="contactForm">
-  <div class="mx-auto w-full max-w-2xl px-4">
+<div class="flex min-h-60 items-center justify-center bg-transparent py-12 sm:py-16 reveal-on-scroll" id="contactForm">
+  <div class="mx-auto w-full max-w-xl px-4">
     <div class="text-center">
-      <span class="text-orange-600 font-bold uppercase tracking-widest text-sm">Atención Personalizada</span>
-      <h2 class="font-extrabold text-5xl md:text-7xl text-gray-900 mt-2">Encargos de Vitrales y Contacto</h2>
-      <p class="mt-4 text-gray-600 text-lg">
+      <span class="text-orange-600 font-bold uppercase tracking-widest text-[11px] block">Atención Personalizada</span>
+      <h2 class="font-extrabold text-2xl sm:text-3xl text-gray-900 mt-1">Encargos de Vitrales y Contacto</h2>
+      <p class="mt-2 text-gray-600 text-xs sm:text-sm font-light leading-relaxed">
         Escríbenos para solicitar una obra a medida, medidas especiales o coordinar una visita a nuestro taller en Camagüey.
       </p>
     </div>
 
-    <form id="customCommissionForm" class="mt-10 bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-gray-100">
-      <div class="grid gap-6 sm:grid-cols-2">
+    <form id="customCommissionForm" class="mt-8 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-200/70 space-y-4">
+      <div class="grid gap-4 sm:grid-cols-2">
         <div>
-          <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Nombre Completo *</label>
-          <input type="text" id="comm-name" required class="w-full rounded-xl border border-gray-300 p-3 text-sm focus:border-orange-500 focus:outline-none" placeholder="Tu nombre" />
+          <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Nombre Completo *</label>
+          <input type="text" id="comm-name" required class="w-full rounded-lg border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:outline-none" placeholder="Tu nombre" />
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Teléfono / WhatsApp *</label>
-          <input type="tel" id="comm-phone" required class="w-full rounded-xl border border-gray-300 p-3 text-sm focus:border-orange-500 focus:outline-none" placeholder="+53 5xxxxxxx" />
+          <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Teléfono / WhatsApp *</label>
+          <input type="tel" id="comm-phone" required class="w-full rounded-lg border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:outline-none" placeholder="+53 5xxxxxxx" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Tipo de Solicitud</label>
-          <select id="comm-type" class="w-full rounded-xl border border-gray-300 p-3 text-sm focus:border-orange-500 focus:outline-none bg-white">
+          <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Tipo de Solicitud</label>
+          <select id="comm-type" class="w-full rounded-lg border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:outline-none bg-white">
             <option value="Encargo de Vitral a Medida">Encargo de Vitral a Medida</option>
             <option value="Restauración de Pieza">Restauración o Mantenimiento</option>
             <option value="Consulta sobre Lámparas de Catálogo">Consulta sobre Lámparas de Catálogo</option>
@@ -29,14 +29,14 @@
           </select>
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Descripción del Encargo y Medidas Aproximadas *</label>
-          <textarea id="comm-message" required rows="4" class="w-full rounded-xl border border-gray-300 p-3 text-sm focus:border-orange-500 focus:outline-none" placeholder="Indícanos estilo deseado (floral, colonial, abstracto), dimensiones aproximadas y lugar de instalación..."></textarea>
+          <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Detalle del Encargo y Medidas Aproximadas *</label>
+          <textarea id="comm-message" required rows="3" class="w-full rounded-lg border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:outline-none" placeholder="Estilo deseado (floral, colonial, abstracto), dimensiones aproximadas y espacio de instalación..."></textarea>
         </div>
       </div>
 
-      <div class="mt-8 flex flex-col sm:flex-row gap-4">
-        <button type="submit" class="flex-1 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+      <div class="pt-2">
+        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-xl shadow-xs hover:shadow-md transition duration-200 text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.102-.505-1.782-.731-2.915-2.548-3.003-2.666-.089-.117-.723-.96-.723-1.831 0-.87.457-1.298.62-1.474.162-.176.353-.22.47-.22.118 0 .235.001.338.006.107.006.25-.041.391.298.147.354.502 1.223.546 1.312.044.089.073.192.015.309-.059.117-.088.19-.176.293-.088.103-.186.23-.265.31-.089.088-.182.185-.078.363.104.178.462.763.993 1.236.683.608 1.258.796 1.436.885.178.089.281.074.385-.044.103-.118.442-.516.56-.693.118-.177.236-.147.397-.088.162.059 1.029.485 1.206.574.177.089.295.132.338.206.044.074.044.428-.1 1.025z"/>
           </svg>
           <span>Enviar Solicitud a WhatsApp</span>
