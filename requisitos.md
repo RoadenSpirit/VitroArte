@@ -15,6 +15,7 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - **Catálogo de Datos:** `src/data/productos.json` y Markdown (sin sobrecarga de base de datos SQL para el catálogo).
 - **Microservicio Backend (VPS):** FastAPI ultraligero (< 45MB RAM) gestionado por Caddy / Uvicorn.
 - **Canal de Notificaciones:** Integración directa por red local con `baileys-sales-api` (WhatsApp API ya activa en VPS).
+- **Sistema de Diseño (Impeccable):** Documentado con `PRODUCT.md` y `DESIGN.md` con detección automática de anti-patrones y tokens normativos.
 
 ---
 
@@ -40,12 +41,11 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Desarrollar Formulario de encargo personalizado de vitrales con canalización formateada a WhatsApp.
 - [x] Desarrollar generación automática de Ticket de Compra (`#VA-XXXX`) desde el Carrito con derivación directa a WhatsApp.
 - [x] Compilación estática de producción verificada (`astro check && astro build` exitoso).
-- [x] Refactorización de diseño siguiendo principios Impeccable:
-  - Eliminación de GIFs e imágenes de prueba externas (`Asets`, `ecemgo`, videos genéricos rotos).
-  - Composición asimétrica editorial en Hero con fotografía real patrimonial del vitral y tarjeta flotante de autor.
-  - Mosaico curado en "Sobre VitroArte" con obras reales del taller.
-  - Header de catálogo sobrio y elegante para iluminación y cristalería.
-  - Sección de piezas destacadas directamente en portada para activación comercial inmediata.
+- [x] Establecer esquema de trabajo del skill Impeccable:
+  - Generación de `PRODUCT.md` y `DESIGN.md`.
+  - Configuración del detector mecánico de anti-patrones de diseño (`detect.mjs`).
+  - Resolución de anti-patrones de contraste y jerarquía (`gray-on-color`).
+  - Detección mecánica en cero advertencias (`[]`).
 
 ### Fase 4: Microservicio FastAPI (VPS)
 - [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
@@ -67,3 +67,4 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Migración y reutilización de todos los componentes visuales y fotografías originales sin empezar de cero.
 - [x] Sistema multimoneda dinámico y carrito con tickets de WhatsApp operativos.
 - [x] Limpieza profunda de anti-patrones de diseño y activos placeholders.
+- [x] Integración formal del flujo de trabajo Impeccable (tokens, producto, detector sin fallos).
