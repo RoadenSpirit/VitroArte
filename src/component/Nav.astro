@@ -1,0 +1,90 @@
+---
+---
+
+<header class="sticky top-0 z-50 bg-[#f7f7f6]/95 backdrop-blur-md border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo de Autor -->
+      <a href="/" class="flex items-center gap-3 group">
+        <img src="/assets/logo/Logo sin letras.jpg" alt="VitroArte" class="h-12 w-12 rounded-full object-cover shadow-md group-hover:scale-105 transition-transform" />
+        <div class="flex flex-col">
+          <span class="text-2xl font-black tracking-wider text-gray-900 group-hover:text-orange-600 transition-colors">VITROARTE</span>
+          <span class="text-[10px] tracking-widest uppercase font-semibold text-gray-500">Iluminación & Cristalería</span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="/" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase transition">Inicio</a>
+        <a href="/Shop" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase transition">Catálogo</a>
+        <a href="/#about" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase transition">Taller</a>
+        <a href="/#contactForm" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase transition">Encargos</a>
+      </nav>
+
+      <!-- Selector de Moneda y Carrito -->
+      <div class="flex items-center gap-4">
+        <!-- Selector de Moneda -->
+        <select id="currency-select" class="text-xs font-bold uppercase rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-gray-700 shadow-sm focus:border-orange-500 focus:outline-none">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="CUP">CUP ($)</option>
+        </select>
+
+        <!-- Botón del Carrito -->
+        <button id="open-cart-btn" class="relative p-2.5 rounded-full bg-white hover:bg-orange-50 text-gray-800 hover:text-orange-600 shadow-sm border border-gray-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cart-counter" class="absolute -top-1 -right-1 bg-orange-600 text-white text-[11px] font-black rounded-full h-5 w-5 flex items-center justify-center shadow">
+            0
+          </span>
+        </button>
+
+        <!-- Menú Hamburguesa Móvil -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-gray-200 flex flex-col gap-3">
+      <a href="/" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase py-1">Inicio</a>
+      <a href="/Shop" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase py-1">Catálogo</a>
+      <a href="/#about" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase py-1">Taller</a>
+      <a href="/#contactForm" class="text-sm font-bold tracking-widest text-gray-800 hover:text-orange-600 uppercase py-1">Encargos</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { getCart, getSelectedCurrency, setSelectedCurrency } from "../utils/cartStore";
+
+  function updateCounter() {
+    const counter = document.getElementById("cart-counter");
+    if (!counter) return;
+    const cart = getCart();
+    const totalItems = cart.reduce((acc: number, i: any) => acc + i.quantity, 0);
+    counter.textContent = totalItems.toString();
+  }
+
+  const currencySelect = document.getElementById("currency-select") as HTMLSelectElement;
+  if (currencySelect) {
+    currencySelect.value = getSelectedCurrency();
+    currencySelect.addEventListener("change", (e: any) => {
+      setSelectedCurrency(e.target.value);
+    });
+  }
+
+  const mobileBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  mobileBtn?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+  });
+
+  window.addEventListener("cart-updated", updateCounter);
+  document.addEventListener("DOMContentLoaded", updateCounter);
+  updateCounter();
+</script>

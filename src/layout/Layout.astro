@@ -1,0 +1,39 @@
+---
+import Nav from "../component/Nav.astro";
+import Footer from "../component/Footer.astro";
+import CartDrawer from "../component/CartDrawer.astro";
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/jpeg" href="/assets/logo/Logo sin letras.jpg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		<title>VitroArte | Iluminación de Autor, Cristalería y Vitrales</title>
+	</head>
+	<body class="bg-[#f7f7f6] text-gray-900 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white">
+        <Nav />
+        <main class="flex-grow">
+          <slot/>
+        </main>
+        <CartDrawer />
+		<Footer/>
+	</body>
+</html>
+
+<style is:global>
+@font-face {
+	font-family: 'goodnight';
+	src: url('/Fonts/goodnight_london_sans/Goodnight-London-Sans.ttf');
+}
+
+@font-face {
+	font-family: 'silver';
+	src: url('/Fonts/silver_buttercup/Silver Buttercup.ttf');
+}
+
+h1, h2, h3, h4 {
+	font-family: 'goodnight', system-ui, sans-serif;
+}
+</style>

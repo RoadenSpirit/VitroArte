@@ -1,0 +1,69 @@
+---
+interface Props {
+  img: string;
+  img_dos: string;
+  tittle: string;
+  price: number;
+  productId: number;
+  es_encargo?: boolean;
+}
+
+const { img, img_dos, tittle, price, productId, es_encargo = false } = Astro.props;
+---
+
+<div class="group relative flex flex-col overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-md hover:shadow-2xl transition-all duration-300">
+  <a href={`/ProductOverbiew/${productId}`} class="block overflow-hidden relative h-[360px] bg-neutral-100">
+    <img
+      src={img}
+      alt={tittle}
+      class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+    />
+    <img
+      src={img_dos || img}
+      alt={tittle}
+      class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+    />
+
+    {es_encargo ? (
+      <span class="absolute top-4 left-4 bg-orange-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+        Bajo Encargo
+      </span>
+    ) : (
+      <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full uppercase tracking-wider">
+        Pieza Única
+      </span>
+    )}
+  </a>
+
+  <div class="flex flex-1 flex-col p-6 justify-between bg-white">
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors line-clamp-1">
+        <a href={`/ProductOverbiew/${productId}`}>
+          {tittle}
+        </a>
+      </h3>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between pt-3 border-t border-gray-100">
+      <div>
+        {es_encargo ? (
+          <span class="text-sm font-semibold text-orange-600">A Cotizar</span>
+        ) : (
+          <span class="text-2xl font-black text-gray-900 price-tag" data-usd={price}>
+            ${price} <span class="text-xs font-normal text-gray-500">USD</span>
+          </span>
+        )}
+      </div>
+
+      <a
+        href={`/ProductOverbiew/${productId}`}
+        class="inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-orange-600 hover:text-white text-gray-800 p-2.5 transition duration-200"
+        title="Ver Detalles"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

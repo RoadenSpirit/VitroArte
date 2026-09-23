@@ -1,0 +1,36 @@
+---
+const galleryItems = [
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg", title: "Vitral Restaurante 1800" },
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG2.jpg", title: "Vitral Emplomado Colonial" },
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg", title: "Rosetón Policromado" },
+  { img: "/assets/legacy/collection/ProdoIMG1.jpg", title: "Lámpara Colonial Ámbar" },
+  { img: "/assets/legacy/collection/ProdoIMG6.jpg", title: "Lámpara Flor de Loto" },
+  { img: "/assets/legacy/collection/ProdoIMG8.jpg", title: "Farol Colonial Camagüey" },
+  { img: "/assets/legacy/collection/ProdoIMG10.jpg", title: "Lámpara Art Déco" },
+  { img: "/assets/legacy/collection/ProdoIMG20.jpg", title: "Cristalería Grabada" },
+  { img: "/assets/legacy/collection/ProdoIMG25.jpg", title: "Centro Murano Fusing" },
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG7.jpg", title: "Panel Emplomado Floral" },
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG8.jpg", title: "Vitral Contemporáneo" },
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg", title: "Cúpula de Vidrio Emplomado" }
+];
+---
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    {galleryItems.map((item) => (
+      <div class="group relative overflow-hidden rounded-2xl shadow-md aspect-square bg-gray-100">
+        <img
+          loading="lazy"
+          src={item.img}
+          alt={item.title}
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-white text-sm font-semibold tracking-wide drop-shadow">
+            {item.title}
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,164 @@
+---
+import Layout from "../../layout/Layout.astro";
+import productos from "../../data/productos.json";
+
+export async function getStaticPaths() {
+  return productos.map((prod) => ({
+    params: { product: prod.id.toString() },
+    props: { producto: prod }
+  }));
+}
+
+const { producto } = Astro.props;
+---
+
+<Layout>
+  <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <nav class="mb-8 flex text-sm font-medium text-gray-500">
+      <a href="/" class="hover:text-gray-900">Inicio</a>
+      <span class="mx-2">/</span>
+      <a href="/Shop" class="hover:text-gray-900">Catálogo</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-900 font-semibold">{producto.nombre}</span>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-start">
+      <!-- Galería de imágenes -->
+      <div class="flex flex-col-reverse">
+        <div class="mt-6 w-full max-w-2xl mx-auto sm:block">
+          <div class="grid grid-cols-2 gap-4">
+            <img
+              src={producto.imagen}
+              alt={producto.nombre}
+              class="h-28 w-full object-cover rounded-xl cursor-pointer border-2 border-orange-500 thumbnail active"
+              onclick="document.getElementById('main-image').src=this.src"
+            />
+            {producto.imagen_secundaria && (
+              <img
+                src={producto.imagen_secundaria}
+                alt={producto.nombre}
+                class="h-28 w-full object-cover rounded-xl cursor-pointer border-2 border-transparent hover:border-orange-300 thumbnail"
+                onclick="document.getElementById('main-image').src=this.src"
+              />
+            )}
+          </div>
+        </div>
+
+        <div class="w-full aspect-square rounded-3xl overflow-hidden shadow-2xl bg-neutral-100">
+          <img
+            id="main-image"
+            src={producto.imagen}
+            alt={producto.nombre}
+            class="h-full w-full object-cover object-center transition-all duration-300"
+          />
+        </div>
+      </div>
+
+      <!-- Información del Producto -->
+      <div class="mt-10 px-4 sm:px-0 sm:mt-16 lg:mt-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+            {producto.categoria}
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+            {producto.subcategoria}
+          </span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900 mt-4">
+          {producto.nombre}
+        </h1>
+
+        <div class="mt-4">
+          {producto.es_encargo ? (
+            <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200">
+              <span class="text-2xl font-bold text-amber-900">Cotización a Medida</span>
+              <p class="text-sm text-amber-700 mt-1">Esta pieza es una obra de vitral por encargo. Los detalles y dimensiones se ajustan a tu espacio.</p>
+            </div>
+          ) : (
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-black text-gray-900" id="product-price" data-usd={producto.precio_usd}>
+                ${producto.precio_usd}
+              </span>
+              <span class="text-sm font-semibold text-gray-500">USD</span>
+            </div>
+          )}
+        </div>
+
+        <div class="mt-6 border-t border-b border-gray-200 py-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900">Descripción</h3>
+          <p class="mt-3 text-lg text-gray-700 leading-relaxed font-light">
+            {producto.descripcion}
+          </p>
+        </div>
+
+        <!-- Ficha Técnica Artesanal -->
+        <div class="mt-6 space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900">Especificaciones Artesanales</h3>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4 text-sm bg-gray-50 p-6 rounded-2xl">
+            <div>
+              <dt class="font-medium text-gray-500">Técnica:</dt>
+              <dd class="mt-1 font-semibold text-gray-900">{producto.tecnica}</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-gray-500">Dimensiones:</dt>
+              <dd class="mt-1 font-semibold text-gray-900">{producto.dimensiones}</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-gray-500">Tipo de Producto:</dt>
+              <dd class="mt-1 font-semibold text-gray-900">{producto.es_encargo ? "Fabricación por Encargo" : "Pieza de Catálogo Fija"}</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-gray-500">Autenticidad:</dt>
+              <dd class="mt-1 font-semibold text-gray-900">VitroArte Taller de Autor</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Acciones: Carrito o Solicitud de Encargo -->
+        <div class="mt-8 flex gap-4">
+          {producto.es_encargo ? (
+            <a
+              href={`/#contactForm`}
+              class="w-full text-center bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition"
+            >
+              Solicitar Encargo de Vitral
+            </a>
+          ) : (
+            <button
+              id="add-to-cart-btn"
+              data-product={JSON.stringify(producto)}
+              class="w-full flex items-center justify-center gap-3 bg-gray-900 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span>Añadir al Carrito</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { addToCart } from "../../utils/cartStore";
+
+  const addBtn = document.getElementById("add-to-cart-btn");
+  if (addBtn) {
+    addBtn.addEventListener("click", () => {
+      const prodData = JSON.parse(addBtn.getAttribute("data-product") || "{}");
+      addToCart(prodData);
+      
+      const originalHtml = addBtn.innerHTML;
+      addBtn.innerHTML = `<span>✓ Añadido al Carrito</span>`;
+      addBtn.classList.replace("bg-gray-900", "bg-emerald-600");
+
+      setTimeout(() => {
+        addBtn.innerHTML = originalHtml;
+        addBtn.classList.replace("bg-emerald-600", "bg-gray-900");
+      }, 1500);
+    });
+  }
+</script>

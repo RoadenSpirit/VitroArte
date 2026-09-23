@@ -1,0 +1,49 @@
+---
+import Card from "../component/Card.astro";
+import productos from "../data/productos.json";
+---
+
+<section>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+      <div class="grid place-content-center rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-8 shadow-xl text-white">
+        <div class="mx-auto max-w-md text-center lg:text-left">
+          <header>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-100">Destacado de Autor</span>
+            <h2 class="font-extrabold sm:text-5xl text-3xl mt-2">
+              Piezas Seleccionadas
+            </h2>
+
+            <p class="mt-4 text-amber-50 text-base leading-relaxed font-light">
+              Lámparas elaboradas con cristal importado y soldaduras tratadas para una proyección de luz cálida y acogedora.
+            </p>
+          </header>
+
+          <a
+            href="/Shop"
+            class="mt-8 inline-block rounded-full bg-neutral-900 px-8 py-3 text-sm font-bold text-white transition hover:bg-neutral-800 shadow"
+          >
+            <span>Ver Catálogo Completo &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <ul class="grid md:grid-cols-2 grid-cols-1 gap-6">
+          {productos.slice(0, 2).map((item) => (
+            <li>
+              <Card
+                img={item.imagen}
+                img_dos={item.imagen_secundaria}
+                tittle={item.nombre}
+                price={item.precio_usd}
+                productId={item.id}
+                es_encargo={item.es_encargo}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

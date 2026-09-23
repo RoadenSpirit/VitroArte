@@ -1,0 +1,36 @@
+---
+import Layout from "../layout/Layout.astro";
+import BannerAbout from "../component/BannerAbout.astro";
+import Gallery from "../component/Gallery.astro";
+import Movieprincipal from "../component/Movieprincipal.astro";
+import Contact from "../component/Contact.astro";
+import Hero from "../component/Hero.astro";
+---
+
+<Layout>
+  <Hero/>
+  <BannerAbout/>
+
+	<div class="py-10 flex items-center min-h-14 justify-center flex-col">
+  <span class="font-extrabold leading-10 tracking-tight  text-[#201515] text-center sm:leading-none text-5xl sm:text-9xl">Galería</span>
+  <p class= "  justify-center align-baseline mt-3 md:text-5xl text-3xl  text-gray-600 text-center md:pt-10 pt-4 md:w-[70%] w-80 "><span class="uppercase font-semibold text-orange-600">Obras y Diseños</span> en iluminación y vitrales elaborados artesanalmente en nuestro taller.</p>
+	</div>
+
+  <Gallery/>
+  <Movieprincipal/>
+  <Contact/>
+</Layout>
+
+<style>
+  .pan{
+    zoom: 0.75;
+    -moz-transform: scale(0.75);
+    -moz-transform-origin: 0 0;
+  }
+
+	p{
+    letter-spacing: .05em;
+  }
+</style>
+
+

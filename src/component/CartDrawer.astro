@@ -1,0 +1,213 @@
+---
+---
+
+<div id="cart-drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity">
+  <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+    <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+      <!-- Header del Carrito -->
+      <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <h2 class="text-xl font-black text-gray-900">Tu Solicitud de Compra</h2>
+        </div>
+        <button id="close-cart-btn" class="text-gray-400 hover:text-gray-700 p-2">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista de Ítems -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cart-items-container">
+        <!-- Render dinámico desde cartStore -->
+      </div>
+
+      <!-- Checkout / Generador de Ticket -->
+      <div class="p-6 bg-gray-50 border-t border-gray-200 space-y-4">
+        <div class="flex items-center justify-between text-base font-bold text-gray-900">
+          <span>Total Estimado:</span>
+          <span id="cart-total-price" class="text-2xl font-black text-orange-600">$0 USD</span>
+        </div>
+
+        <!-- Formulario Rápido de Contacto del Cliente -->
+        <div class="space-y-3 pt-2">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-gray-600">Nombre completo</label>
+            <input type="text" id="order-customer-name" placeholder="Tu nombre" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-gray-600">Teléfono / WhatsApp</label>
+            <input type="tel" id="order-customer-phone" placeholder="+53 5xxxxxxx" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <button id="generate-ticket-btn" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-4 rounded-xl text-center shadow-lg transition flex items-center justify-center gap-2">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.102-.505-1.782-.731-2.915-2.548-3.003-2.666-.089-.117-.723-.96-.723-1.831 0-.87.457-1.298.62-1.474.162-.176.353-.22.47-.22.118 0 .235.001.338.006.107.006.25-.041.391.298.147.354.502 1.223.546 1.312.044.089.073.192.015.309-.059.117-.088.19-.176.293-.088.103-.186.23-.265.31-.089.088-.182.185-.078.363.104.178.462.763.993 1.236.683.608 1.258.796 1.436.885.178.089.281.074.385-.044.103-.118.442-.516.56-.693.118-.177.236-.147.397-.088.162.059 1.029.485 1.206.574.177.089.295.132.338.206.044.074.044.428-.1 1.025z"/>
+          </svg>
+          <span>Generar Ticket de Compra</span>
+        </button>
+
+        <p class="text-[11px] text-gray-500 text-center">
+          Se generará tu ticket oficial y podrás coordinar pago y entrega directamente en WhatsApp.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getCart, removeFromCart, updateCartQuantity, clearCart, formatPrice, getSelectedCurrency } from "../utils/cartStore";
+
+  const backdrop = document.getElementById("cart-drawer-backdrop");
+  const openBtn = document.getElementById("open-cart-btn");
+  const closeBtn = document.getElementById("close-cart-btn");
+  const container = document.getElementById("cart-items-container");
+  const totalPriceEl = document.getElementById("cart-total-price");
+  const ticketBtn = document.getElementById("generate-ticket-btn");
+
+  function openCart() {
+    renderCart();
+    backdrop?.classList.remove("hidden");
+  }
+
+  function closeCart() {
+    backdrop?.classList.add("hidden");
+  }
+
+  openBtn?.addEventListener("click", openCart);
+  closeBtn?.addEventListener("click", closeCart);
+  backdrop?.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeCart();
+  });
+
+  function renderCart() {
+    if (!container || !totalPriceEl) return;
+    const cart = getCart();
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="text-center py-12 text-gray-400">
+          <svg class="h-12 w-12 mx-auto mb-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <p class="font-semibold text-gray-600">Tu carrito está vacío</p>
+          <p class="text-sm mt-1">Explora nuestro catálogo y añade piezas de autor.</p>
+        </div>
+      `;
+      totalPriceEl.textContent = formatPrice(0);
+      return;
+    }
+
+    let totalUsd = 0;
+    container.innerHTML = cart.map((item: any) => {
+      totalUsd += item.precio_usd * item.quantity;
+      return `
+        <div class="flex items-center gap-4 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+          <img src="${item.imagen}" class="h-16 w-16 object-cover rounded-xl" alt="${item.nombre}" />
+          <div class="flex-1">
+            <h4 class="font-bold text-gray-900 text-sm">${item.nombre}</h4>
+            <span class="text-xs text-orange-600 font-semibold">${formatPrice(item.precio_usd)} c/u</span>
+            <div class="flex items-center gap-2 mt-2">
+              <button class="qty-btn h-6 w-6 rounded bg-white border border-gray-300 font-bold text-xs" data-id="${item.id}" data-delta="-1">-</button>
+              <span class="text-xs font-bold">${item.quantity}</span>
+              <button class="qty-btn h-6 w-6 rounded bg-white border border-gray-300 font-bold text-xs" data-id="${item.id}" data-delta="1">+</button>
+            </div>
+          </div>
+          <button class="remove-btn text-gray-400 hover:text-red-500 p-1" data-id="${item.id}">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    totalPriceEl.textContent = formatPrice(totalUsd);
+
+    // Eventos de cantidad y borrado
+    container.querySelectorAll(".qty-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = parseInt(btn.getAttribute("data-id") || "0");
+        const delta = parseInt(btn.getAttribute("data-delta") || "0");
+        const item = cart.find((i: any) => i.id === id);
+        if (item) {
+          updateCartQuantity(id, item.quantity + delta);
+          renderCart();
+        }
+      });
+    });
+
+    container.querySelectorAll(".remove-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = parseInt(btn.getAttribute("data-id") || "0");
+        removeFromCart(id);
+        renderCart();
+      });
+    });
+  }
+
+  // Generación de Ticket y canalización a WhatsApp / Microservicio
+  ticketBtn?.addEventListener("click", async () => {
+    const cart = getCart();
+    if (cart.length === 0) {
+      alert("Añade al menos un producto al carrito antes de generar tu ticket.");
+      return;
+    }
+
+    const nameInput = document.getElementById("order-customer-name") as HTMLInputElement;
+    const phoneInput = document.getElementById("order-customer-phone") as HTMLInputElement;
+    const nombre = nameInput?.value.trim() || "Cliente Web";
+    const telefono = phoneInput?.value.trim() || "No especificado";
+
+    const ticketCode = "VA-" + Math.floor(1000 + Math.random() * 9000);
+    const curr = getSelectedCurrency();
+
+    let itemsText = cart.map((i: any) => `• ${i.nombre} (x${i.quantity}) - ${formatPrice(i.precio_usd * i.quantity, curr)}`).join("\n");
+    let totalUsd = cart.reduce((sum: number, i: any) => sum + (i.precio_usd * i.quantity), 0);
+    let totalFormatted = formatPrice(totalUsd, curr);
+
+    const ticketPayload = {
+      ticket: ticketCode,
+      cliente: nombre,
+      telefono: telefono,
+      moneda: curr,
+      total: totalFormatted,
+      items: cart
+    };
+
+    // Intentar registrar ticket en el microservicio FastAPI local/remoto
+    try {
+      await fetch('/api/tickets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ticketPayload)
+      });
+    } catch (e) {
+      console.warn("Microservicio no contactado aún, procediendo con WhatsApp directo:", e);
+    }
+
+    // Armar mensaje para WhatsApp
+    const whatsappMsg = encodeURIComponent(
+      `🏛️ *NUEVO TICKET VITROARTE: ${ticketCode}*\n\n` +
+      `👤 *Cliente:* ${nombre}\n` +
+      `📞 *Contacto:* ${telefono}\n\n` +
+      `📦 *Detalle del Pedido:*\n${itemsText}\n\n` +
+      `💰 *Total:* ${totalFormatted}\n\n` +
+      `Hola, he generado este ticket desde la tienda VitroArte para coordinar la entrega y el pago.`
+    );
+
+    // Número de atención del taller
+    const whatsappUrl = `https://wa.me/?text=${whatsappMsg}`;
+
+    clearCart();
+    renderCart();
+    closeCart();
+
+    window.open(whatsappUrl, '_blank');
+  });
+
+  window.addEventListener("currency-changed", renderCart);
+</script>
