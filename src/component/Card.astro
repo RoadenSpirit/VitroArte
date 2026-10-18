@@ -13,7 +13,7 @@ const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect
 ---
 
 <div class="group relative flex flex-col overflow-hidden rounded-xl bg-white border border-gray-200/60 shadow-xs hover:shadow-md transition-all duration-300">
-  <a href={`/ProductOverbiew/${productId}`} class={`block overflow-hidden relative w-full ${aspectRatio} bg-neutral-100`}>
+  <a href={`/producto/${productId}`} class={`block overflow-hidden relative w-full ${aspectRatio} bg-neutral-100`}>
     <img
       src={img}
       alt={tittle}
@@ -37,7 +37,7 @@ const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect
   <div class="p-2.5 sm:p-3 bg-white flex items-center justify-between gap-2 border-t border-gray-100">
     <div class="min-w-0 flex-1">
       <h3 class="text-xs sm:text-sm font-semibold text-gray-900 group-hover:text-orange-600 transition-colors truncate">
-        <a href={`/ProductOverbiew/${productId}`} title={tittle}>
+        <a href={`/producto/${productId}`} title={tittle}>
           {tittle}
         </a>
       </h3>
@@ -47,9 +47,18 @@ const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect
       {es_encargo ? (
         <span class="text-[11px] font-bold text-orange-600">A Cotizar</span>
       ) : (
-        <span class="text-xs sm:text-sm font-black text-gray-900 price-tag" data-usd={price}>
-          ${price} <span class="text-[10px] font-normal text-gray-500">USD</span>
-        </span>
+        <>
+          <span class="text-xs sm:text-sm font-black text-gray-900 price-tag" data-usd={price}>
+            ${price} <span class="text-[10px] font-normal text-gray-500">USD</span>
+          </span>
+          <button 
+            type="button" 
+            class="mt-1 w-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs py-1 px-2 rounded hover:shadow-xs transition duration-200"
+            onclick={`(window as any).openQuickPurchaseModal(${productId}, '${tittle}', ${price}, '${img}')`}
+          >
+            Haz tuya esta pieza
+          </button>
+        </>
       )}
     </div>
   </div>

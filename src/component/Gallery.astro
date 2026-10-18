@@ -1,32 +1,27 @@
 ---
+// Selección fotográfica curada de vitrales arquitectónicos sin repetir piezas de lámparas del catálogo
 const galleryItems = [
-  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg", title: "Vitral Restaurante 1800" },
   { img: "/assets/legacy/carousel/Vitral_arreglado/IMG2.jpg", title: "Vitral Emplomado Colonial" },
   { img: "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg", title: "Rosetón Policromado" },
-  { img: "/assets/legacy/collection/ProdoIMG1.jpg", title: "Lámpara Colonial Ámbar" },
-  { img: "/assets/legacy/collection/ProdoIMG6.jpg", title: "Lámpara Flor de Loto" },
-  { img: "/assets/legacy/collection/ProdoIMG8.jpg", title: "Farol Colonial Camagüey" },
-  { img: "/assets/legacy/collection/ProdoIMG10.jpg", title: "Lámpara Art Déco" },
-  { img: "/assets/legacy/collection/ProdoIMG20.jpg", title: "Cristalería Grabada" },
-  { img: "/assets/legacy/collection/ProdoIMG25.jpg", title: "Centro Murano Fusing" },
   { img: "/assets/legacy/carousel/Vitral_arreglado/IMG7.jpg", title: "Panel Emplomado Floral" },
   { img: "/assets/legacy/carousel/Vitral_arreglado/IMG8.jpg", title: "Vitral Contemporáneo" },
-  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg", title: "Cúpula de Vidrio Emplomado" }
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg", title: "Cúpula de Vidrio Emplomado" },
+  { img: "/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg", title: "Medio Punto Restaurante 1800" }
 ];
 ---
 
-<div class="max-w-7xl mx-auto px-4 py-4">
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
+<div class="max-w-4xl mx-auto px-4 py-4">
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
     {galleryItems.map((item) => (
-      <div class="group relative overflow-hidden rounded-xl aspect-square bg-gray-100 shadow-2xs hover:shadow-md transition duration-300">
+      <div class="group relative overflow-hidden rounded-xl aspect-[4/3] bg-gray-100 shadow-2xs hover:shadow-md transition duration-300">
         <img
           loading="lazy"
           src={item.img}
           alt={item.title}
           class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2 sm:p-2.5">
-          <span class="text-white text-[11px] sm:text-xs font-medium tracking-wide drop-shadow line-clamp-1">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+          <span class="text-white text-[11px] font-medium tracking-wide drop-shadow line-clamp-1">
             {item.title}
           </span>
         </div>

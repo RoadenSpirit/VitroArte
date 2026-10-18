@@ -1,0 +1,147 @@
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden" id="modal-backdrop">
+  <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto">
+      <!-- Header -->
+      <div class="p-5 border-b border-gray-200 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <svg class="h-5 w-5 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <h3 class="text-lg font-bold text-gray-900">Adquisición Directa • VitroArte</h3>
+        </div>
+        <button id="close-modal-btn" class="text-gray-400 hover:text-gray-600">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenido Principal -->
+      <div class="p-5 space-y-4">
+        <!-- Producto Seleccionado -->
+        <div class="flex items-start gap-3">
+          <img id="modal-product-img" src="" alt="" class="w-20 h-20 object-cover rounded-lg border border-gray-200" />
+          <div>
+            <h4 id="modal-product-name" class="font-bold text-gray-900 text-sm"></h4>
+            <div class="flex items-center gap-1 mt-1">
+              <span id="modal-product-price" class="text-sm font-black text-gray-900"></span>
+              <span class="text-xs text-gray-500">USD</span>
+            </div>
+            <span class="text-[11px] font-medium text-gray-600">Pieza única terminada en taller</span>
+          </div>
+        </div>
+
+        <!-- Formulario de Contacto -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tu Nombre Completo *</label>
+            <input type="text" id="modal-customer-name" required class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="Nombre y apellidos" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tu Teléfono / WhatsApp *</label>
+            <input type="tel" id="modal-customer-phone" required class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="+53 5xxxxxxx / +1 809xxxxxxx" />
+          </div>
+        </div>
+
+        <!-- Botón de Acción -->
+        <button id="modal-submit-btn" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-xl shadow-xs hover:shadow-md transition duration-200 text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.102-.505-1.782-.731-2.915-2.548-3.003-2.666-.089-.117-.723-.96-.723-1.831 0-.87.457-1.298.62-1.474.162-.176.353-.22.47-.22.118 0 .235.001.338.006.107.006.25-.041.391.298.147.354.502 1.223.546 1.312.044.089.073.192.015.309-.059.117-.088.19-.176.293-.088.103-.186.23-.265.31-.089.088-.182.185-.078.363.104.178.462.763.993 1.236.683.608 1.258.796 1.436.885.178.089.281.074.385-.044.103-.118.442-.516.56-.693.118-.177.236-.147.397-.088.162.059 1.029.485 1.206.574.177.089.295.132.338.206.044.074.044.428-.1 1.025z"/>
+          </svg>
+          <span>Contactar por WhatsApp y Reservar Pieza</span>
+        </button>
+
+        <!-- Información de Seguridad -->
+        <div class="text-[11px] text-gray-500 text-center">
+          <p>🔒 Emisión de Ticket Oficial #VA-XXXX y atención directa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Estado del modal
+  const modalState = {
+    productId: null as number | null,
+    productName: null as string | null,
+    productPrice: null as number | null,
+    productImg: null as string | null
+  };
+
+  // Elementos del DOM
+  const backdrop = document.getElementById('modal-backdrop');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const submitBtn = document.getElementById('modal-submit-btn');
+  const productImgEl = document.getElementById('modal-product-img') as HTMLImageElement | null;
+  const productNameEl = document.getElementById('modal-product-name');
+  const productPriceEl = document.getElementById('modal-product-price');
+  const customerNameEl = document.getElementById('modal-customer-name') as HTMLInputElement | null;
+  const customerPhoneEl = document.getElementById('modal-customer-phone') as HTMLInputElement | null;
+
+  // Funciones de control
+  function openModal(productId: number, productName: string, productPrice: number, productImg: string) {
+    modalState.productId = productId;
+    modalState.productName = productName;
+    modalState.productPrice = productPrice;
+    modalState.productImg = productImg;
+
+    // Actualizar UI
+    if (productImgEl) productImgEl.src = productImg;
+    if (productImgEl) productImgEl.alt = productName;
+    if (productNameEl) productNameEl.textContent = productName;
+    if (productPriceEl) productPriceEl.textContent = productPrice.toString();
+
+    // Limpiar formulario
+    if (customerNameEl) customerNameEl.value = '';
+    if (customerPhoneEl) customerPhoneEl.value = '';
+
+    // Mostrar modal
+    if (backdrop) backdrop.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    if (backdrop) backdrop.classList.add('hidden');
+  }
+
+  // Eventos
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  if (submitBtn) submitBtn.addEventListener('click', () => {
+    if (!customerNameEl || !customerPhoneEl) return;
+
+    const name = customerNameEl.value.trim();
+    const phone = customerPhoneEl.value.trim();
+
+    if (!name || !phone) {
+      alert('Por favor completa todos los campos obligatorios');
+      return;
+    }
+
+    // Generar código de ticket
+    const ticketCode = `VA-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    // Construir mensaje para WhatsApp
+    const message = encodeURIComponent(
+      `🏛️ *SOLICITUD DE COMPRA DIRECTA - VITROARTE*\n` +
+      `🎫 *Ticket:* ${ticketCode}\n\n` +
+      `📦 *Pieza Solicitada:* ${modalState.productName}\n` +
+      `💰 *Precio:* $${modalState.productPrice} USD\n\n` +
+      `👤 *Cliente:* ${name}\n` +
+      `📞 *Teléfono:* ${phone}\n\n` +
+      `_Hola, deseo adquirir esta pieza única disponible en taller. ¿Podemos coordinar pago y entrega?_`
+    );
+
+    // Abrir WhatsApp
+    window.open(`https://wa.me/5354095400?text=${message}`, '_blank');
+
+    // Cerrar modal
+    closeModal();
+  });
+
+  // Exponer función global para abrir el modal desde otras partes del código
+  (window as any).openQuickPurchaseModal = openModal;
+</script>

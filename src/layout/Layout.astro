@@ -2,6 +2,7 @@
 import Nav from "../component/Nav.astro";
 import Footer from "../component/Footer.astro";
 import CartDrawer from "../component/CartDrawer.astro";
+import ModalCompraRapida from "../component/ModalCompraRapida.astro";
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -10,15 +11,18 @@ import CartDrawer from "../component/CartDrawer.astro";
 		<link rel="icon" type="image/jpeg" href="/assets/logo/Logo sin letras.jpg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preload" href="/Fonts/goodnight_london_sans/Goodnight-London-Sans.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="/Fonts/silver_buttercup/Silver Buttercup.ttf" as="font" type="font/ttf" crossorigin />
 		<title>VitroArte | Iluminación de Autor, Cristalería y Vitrales</title>
 	</head>
-	<body class="bg-[#f8f8f7] text-gray-900 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white antialiased overflow-x-hidden">
+    <body class="bg-[#f8f8f7] text-gray-900 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white antialiased overflow-x-hidden">
         <Nav />
         <main class="flex-grow">
           <slot/>
         </main>
         <CartDrawer />
-		<Footer/>
+        <Footer/>
+        <ModalCompraRapida />
 
         <!-- Script global para animación fluida de entrada al hacer scroll -->
         <script>

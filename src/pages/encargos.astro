@@ -1,0 +1,127 @@
+---
+import Layout from "../layout/Layout.astro";
+---
+
+<Layout>
+  <div class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Encabezado de Autor -->
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="text-orange-600 font-bold uppercase tracking-widest text-[11px] block">Servicios de Autor &amp; Arquitectura</span>
+      <h1 class="font-extrabold text-3xl sm:text-4xl text-gray-900 mt-2">
+        Encargos y Proyectos a Medida
+      </h1>
+      <p class="mt-3 text-sm text-gray-600 font-light leading-relaxed">
+        Diseñamos vitrales emplomados, luminarias monumentales y cristalería arquitectónica para residencias, espacios patrimoniales, hoteles y restaurantes.
+      </p>
+    </div>
+
+    <!-- Guía del Proceso de Encargo (Paso a Paso) -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-gray-200/70 shadow-xs space-y-2">
+        <span class="text-orange-600 font-black text-xl font-serif">01</span>
+        <h3 class="font-bold text-gray-900 text-sm">Concepto &amp; Dimensiones</h3>
+        <p class="text-xs text-gray-600 leading-relaxed font-light">
+          Analizamos las medidas de tu vano o espacio, la incidencia de la luz solar y el estilo estético deseado (colonial, floral, geométrico o moderno).
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-gray-200/70 shadow-xs space-y-2">
+        <span class="text-orange-600 font-black text-xl font-serif">02</span>
+        <h3 class="font-bold text-gray-900 text-sm">Boceto &amp; Selección de Vidrios</h3>
+        <p class="text-xs text-gray-600 leading-relaxed font-light">
+          Definimos el trazado de cañuelas de plomo o cinta de cobre y seleccionamos la paleta de vidrios texturizados, catedral y opalescentes.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-gray-200/70 shadow-xs space-y-2">
+        <span class="text-orange-600 font-black text-xl font-serif">03</span>
+        <h3 class="font-bold text-gray-900 text-sm">Manufactura &amp; Embalaje</h3>
+        <p class="text-xs text-gray-600 leading-relaxed font-light">
+          Corte manual, ensamble con soldadura de estaño pulida y preparación para transporte seguro o instalación en destino.
+        </p>
+      </div>
+    </div>
+
+    <!-- Formulario Especializado de Solicitud -->
+    <div class="mt-14 bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-gray-200/70">
+      <div class="border-b border-gray-100 pb-4 mb-6">
+        <h2 class="text-lg font-bold text-gray-900">Formulario de Solicitud de Proyecto</h2>
+        <p class="text-xs text-gray-500 font-light mt-1">Completa los datos técnicos preliminares para preparar tu presupuesto formal.</p>
+      </div>
+
+      <form id="encargoForm" class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Nombre Completo *</label>
+            <input type="text" id="enc-name" required class="w-full rounded-xl border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="Tu nombre o empresa" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Teléfono / WhatsApp *</label>
+            <input type="tel" id="enc-phone" required class="w-full rounded-xl border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="+53 5xxxxxxx / +1 809xxxxxxx" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Ubicación / País</label>
+            <input type="text" id="enc-location" class="w-full rounded-xl border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="Camagüey, La Habana, Santo Domingo..." />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Tipo de Proyecto</label>
+            <select id="enc-type" class="w-full rounded-xl border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition">
+              <option value="Vitral Arquitectónico Emplomado">Vitral Arquitectónico Emplomado</option>
+              <option value="Luminaria Monumental a Medida">Luminaria Monumental a Medida</option>
+              <option value="Restauración de Vitral Antiguo">Restauración de Vitral Antiguo</option>
+              <option value="Mamparas o Separadores de Vidrio">Mamparas o Separadores de Vidrio</option>
+              <option value="Cristalería Artística Exclusiva">Cristalería Artística Exclusiva</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Medidas Aproximadas (Ancho x Alto en cm o metros)</label>
+            <input type="text" id="enc-dimensions" class="w-full rounded-xl border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="Ejemplo: 120 cm ancho x 85 cm alto" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Detalles del Concepto y Espacio *</label>
+            <textarea id="enc-message" required rows="4" class="w-full rounded-xl border border-gray-300 p-2.5 text-xs focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition" placeholder="Describe el espacio (ventana exterior, puerta, lucernario, techo), colores deseados y si cuentas con fotos o planos..."></textarea>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-xs hover:shadow-md transition duration-200 text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.102-.505-1.782-.731-2.915-2.548-3.003-2.666-.089-.117-.723-.96-.723-1.831 0-.87.457-1.298.62-1.474.162-.176.353-.22.47-.22.118 0 .235.001.338.006.107.006.25-.041.391.298.147.354.502 1.223.546 1.312.044.089.073.192.015.309-.059.117-.088.19-.176.293-.088.103-.186.23-.265.31-.089.088-.182.185-.078.363.104.178.462.763.993 1.236.683.608 1.258.796 1.436.885.178.089.281.074.385-.044.103-.118.442-.516.56-.693.118-.177.236-.147.397-.088.162.059 1.029.485 1.206.574.177.089.295.132.338.206.044.074.044.428-.1 1.025z"/>
+            </svg>
+            <span>Enviar Solicitud a WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('encargoForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('enc-name') as HTMLInputElement)?.value;
+    const phone = (document.getElementById('enc-phone') as HTMLInputElement)?.value;
+    const location = (document.getElementById('enc-location') as HTMLInputElement)?.value;
+    const type = (document.getElementById('enc-type') as HTMLSelectElement)?.value;
+    const dims = (document.getElementById('enc-dimensions') as HTMLInputElement)?.value;
+    const msg = (document.getElementById('enc-message') as HTMLTextAreaElement)?.value;
+
+    const text = encodeURIComponent(
+      `🏛️ *SOLICITUD DE PROYECTO / ENCARGO - VITROARTE*\n\n` +
+      `👤 *Cliente:* ${name}\n` +
+      `📞 *Teléfono:* ${phone}\n` +
+      `📍 *Ubicación:* ${location || 'No especificada'}\n` +
+      `🎨 *Tipo de Obra:* ${type}\n` +
+      `📏 *Medidas:* ${dims || 'A coordinar'}\n\n` +
+      `📝 *Detalles del Proyecto:*\n${msg}\n\n` +
+      `_Enviado desde vitroarte.com/encargos_`
+    );
+
+    window.open(`https://wa.me/5354095400?text=${text}`, '_blank');
+  });
+</script>
