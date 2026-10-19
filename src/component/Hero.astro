@@ -1,243 +1,179 @@
 ---
 ---
 
-<section id="hero-cinematic" class="relative overflow-hidden min-h-screen w-full flex flex-col justify-between bg-[#fbf9f5] select-none text-neutral-900 pt-28 sm:pt-32 pb-8">
+<section id="hero-atelier" class="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-between bg-[#FAF8F5] text-neutral-900 select-none overflow-hidden pt-24 sm:pt-28 pb-8">
   
   <!-- =========================================================
-       CAPA 0: ARQUITECTURA DE FONDO & BAÑO DE LUZ CENITAL
+       CAPA 0: ATMÓSFERA DE LUZ SOLAR & CRISTAL TEXTURIZADO
        ========================================================= -->
-  <div class="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-    <!-- Foco Reflector Cenital Dorado (Luz de Techo de Galería) -->
-    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[1100px] h-[750px] bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.22)_0%,rgba(245,158,11,0.08)_45%,transparent_70%)] blur-3xl pointer-events-none"></div>
+  <div class="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+    <!-- Baño de sol cálido diagonal (ventana alta de taller) -->
+    <div class="absolute -top-40 right-0 w-[65vw] h-[85vh] bg-[radial-gradient(ellipse_at_top_right,rgba(251,191,36,0.18)_0%,rgba(245,158,11,0.06)_50%,transparent_75%)] blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-[45vw] h-[55vh] bg-[radial-gradient(ellipse_at_bottom_left,rgba(217,119,6,0.08)_0%,transparent_70%)] blur-2xl"></div>
 
-    <!-- Haces de Refracción Angular (Luz de Tarde en Ventana de Taller) -->
-    <div class="absolute top-0 right-0 w-[55vw] h-full bg-gradient-to-l from-amber-100/40 via-amber-50/15 to-transparent pointer-events-none"></div>
-
-    <!-- Trama sutil de retícula de diseño de vitral en plomo -->
-    <div class="absolute inset-0 opacity-[0.025] bg-[radial-gradient(#92400e_1.5px,transparent_1.5px)] [background-size:32px_32px]"></div>
+    <!-- Trama sutil de textura de lino / lienzo arquitectónico -->
+    <div class="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#78350f_1px,transparent_1px)] [background-size:24px_24px]"></div>
   </div>
 
   <!-- =========================================================
-       ESCENA MONUMENTAL: FULL-BLEED EDITORIAL (COMPOSICIÓN DE ARTE)
+       CUERPO PRINCIPAL: TRÍPTICO DE AUTOR (EXHIBICIÓN EDITORIAL)
        ========================================================= -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex items-center my-auto relative z-10">
-    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-      <!-- COLUMNA IZQUIERDA (7 cols): Manifiesto y Dirección de Arte -->
-      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        
-        <!-- Badge de Prestigio & Técnica -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-amber-300/50 shadow-xs text-amber-900 text-[10px] sm:text-[11px] font-bold tracking-[0.25em] uppercase">
-          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.9)]"></span>
-          Taller de Autor • Camagüey
-        </div>
-
-        <!-- Titular Monumental Esculpido -->
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-neutral-900 tracking-tight leading-[1.03]">
-          Donde el Fuego <br class="hidden sm:inline">
-          <span class="relative inline-block font-serif italic font-normal text-amber-600 tracking-normal drop-shadow-[0_4px_24px_rgba(245,158,11,0.3)]">
-            se Hace Cristal
-          </span>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex flex-col justify-center my-auto relative z-10">
+    
+    <!-- ENCABEZADO EDITORIAL ASIMÉTRICO (Letras Monumentales de Autor) -->
+    <div class="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-12 border-b border-neutral-300/60 pb-6">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-neutral-900 tracking-tight leading-[0.98]">
+          La Luz Forjada <br>
+          <span class="font-serif italic font-normal text-amber-700">en Cristal y Plomo</span>
         </h1>
+      </div>
 
-        <!-- Párrafo Editorial de Gran Calado -->
-        <p class="text-sm sm:text-base text-gray-700 font-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
-          Forjamos lámparas exclusivas y vitrales arquitectónicos emplomados con técnicas centenarias. Cada pieza está concebida para habitar tu espacio y modular la luz natural y artificial con carácter irrepetible.
+      <div class="lg:max-w-md text-left lg:text-right space-y-3">
+        <p class="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+          Taller de iluminación de autor y vitrales emplomados en Camagüey. Uniendo técnicas coloniales centenarias con conceptos arquitectónicos de vanguardia.
         </p>
-
-        <!-- CTAs Principales con Halos Dorados -->
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-          <a
-            href="/catalogo"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-neutral-950 hover:bg-amber-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-[0_8px_25px_-5px_rgba(245,158,11,0.4)] hover:shadow-[0_12px_32px_-4px_rgba(245,158,11,0.6)] transition-all duration-300 text-xs uppercase tracking-widest group"
-          >
-            <span>Explorar Manufacturas</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+        <div class="flex items-center lg:justify-end gap-3 text-xs font-semibold uppercase tracking-widest text-neutral-800">
+          <a href="/catalogo" class="hover:text-amber-700 transition flex items-center gap-1 group">
+            <span>Explorar Catálogo</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
           </a>
-
-          <a
-            href="/encargos"
-            class="w-full sm:w-auto inline-flex items-center justify-center bg-white/90 hover:bg-amber-50 border border-amber-300/60 hover:border-amber-400 text-amber-950 font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 text-xs uppercase tracking-widest shadow-xs"
-          >
-            Proyectos a Medida
+          <span class="text-neutral-300">/</span>
+          <a href="/encargos" class="hover:text-amber-700 transition">
+            Encargos a Medida
           </a>
-        </div>
-
-        <!-- Credenciales Numéricas -->
-        <div class="pt-6 border-t border-amber-200/60 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
-          <div>
-            <span class="block text-xl sm:text-2xl font-black text-neutral-900">+14</span>
-            <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Años de Taller</span>
-          </div>
-          <div class="border-x border-amber-200/60 px-4">
-            <span class="block text-xl sm:text-2xl font-black text-neutral-900">100%</span>
-            <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Estaño & Plomo</span>
-          </div>
-          <div>
-            <span class="block text-xl sm:text-2xl font-black text-amber-600">Autor</span>
-            <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Camagüey</span>
-          </div>
         </div>
       </div>
+    </div>
 
-      <!-- COLUMNA DERECHA (5 cols): ESCULTURA DE VITRAL MONUMENTAL -->
-      <div class="lg:col-span-5 flex justify-center items-center relative">
-        
-        <!-- ESCENARIO ESCULTÓRICO: El vitral se levanta con arco de medio punto colonial -->
-        <div id="monument-sculpture" class="relative w-full max-w-[340px] sm:max-w-[400px] aspect-[10/14] group perspective-1000">
+    <!-- EL TRÍPTICO DE AUTOR: 3 ARTEFACTOS VIVOS EN ESCALA ESCULTÓRICA -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+      
+      <!-- PANEL 1: Lámpara de Mesa Escultórica (4 cols) -->
+      <div class="md:col-span-4 group relative rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-amber-300/80 transition-all duration-500 flex flex-col justify-between">
+        <div class="relative w-full aspect-[4/5] overflow-hidden bg-neutral-100">
+          <img
+            src="/assets/legacy/collection/ProdoIMG1.jpg"
+            alt="Lámpara Colonial de Taller"
+            class="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
           
-          <!-- Halo Radiante de Fuego Interior (Efecto Lámpara Encendida) -->
-          <div class="absolute -inset-6 bg-gradient-to-t from-amber-500/35 via-orange-400/25 to-yellow-200/20 rounded-[48px] blur-3xl opacity-80 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none animate-pulse"></div>
-
-          <!-- Sombra de Oclusión de Contacto Realista Proyectada en el Piso -->
-          <div class="absolute -bottom-8 left-8 right-8 h-10 bg-amber-950/25 rounded-full blur-xl transform transition-transform duration-500 group-hover:scale-105"></div>
-
-          <!-- Estructura Escultórica: Marco de Fundición con Arco Superior Colonial -->
-          <div class="relative w-full h-full rounded-t-[140px] sm:rounded-t-[160px] rounded-b-3xl overflow-hidden border-4 border-amber-900/80 shadow-[0_30px_70px_-15px_rgba(180,83,9,0.35)] bg-neutral-900 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-            
-            <!-- Fotografía Monumental de la Obra en Exposición Perfecta -->
-            <img
-              src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
-              alt="Vitral Monumental de Medio Punto - VitroArte"
-              class="w-full h-full object-cover object-center filter brightness-[1.03] contrast-[1.12] transition-transform duration-700 group-hover:scale-105"
-              loading="eager"
-              fetchpriority="high"
-            />
-
-            <!-- Lámina de Brillo y Refracción Óptica de Cristal Pulido -->
-            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent pointer-events-none mix-blend-overlay"></div>
-
-            <!-- Destello de Arista Pulida (Lens Flare Diurno) -->
-            <div class="hero-lens-flare absolute inset-0 pointer-events-none"></div>
-
-            <!-- Cartela Flotante de la Pieza Integrada en el Vitral -->
-            <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#fcfbf9]/95 backdrop-blur-md border border-amber-200/80 shadow-md flex items-center justify-between">
-              <div>
-                <span class="text-[9px] font-bold uppercase tracking-widest text-amber-700 block">Obra de Patrimonio Real</span>
-                <h3 class="text-xs sm:text-sm font-black text-neutral-900 leading-tight">Vitral de Medio Punto</h3>
-                <span class="text-[10px] text-gray-500 font-light block">Plaza San Juan de Dios, Camagüey</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-2xs">
-                Exhibición
-              </span>
-            </div>
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-white/90 text-neutral-900 shadow-xs backdrop-blur-xs">
+              Luminaria
+            </span>
           </div>
 
-          <!-- Sello de Autenticidad en Cera Flotante -->
-          <div class="absolute -top-3 -right-3 w-12 h-12 rounded-full bg-amber-500 border-2 border-white shadow-lg flex items-center justify-center text-white text-[11px] font-black tracking-widest uppercase transform rotate-12 pointer-events-none">
-            VA
+          <div class="absolute bottom-3 left-3 right-3 text-white">
+            <span class="text-[9px] uppercase tracking-widest text-amber-300 block font-bold">Oficio de Taller</span>
+            <h3 class="text-sm sm:text-base font-bold leading-tight drop-shadow-xs">Lámpara Colonial de Mesa</h3>
           </div>
         </div>
+
+        <div class="p-4 bg-white flex items-center justify-between border-t border-neutral-100">
+          <span class="text-xs text-neutral-500 font-light">Soldadura de estaño pulida</span>
+          <a href="/catalogo" class="text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider">
+            Ver Pieza &rarr;
+          </a>
+        </div>
       </div>
+
+      <!-- PANEL 2: El Vitral Monumental de Medio Punto (PROTAGONISTA CENTRAL - 5 cols) -->
+      <div class="md:col-span-5 group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-md hover:shadow-2xl hover:border-amber-400/90 transition-all duration-500 flex flex-col justify-between">
+        <div class="relative w-full aspect-[4/5] sm:aspect-[4/5] overflow-hidden">
+          <img
+            src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
+            alt="Vitral Restaurante 1800 - Camagüey"
+            class="w-full h-full object-cover object-center filter brightness-[1.04] contrast-[1.1] group-hover:scale-105 transition-transform duration-700 ease-out"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <!-- Halo cálido que simula luz retroproyectada -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-amber-500 text-amber-950 shadow-xs">
+              Obra Monumental
+            </span>
+            <span class="px-2 py-1 rounded-md text-[9px] font-medium tracking-wider bg-black/60 text-white backdrop-blur-xs">
+              1.60 × 0.90 m
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 text-white space-y-1">
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold block">Intervención Patrimonial</span>
+            <h2 class="text-lg sm:text-xl font-black leading-tight drop-shadow-md">Vitral Restaurante 1800</h2>
+            <p class="text-xs text-neutral-300 font-light line-clamp-2">
+              Cañuela de plomo forjada y vidrio catedral de alta refracción en la Plaza San Juan de Dios.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 bg-neutral-950 flex items-center justify-between border-t border-neutral-800 text-white">
+          <span class="text-xs text-neutral-400 font-light">Plaza San Juan de Dios</span>
+          <a href="/encargos" class="text-xs font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+            Cotizar Vitral &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Cristalería Fina de Autor (3 cols) -->
+      <div class="md:col-span-3 group relative rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-amber-300/80 transition-all duration-500 flex flex-col justify-between">
+        <div class="relative w-full aspect-[4/5] overflow-hidden bg-neutral-100">
+          <img
+            src="/assets/legacy/collection/ProdoIMG3.jpg"
+            alt="Lámpara Flor de Loto - VitroArte"
+            class="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-white/90 text-neutral-900 shadow-xs backdrop-blur-xs">
+              Diseño de Autor
+            </span>
+          </div>
+
+          <div class="absolute bottom-3 left-3 right-3 text-white">
+            <span class="text-[9px] uppercase tracking-widest text-amber-300 block font-bold">Pieza Única</span>
+            <h3 class="text-sm sm:text-base font-bold leading-tight drop-shadow-xs">Flor de Loto Tiffany</h3>
+          </div>
+        </div>
+
+        <div class="p-4 bg-white flex items-center justify-between border-t border-neutral-100">
+          <span class="text-xs text-neutral-500 font-light">Vidrio opalescente</span>
+          <a href="/catalogo" class="text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider">
+            Ver Pieza &rarr;
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
 
   <!-- =========================================================
-       PIE DE ESCENA: LOS TRES PILARES NARRATIVOS VIVOS
+       PIE DE ESCENA: FIRMA DE AUTOR Y COMPROMISO DE MATERIA
        ========================================================= -->
-  <div class="relative z-20 border-t border-amber-200/60 bg-white/70 backdrop-blur-md py-4 sm:py-5 mt-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-      
-      <div class="flex items-start gap-3.5">
-        <span class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300/60 flex items-center justify-center text-amber-800 font-black text-xs shrink-0 shadow-2xs">
-          01
-        </span>
-        <div>
-          <h4 class="text-xs sm:text-sm font-bold text-neutral-900">El Trazo del Fuego</h4>
-          <p class="text-[11px] text-gray-600 font-light leading-snug">Soldadura de estaño pulida y cañuela de plomo forjada pieza a pieza.</p>
-        </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-6 pt-4 border-t border-neutral-200/70">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
+      <div>
+        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Técnica</span>
+        <span class="text-xs sm:text-sm font-bold text-neutral-900">Emplomado & Tiffany</span>
       </div>
-
-      <div class="flex items-start gap-3.5 sm:border-x sm:border-amber-200/60 sm:px-6">
-        <span class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300/60 flex items-center justify-center text-amber-800 font-black text-xs shrink-0 shadow-2xs">
-          02
-        </span>
-        <div>
-          <h4 class="text-xs sm:text-sm font-bold text-neutral-900">La Memoria del Cristal</h4>
-          <p class="text-[11px] text-gray-600 font-light leading-snug">Texturas catedral y opalescentes que proyectan sombras irrepetibles.</p>
-        </div>
+      <div>
+        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Materia Prima</span>
+        <span class="text-xs sm:text-sm font-bold text-neutral-900">Cristal Catedral & Opalescente</span>
       </div>
-
-      <div class="flex items-start gap-3.5">
-        <span class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300/60 flex items-center justify-center text-amber-800 font-black text-xs shrink-0 shadow-2xs">
-          03
-        </span>
-        <div>
-          <h4 class="text-xs sm:text-sm font-bold text-neutral-900">Oficio de Taller</h4>
-          <p class="text-[11px] text-gray-600 font-light leading-snug">Obras concebidas para transformar espacios por generaciones.</p>
-        </div>
+      <div>
+        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Estructura</span>
+        <span class="text-xs sm:text-sm font-bold text-neutral-900">Cañuela de Plomo & Estaño</span>
+      </div>
+      <div>
+        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Taller</span>
+        <span class="text-xs sm:text-sm font-bold text-neutral-900">Camagüey, Cuba (+14 Años)</span>
       </div>
     </div>
   </div>
 </section>
-
-<style>
-  /* DESTELLO ANAMÓRFICO EN LA ARISTA DE CRISTAL */
-  .hero-lens-flare {
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0) 30%,
-      rgba(255, 255, 255, 0.75) 50%,
-      rgba(251, 191, 36, 0.85) 53%,
-      rgba(255, 255, 255, 0) 70%,
-      transparent 100%
-    );
-    transform: rotate(-35deg) translateY(-140%);
-    animation: flare-sweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    mix-blend-mode: overlay;
-  }
-
-  @keyframes flare-sweep {
-    0%, 60% {
-      transform: rotate(-35deg) translateY(-150%);
-      opacity: 0;
-    }
-    68% {
-      opacity: 1;
-    }
-    82% {
-      transform: rotate(-35deg) translateY(150%);
-      opacity: 1;
-    }
-    83%, 100% {
-      transform: rotate(-35deg) translateY(150%);
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-lens-flare {
-      animation: none;
-      display: none;
-    }
-  }
-</style>
-
-<script>
-  // MICRO-INTERACCIÓN DE INCLINACIÓN 3D ESCULTÓRICA SUAVE
-  const monument = document.getElementById("monument-sculpture");
-  if (monument && window.innerWidth >= 1024) {
-    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-    
-    window.addEventListener("mousemove", (e) => {
-      const halfW = window.innerWidth / 2;
-      const halfH = window.innerHeight / 2;
-      targetX = (e.clientX - halfW) / halfW;
-      targetY = (e.clientY - halfH) / halfH;
-    }, { passive: true });
-
-    function animateMonument() {
-      currentX += (targetX - currentX) * 0.05;
-      currentY += (targetY - currentY) * 0.05;
-
-      if (monument) {
-        monument.style.transform = `rotateY(${currentX * 10}deg) rotateX(${-currentY * 8}deg)`;
-      }
-      requestAnimationFrame(animateMonument);
-    }
-    animateMonument();
-  }
-</script>

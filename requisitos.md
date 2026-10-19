@@ -34,6 +34,12 @@ VitroArte es una marca de diseño y manufactura artística de iluminación, cris
 - [x] Redactar las fichas técnicas artesanales y textos de autor para cada pieza fija y de vitral.
 
 ### Fase 3: Frontend Astro + Tailwind (Hostinger)
+- [x] Rediseño editorial Hero de autor (Tríptico Escultórico de Gran Calado):
+  - Encabezado asimétrico sin etiquetas banales ("La Luz Forjada en Cristal y Plomo").
+  - Tríptico de exhibición física en grid 12 columnas: Lámpara Colonial de Mesa (4 cols), Vitral Monumental 1800 en Plaza San Juan de Dios (5 cols protagonista) y Flor de Loto Tiffany (3 cols).
+  - Eliminación de placeholders, cajitas flotantes genéricas y sombras artificiales.
+  - Firma de taller y especificación técnica de materiales en la base (Técnica, Materia Prima, Estructura, Taller).
+  - Verificación limpia sin anti-patrones con detector mecánico Impeccable (`detect.mjs`).
 - [x] Inicializar la estructura limpia rescatando y modernizando los componentes visuales existentes (`Hero`, `BannerAbout`, `Gallery`, `Movieprincipal`, `Card`, `Best`, `Nav`, `Footer`).
 - [x] Desarrollar Layout principal con selector de moneda (USD/EUR/CUP) y Drawer lateral del carrito interactivo.
 - [x] Desarrollar Catálogo interactivo (`/Shop`) con filtrado por categoría (Todos, Lámparas, Cristalería, Vitrales).
