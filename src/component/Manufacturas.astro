@@ -1,0 +1,34 @@
+---
+import Card from "./Card.astro";
+import productos from "../data/productos.json";
+
+// Filtrar productos destacados para mostrar en la sección (o las 3 primeras piezas si no tienen flag)
+const productosDestacados = productos.filter((p: any) => p.destacado || (!p.es_encargo && p.id <= 3));
+---
+
+<section class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8 reveal-on-scroll">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-3 border-b border-gray-200">
+    <div>
+      <span class="text-[10px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Piezas Listas Para Entrega</span>
+      <h2 class="text-xl sm:text-2xl font-black text-gray-900">Manufacturas Disponibles</h2>
+      <p class="mt-1 text-xs text-gray-600 font-light">Unidades únicas ya terminadas en taller, disponibles para compra inmediata.</p>
+    </div>
+    <a href="/catalogo" class="mt-2 sm:mt-0 text-[11px] font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group transition">
+      <span>Ver Todas las Piezas</span>
+      <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+    {productosDestacados.map((prod) => (
+      <Card
+        img={prod.imagen}
+        tittle={prod.nombre}
+        price={prod.precio_usd}
+        productId={prod.id}
+        es_encargo={prod.es_encargo}
+        aspectRatio="aspect-[4/5]"
+      />
+    ))}
+  </div>
+</section>

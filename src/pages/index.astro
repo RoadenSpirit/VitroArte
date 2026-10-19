@@ -2,90 +2,32 @@
 import Layout from "../layout/Layout.astro";
 import Hero from "../component/Hero.astro";
 import ValueProps from "../component/ValueProps.astro";
-import Card from "../component/Card.astro";
-import BannerAbout from "../component/BannerAbout.astro";
-import FeaturedWork from "../component/FeaturedWork.astro";
-import Gallery from "../component/Gallery.astro";
+import Manufacturas from "../component/Manufacturas.astro";
+import CarruselPatrimonio from "../component/CarruselPatrimonio.astro";
+import ServiciosTaller from "../component/ServiciosTaller.astro";
 import Movieprincipal from "../component/Movieprincipal.astro";
-import productos from "../data/productos.json";
-
-// Solo 3 piezas representativas con tamaño contenido y gran protagonismo a la imagen
-const piezasDestacadas = productos.filter(p => !p.es_encargo).slice(0, 3);
+import ConversionFinal from "../component/ConversionFinal.astro";
 ---
 
 <Layout>
-  <!-- 1. Hero: Propuesta y llamado de acción centrado -->
+  <!-- 1. Hero Fullscreen + Banner Continuo "Vitral de Colón" -->
   <Hero />
 
-  <!-- 2. Catálogo Destacado Reducido y Equilibrado (3 piezas clave) -->
-  <section class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8 reveal-on-scroll">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 pb-2.5 border-b border-gray-200">
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Catálogo Selecto</span>
-        <h2 class="text-xl sm:text-2xl font-black text-gray-900">Luminarias de Autor</h2>
-      </div>
-      <a href="/catalogo" class="mt-1.5 sm:mt-0 text-[11px] font-bold uppercase tracking-wider text-orange-600 hover:text-orange-700 flex items-center gap-1 group transition">
-        <span>Ver Todas las Piezas</span>
-        <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
-      {piezasDestacadas.map((prod) => (
-        <Card
-          img={prod.imagen}
-          tittle={prod.nombre}
-          price={prod.precio_usd}
-          productId={prod.id}
-          es_encargo={prod.es_encargo}
-          aspectRatio="aspect-[4/5]"
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- 3. Propuesta de Valor: Por qué VitroArte (Pilaress de oficio y calidad) -->
+  <!-- 2. Propuesta de Valor: Por qué VitroArte (Manufactura, Iluminación, Estilo) -->
   <ValueProps />
 
-  <!-- 4. Sobre el Taller y la Tradición -->
-  <BannerAbout />
+  <!-- 3. Manufacturas Disponibles (Unidades únicas terminadas con compra rápida) -->
+  <Manufacturas />
 
-  <!-- 5. Caso de Éxito / Obra Emblemática Patrimonial -->
-  <FeaturedWork />
+  <!-- 4. Espacio Monumental & Arquitectura (Carrusel Infinito Unificado) -->
+  <CarruselPatrimonio />
 
-  <!-- 6. Muestra de Vitrales y Proyectos en Camagüey -->
-  <section class="py-10 sm:py-12 bg-[#f0f0ee] reveal-on-scroll">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 text-center">
-      <span class="text-[10px] font-bold uppercase tracking-widest text-orange-600 block mb-0.5">Archivo Visual</span>
-      <h2 class="text-xl sm:text-2xl font-black text-gray-900">Vitrales &amp; Obras Arquitectónicas</h2>
-      <p class="mt-1.5 text-gray-600 text-xs leading-relaxed font-light">
-        Selección fotográfica de piezas creadas para residencias y espacios patrimoniales.
-      </p>
-    </div>
-    <Gallery />
-  </section>
+  <!-- 5. Capacidades de Taller: Lo que podemos hacer para tu espacio -->
+  <ServiciosTaller />
 
-  <!-- 7. Trayectoria de 14 años -->
+  <!-- 6. Maestría de más de 14 años en Camagüey -->
   <Movieprincipal />
 
-  <!-- 8. Bloque de Cierre hacia Encargos -->
-  <section class="py-14 sm:py-16 bg-white border-t border-gray-100 reveal-on-scroll">
-    <div class="max-w-3xl mx-auto px-4 text-center space-y-4">
-      <span class="text-orange-600 font-bold uppercase tracking-widest text-[11px] block">Atención Personalizada</span>
-      <h2 class="font-extrabold text-2xl sm:text-3xl text-gray-900">
-        ¿Deseas una Obra o Proyecto Exclusivo?
-      </h2>
-      <p class="text-xs sm:text-sm text-gray-600 font-light max-w-xl mx-auto leading-relaxed">
-        Realizamos visitas a obra en Camagüey y coordinamos encargos personalizados para cualquier destino en Cuba o el Caribe.
-      </p>
-      <div class="pt-2">
-        <a
-          href="/encargos"
-          class="inline-block bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-xs hover:shadow-md transition text-xs uppercase tracking-wider"
-        >
-          Iniciar Solicitud de Encargo &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- 7. Sección Final de Conversión (Doble Tarjeta: Catálogo vs Encargos) -->
+  <ConversionFinal />
 </Layout>

@@ -1,7 +1,7 @@
 ---
 ---
 
-<section class="relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20">
+<section class="relative overflow-hidden min-h-screen">
   <!-- Sutil aura lumínica ambarina de fondo -->
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-gradient-to-tr from-amber-300/10 via-orange-400/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
 
@@ -43,34 +43,6 @@
       </a>
     </div>
 
-    <!-- Muestra Visual Compacta y Armónica en el Hero (Tres detalles de escala controlada) -->
-    <div class="mt-10 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xl mx-auto">
-      <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xs border border-gray-200/70 bg-neutral-100 group">
-        <img
-          src="/assets/legacy/collection/ProdoIMG1.jpg"
-          alt="Lámpara Colonial Ámbar"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
-      </div>
-      <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xs border border-gray-200/70 bg-neutral-100 group -translate-y-2">
-        <img
-          src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
-          alt="Vitral Restaurante 1800"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
-      </div>
-      <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xs border border-gray-200/70 bg-neutral-100 group">
-        <img
-          src="/assets/legacy/collection/ProdoIMG6.jpg"
-          alt="Lámpara Flor de Loto"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
-      </div>
-    </div>
-
     <!-- Métrica de Reputación y Oficio Centrada -->
     <div class="mt-10 pt-6 border-t border-gray-200/70 max-w-lg mx-auto grid grid-cols-3 gap-4 text-center">
       <div>
@@ -84,6 +56,22 @@
       <div>
         <span class="block text-xl sm:text-2xl font-black text-gray-900">Patrimonio</span>
         <span class="text-[10px] sm:text-xs text-gray-500 font-medium">Camagüey, Cuba</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Listón Continuo de Vitral de Colón -->
+  <div class="relative w-full left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mt-10">
+    <div class="relative h-48 sm:h-64 md:h-80 overflow-hidden">
+      <img
+        src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
+        alt="Vitral de Colón"
+        class="w-full h-full object-cover object-center"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-center">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-wider">Vitral de Colón</h2>
       </div>
     </div>
   </div>

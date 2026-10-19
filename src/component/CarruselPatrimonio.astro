@@ -1,0 +1,110 @@
+---
+// Carrusel infinito con obra real del Restaurante 1800 + 4 prototipos
+const obras = [
+  {
+    id: 1,
+    titulo: "Vitral Restaurante 1800",
+    lugar: "Plaza San Juan de Dios, Camagüey",
+    tipo: "Obra Patrimonial Real",
+    imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg",
+    descripcion: "Vitral de medio punto estilo colonial de 1.60 x 0.90 m emplomado para el Restaurante 1800."
+  },
+  {
+    id: 2,
+    titulo: "Lucernario Central Emplomado",
+    lugar: "Residencia Colonial Particular",
+    tipo: "Proyecto Arquitectónico",
+    imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg",
+    descripcion: "Cúpula y lucernario de vidrio emplomado para captación y baño cenital de luz natural."
+  },
+  {
+    id: 3,
+    titulo: "Rosetón Policromado Catedral",
+    lugar: "Espacio de Interés Histórico",
+    tipo: "Obra de Autor",
+    imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg",
+    descripcion: "Composición radial concéntrica con vidrios catedral de alta refracción lumínica."
+  },
+  {
+    id: 4,
+    titulo: "Mampara Geométrica de División",
+    lugar: "Restaurante Contemporáneo",
+    tipo: "Diseño a Medida",
+    imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG8.jpg",
+    descripcion: "Separador de ambientes acústico y visual que preserva el flujo de luz natural."
+  },
+  {
+    id: 5,
+    titulo: "Panel Emplomado Floral",
+    lugar: "Residencia Colonial",
+    tipo: "Restauración y Recreación",
+    imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG7.jpg",
+    descripcion: "Diseño floral artesanal con cañuelas de plomo y vidrios opalescentes texturizados."
+  }
+];
+---
+
+<section class="py-14 sm:py-20 bg-[#161616] text-white overflow-hidden relative">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center reveal-on-scroll">
+    <span class="text-orange-500 font-bold uppercase tracking-widest text-[11px] block mb-1">Solvencia Técnica &amp; Patrimonio</span>
+    <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+      Obras Arquitectónicas &amp; Intervenciones
+    </h2>
+    <p class="mt-2 text-xs sm:text-sm text-gray-400 font-light max-w-xl mx-auto leading-relaxed">
+      Nuestra experiencia técnica nos permite ejecutar obras monumentales y vitrales arquitectónicos de alta complejidad para espacios históricos y modernos.
+    </p>
+  </div>
+
+  <!-- Carrusel Cíclico Horizontal -->
+  <div class="relative w-full overflow-hidden">
+    <div class="flex gap-4 animate-carousel whitespace-nowrap">
+      {/* Duplicamos el array para lograr efecto infinito */}
+      {[...obras, ...obras].map((obra) => (
+        <div class="inline-block w-72 sm:w-80 shrink-0 bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 shadow-lg group">
+          <div class="aspect-[4/3] overflow-hidden bg-neutral-950">
+            <img
+              src={obra.imagen}
+              alt={obra.titulo}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-4 whitespace-normal space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-400 block">{obra.tipo}</span>
+            <h3 class="text-sm font-bold text-white leading-snug">{obra.titulo}</h3>
+            <p class="text-[11px] text-gray-400 font-light leading-relaxed line-clamp-2">{obra.descripcion}</p>
+            <div class="pt-2">
+              <span class="text-[10px] text-gray-500 block">📍 {obra.lugar}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-8 text-center">
+    <a
+      href="/encargos"
+      class="inline-block bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-xs transition text-xs uppercase tracking-wider"
+    >
+      Consultar Proyecto Arquitectónico &rarr;
+    </a>
+  </div>
+</section>
+
+<style>
+  @keyframes carousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-carousel {
+    display: flex;
+    width: max-content;
+    animation: carousel 35s linear infinite;
+  }
+
+  .animate-carousel:hover {
+    animation-play-state: paused;
+  }
+</style>
