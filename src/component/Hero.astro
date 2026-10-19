@@ -1,33 +1,59 @@
 ---
 ---
 
-<section class="relative overflow-hidden min-h-screen">
-  <!-- Sutil aura lumínica ambarina de fondo -->
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-gradient-to-tr from-amber-300/10 via-orange-400/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+<section class="relative overflow-hidden hero-carbon">
+  <!-- CAPA 0: Fondo fotográfico monumental con viñeteado -->
+  <div class="absolute inset-0 -z-10">
+    <img
+      src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
+      alt="Vitral emplomado encendido en penumbra"
+      class="hero-bg-img w-full h-full object-cover object-center"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <!-- Gradiente carbón multilámina: oscurece bordes, respeta el centro lumínico -->
+    <div class="absolute inset-0 bg-carbon-vignette"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/80 via-transparent to-neutral-950"></div>
+  </div>
 
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal-on-scroll">
-    <!-- Badge de Prestigio -->
-    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-orange-950 text-[11px] font-bold tracking-widest uppercase mb-5 shadow-2xs hover:scale-105 transition-transform duration-300">
-      <span class="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse"></span>
+  <!-- CAPA 1: Aura lumínica de filamento incandescente (pulso cálido animado) -->
+  <div class="hero-aura absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] max-w-[140vw] rounded-full pointer-events-none -z-[5]"></div>
+  <div class="hero-aura-slow absolute top-[45%] left-[30%] w-[420px] h-[420px] rounded-full pointer-events-none -z-[6]"></div>
+
+  <!-- CAPA 2: Partículas de polvo dorado (motas suspendidas al fuego) -->
+  <div class="absolute inset-0 pointer-events-none -z-[4] overflow-hidden" aria-hidden="true">
+    <span class="mote mote-a"></span>
+    <span class="mote mote-b"></span>
+    <span class="mote mote-c"></span>
+    <span class="mote mote-d"></span>
+    <span class="mote mote-e"></span>
+    <span class="mote mote-f"></span>
+  </div>
+
+  <!-- ESCENA CENTRAL -->
+  <div class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-20 pb-10">
+    <!-- Badge de credenciales -->
+    <div class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/60 backdrop-blur-md border border-amber-300/20 text-amber-200/90 text-[10px] sm:text-[11px] font-bold tracking-[0.25em] uppercase mb-7">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 hero-pulse-dot"></span>
       Taller de Autor • Camagüey
     </div>
 
-    <!-- Título Principal de Proporción Elegante -->
-    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 tracking-tight leading-[1.1] max-w-3xl mx-auto">
-      La Luz Transformada en <br>
-      <span class="text-orange-600 font-serif italic font-normal">Obra de Arte</span>
+    <!-- Titular cinematográfico -->
+    <h1 class="hero-title text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.05] max-w-4xl text-neutral-100">
+      <span class="hero-line block">La Luz Transformada</span>
+      <span class="hero-line hero-line-accent block font-serif italic font-normal text-amber-100 text-glow">en Obra de Arte</span>
     </h1>
 
-    <!-- Párrafo Centrado Conciso -->
-    <p class="mt-4 text-sm sm:text-base text-gray-600 font-light max-w-xl mx-auto leading-relaxed">
-      Diseño artesanal de lámparas exclusivas y vitrales arquitectónicos emplomados. Uniendo tradición colonial y concepto contemporáneo.
+    <!-- Subtítulo -->
+    <p class="hero-sub mt-5 text-sm sm:text-base text-neutral-300 font-light max-w-xl mx-auto leading-relaxed">
+      Lámparas exclusivas y vitrales emplomados forjados a mano, donde cada cristal refracta una sombra distinta.
     </p>
 
-    <!-- Llamados a la Acción -->
-    <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+    <!-- CTAs -->
+    <div class="hero-cta mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
       <a
         href="/catalogo"
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-xs hover:shadow-md transition-all duration-300 text-xs uppercase tracking-wider group"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-500/95 hover:bg-amber-400 text-neutral-950 font-bold px-7 py-3 rounded-xl shadow-[0_0_28px_-6px_rgba(245,158,11,0.45)] hover:shadow-[0_0_42px_-4px_rgba(245,158,11,0.6)] transition-all duration-300 text-xs uppercase tracking-widest group"
       >
         <span>Explorar Catálogo</span>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -37,42 +63,168 @@
 
       <a
         href="/encargos"
-        class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-orange-600 border border-gray-300 hover:border-orange-600 text-orange-950 hover:text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-300 text-xs uppercase tracking-wider shadow-2xs"
+        class="w-full sm:w-auto inline-flex items-center justify-center bg-neutral-900/50 hover:bg-neutral-900/80 backdrop-blur-md border border-amber-300/25 hover:border-amber-300/60 text-amber-100 font-semibold px-7 py-3 rounded-xl transition-all duration-300 text-xs uppercase tracking-widest"
       >
         Encargos a Medida
       </a>
     </div>
 
-    <!-- Métrica de Reputación y Oficio Centrada -->
-    <div class="mt-10 pt-6 border-t border-gray-200/70 max-w-lg mx-auto grid grid-cols-3 gap-4 text-center">
+    <!-- Pilares narrativos vivos (nada de etiquetas vacías) -->
+    <div class="hero-pillars mt-14 pt-8 border-t border-amber-200/10 max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-6 text-center">
       <div>
-        <span class="block text-xl sm:text-2xl font-black text-gray-900">+14</span>
-        <span class="text-[10px] sm:text-xs text-gray-500 font-medium">Años de Oficio</span>
+        <span class="block text-base sm:text-lg font-black text-amber-100 mb-1">El Trazo del Fuego</span>
+        <span class="text-[10px] sm:text-xs text-neutral-400 font-light leading-relaxed block">Soldadura de estaño y cañuela de plomo, forjadas pieza a pieza</span>
       </div>
-      <div class="border-x border-gray-200">
-        <span class="block text-xl sm:text-2xl font-black text-gray-900">100%</span>
-        <span class="text-[10px] sm:text-xs text-gray-500 font-medium">Hecho a Mano</span>
+      <div class="sm:border-x sm:border-amber-200/10 sm:px-8">
+        <span class="block text-base sm:text-lg font-black text-amber-100 mb-1">La Memoria del Cristal</span>
+        <span class="text-[10px] sm:text-xs text-neutral-400 font-light leading-relaxed block">Texturas catedral y opalescentes que refractan sombras únicas</span>
       </div>
       <div>
-        <span class="block text-xl sm:text-2xl font-black text-gray-900">Patrimonio</span>
-        <span class="text-[10px] sm:text-xs text-gray-500 font-medium">Camagüey, Cuba</span>
+        <span class="block text-base sm:text-lg font-black text-amber-100 mb-1">Oficio de Taller</span>
+        <span class="text-[10px] sm:text-xs text-neutral-400 font-light leading-relaxed block">Obras concebidas para habitar espacios por generaciones</span>
       </div>
     </div>
   </div>
 
-  <!-- Listón Continuo de Vitral de Colón -->
-  <div class="relative w-full left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mt-10">
-    <div class="relative h-48 sm:h-64 md:h-80 overflow-hidden">
-      <img
-        src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
-        alt="Vitral de Colón"
-        class="w-full h-full object-cover object-center"
-        loading="lazy"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-      <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-center">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-wider">Vitral de Colón</h2>
-      </div>
-    </div>
+  <!-- Indicador de inmersión (scroll cue) -->
+  <div class="hero-scroll-cue absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-none">
+    <span class="text-[9px] uppercase tracking-[0.3em] text-neutral-400 font-bold">Sumérgete</span>
+    <span class="w-px h-8 bg-gradient-to-b from-amber-300/70 to-transparent hero-scroll-line"></span>
   </div>
 </section>
+
+<style>
+  /* ==== ESCENARIO CARBÓN ==== */
+  .hero-carbon {
+    background-color: #0a0a0a;
+  }
+
+  /* Fotografía de fondo con respiración lenta y zoom cinematográfico sutil */
+  .hero-bg-img {
+    will-change: transform, opacity;
+    animation: hero-kenburns 28s ease-in-out infinite alternate;
+    filter: brightness(0.55) saturate(1.15);
+  }
+  @keyframes hero-kenburns {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to   { transform: scale(1.12) translate3d(-1.5%, -2%, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg-img { animation: none; }
+  }
+
+  /* Viñeta multicapa: bordes de carbón, centro respetado */
+  .bg-carbon-vignette {
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, transparent 0%, rgba(10, 10, 10, 0.55) 72%, rgba(10, 10, 10, 0.92) 100%);
+  }
+
+  /* Aura incandescente: filamento cálido palpitante */
+  .hero-aura {
+    background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.07) 35%, transparent 68%);
+    filter: blur(30px);
+    will-change: opacity, transform;
+    animation: aura-pulse 7s ease-in-out infinite alternate;
+  }
+  .hero-aura-slow {
+    background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.09) 0%, transparent 65%);
+    filter: blur(45px);
+    will-change: opacity, transform;
+    animation: aura-pulse 11s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes aura-pulse {
+    0%   { opacity: 0.55; transform: scale(0.94); }
+    100% { opacity: 1;    transform: scale(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-aura, .hero-aura-slow { animation: none; opacity: 0.7; }
+  }
+
+  /* Punto de credencial latiendo como filamento */
+  .hero-pulse-dot {
+    box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.7);
+    animation: dot-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 0.6; box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.7); }
+    50%      { opacity: 1;   box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.95); }
+  }
+
+  /* Texto que brilla como cristal traslúcido */
+  .text-glow {
+    text-shadow:
+      0 0 22px rgba(251, 191, 36, 0.35),
+      0 0 60px rgba(245, 158, 11, 0.18);
+  }
+
+  /* Motas de polvo dorado suspendidas (cinemática de taller nocturno) */
+  .mote {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.85) 0%, rgba(251, 191, 36, 0) 70%);
+    will-change: transform, opacity;
+  }
+  .mote-a { width: 5px;  height: 5px;  top: 22%; left: 18%;  animation: mote-drift 14s linear infinite; }
+  .mote-b { width: 3px;  height: 3px;  top: 60%; left: 82%;  animation: mote-drift 18s linear infinite 2s; }
+  .mote-c { width: 4px;  height: 4px;  top: 78%; left: 30%;  animation: mote-drift 16s linear infinite 4s; }
+  .mote-d { width: 2px;  height: 2px;  top: 38%; left: 70%;  animation: mote-drift 20s linear infinite 1s; }
+  .mote-e { width: 6px;  height: 6px;  top: 15%; left: 55%;  animation: mote-drift 15s linear infinite 6s; }
+  .mote-f { width: 3px;  height: 3px;  top: 85%; left: 60%;  animation: mote-drift 19s linear infinite 8s; }
+  @keyframes mote-drift {
+    0%   { opacity: 0;    transform: translate3d(0, 12px, 0) scale(0.6); }
+    15%  { opacity: 0.9; }
+    85%  { opacity: 0.35; }
+    100% { opacity: 0;    transform: translate3d(24px, -110px, 0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mote { display: none; }
+  }
+
+  /* ==== APERTURA CINEMATOGRÁFICA (blur-to-clear escalonado) ==== */
+  .hero-badge {
+    animation: scene-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  .hero-line {
+    animation: scene-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+  .hero-line-accent {
+    animation-delay: 0.6s;
+  }
+  .hero-sub {
+    animation: scene-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+  }
+  .hero-cta {
+    animation: scene-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+  }
+  .hero-pillars {
+    animation: scene-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.3s both;
+  }
+  .hero-scroll-cue {
+    animation: scene-in 1.4s ease-out 1.8s both;
+  }
+  @keyframes scene-in {
+    0%   { opacity: 0; filter: blur(14px); transform: translate3d(0, 22px, 0); letter-spacing: -0.02em; }
+    100% { opacity: 1; filter: blur(0);    transform: translate3d(0, 0, 0);    letter-spacing: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-badge, .hero-line, .hero-line-accent, .hero-sub, .hero-cta, .hero-pillars, .hero-scroll-cue {
+      animation: none;
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+  }
+
+  /* Línea del scroll cue respirando */
+  .hero-scroll-line {
+    animation: cue-breathe 2.8s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes cue-breathe {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.5; }
+    50%      { transform: scaleY(1);    opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll-line { animation: none; transform: none; }
+  }
+</style>
