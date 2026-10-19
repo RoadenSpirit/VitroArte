@@ -12,7 +12,7 @@ interface Props {
 const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect-[4/5]" } = Astro.props;
 ---
 
-<div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-neutral-900/70 border border-amber-200/10 shadow-xs hover:border-amber-300/35 hover:shadow-[0_0_32px_-12px_rgba(245,158,11,0.35)] transition-all duration-300">
+<div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-gray-200/80 shadow-xs hover:border-amber-400/50 hover:shadow-[0_0_32px_-8px_rgba(251,191,36,0.28)] transition-all duration-300">
   <!-- Contenedor Visual de la Obra -->
   <div class="relative w-full overflow-hidden bg-neutral-100">
     <a href={`/producto/${productId}`} class={`block overflow-hidden relative w-full ${aspectRatio}`}>
@@ -42,25 +42,25 @@ const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect
   <div class="p-4 sm:p-5 flex flex-col justify-between flex-grow gap-3">
     <!-- Título y Categoría -->
     <div>
-      <h3 class="text-sm sm:text-base font-bold text-neutral-100 group-hover:text-amber-400 transition-colors leading-snug line-clamp-1">
+      <h3 class="text-sm sm:text-base font-bold text-gray-900 group-hover:text-amber-600 transition-colors leading-snug line-clamp-1">
         <a href={`/producto/${productId}`} title={tittle}>
           {tittle}
         </a>
       </h3>
-      <span class="text-[11px] text-neutral-400 font-light block mt-0.5">
+      <span class="text-[11px] text-gray-500 font-light block mt-0.5">
         {es_encargo ? "Dimensiones personalizadas" : "Lista para entrega física"}
       </span>
     </div>
 
     <!-- Barra de Precio y Acción -->
-    <div class="pt-3 border-t border-amber-200/10 flex items-center justify-between gap-3">
+    <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
       <div>
-        <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 block">Precio</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block">Precio</span>
         {es_encargo ? (
           <span class="text-xs sm:text-sm font-bold text-orange-600">A Cotizar</span>
         ) : (
-          <span class="text-sm sm:text-base font-black text-neutral-100 price-tag" data-usd={price}>
-            ${price} <span class="text-[10px] font-normal text-neutral-400">USD</span>
+          <span class="text-sm sm:text-base font-black text-gray-900 price-tag" data-usd={price}>
+            ${price} <span class="text-[10px] font-normal text-gray-500">USD</span>
           </span>
         )}
       </div>
@@ -70,14 +70,14 @@ const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect
         {es_encargo ? (
           <a
             href="/encargos"
-            class="inline-flex items-center justify-center bg-neutral-800 hover:bg-amber-400 hover:text-neutral-950 text-neutral-200 font-bold text-[11px] uppercase tracking-wider py-2 px-3 rounded-xl transition duration-200 shadow-2xs"
+            class="inline-flex items-center justify-center bg-gray-100 hover:bg-amber-500 hover:text-white text-gray-800 font-bold text-[11px] uppercase tracking-wider py-2 px-3 rounded-xl transition duration-200 shadow-2xs"
           >
             Cotizar
           </a>
         ) : (
           <button
             type="button"
-            class="btn-quick-buy inline-flex items-center justify-center gap-1.5 bg-orange-600 hover:bg-amber-500 text-white font-bold text-[11px] uppercase tracking-wider py-2 px-3.5 rounded-xl shadow-xs hover:shadow-md transition duration-200 cursor-pointer"
+            class="btn-quick-buy inline-flex items-center justify-center gap-1.5 bg-orange-600  text-white font-bold text-[11px] uppercase tracking-wider py-2 px-3.5 rounded-xl shadow-xs hover:shadow-md transition duration-200 cursor-pointer"
             data-id={productId}
             data-title={tittle}
             data-price={price}
