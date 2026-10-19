@@ -1,301 +1,337 @@
 ---
 ---
 
-<section id="hero-scene" class="relative overflow-hidden min-h-screen flex flex-col justify-between hero-container bg-[#f7f5f0] transition-colors duration-700 select-none">
-  <!-- FILTRO SVG NATIVO: Cáusticas solares líquidas de cristal -->
-  <svg class="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-    <defs>
-      <filter id="glass-caustic" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="3" result="noise" seed="42">
-          <animate attributeName="baseFrequency" dur="18s" values="0.015 0.025;0.022 0.018;0.015 0.025" repeatCount="indefinite" />
-        </feTurbulence>
-        <feColorMatrix type="matrix" values="
-          1 0 0 0 0.95
-          0 1 0 0 0.72
-          0 0 1 0 0.35
-          0 0 0 0.85 0" result="coloredNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- CAPA 0: Malla de Fondo con Cáusticas Solares Ondulantes -->
-  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
-    <!-- Reflector Reactivo al Cursor (Spotlight) -->
-    <div id="hero-spotlight" class="absolute w-[800px] h-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none opacity-85 transition-opacity duration-700" style="left: 50%; top: 45%;"></div>
+<section id="diorama-stage" class="relative overflow-hidden min-h-screen flex flex-col justify-between bg-[#fbf9f5] select-none text-neutral-900 diorama-perspective">
+  
+  <!-- ==========================================
+       CAPA 0: FONDO ARQUITECTÓNICO & HALO CENITAL
+       (Profundidad: translateZ(-80px))
+       ========================================== -->
+  <div class="diorama-layer diorama-layer-bg absolute inset-0 pointer-events-none z-0" data-depth="0.15">
+    <!-- Halo cenital de reflector de galería -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-gradient-to-b from-amber-400/[0.12] via-orange-300/[0.05] to-transparent rounded-full blur-3xl"></div>
     
-    <!-- Proyección líquida de cáusticas sobre la pared/mesa -->
-    <div class="caustic-surface absolute inset-0 opacity-40 mix-blend-multiply pointer-events-none"></div>
+    <!-- Trama geométrica de boceto arquitectónico de vitral -->
+    <div class="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#b45309_1px,transparent_1px)] [background-size:28px_28px]"></div>
 
-    <!-- Haces de luz solar diagonales difusos -->
-    <div class="sunbeam-diagonal absolute -top-40 -left-20 w-[120vw] h-[120vh] pointer-events-none opacity-60"></div>
+    <!-- Haces de luz solar que entran en ángulo -->
+    <div class="absolute -top-32 right-10 w-[70vw] h-[90vh] bg-gradient-to-bl from-white/60 via-amber-100/20 to-transparent rotate-12 blur-2xl"></div>
   </div>
 
-  <!-- NAVEGACIÓN Y SELECTOR DE ATMÓSFERA ESCÉNICA -->
-  <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full flex items-center justify-between">
-    <!-- Badge de Autor -->
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-amber-300/40 text-amber-900 text-[10px] font-bold tracking-[0.25em] uppercase shadow-xs">
-      <span class="w-2 h-2 rounded-full bg-amber-500 lamp-filament-dot"></span>
+  <!-- ==========================================
+       BARRA SUPERIOR DE ESCENA (CABECERA INTEGRADA)
+       ========================================== -->
+  <header class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 w-full flex items-center justify-between">
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-amber-200/80 shadow-xs text-amber-900 text-[10px] font-bold tracking-[0.25em] uppercase">
+      <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
       Taller de Autor • Camagüey
     </div>
 
-    <!-- Interruptor "Luz de Taller" -->
-    <button
-      id="lamp-toggle-btn"
-      type="button"
-      class="group relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-amber-50 backdrop-blur-md border border-amber-300/60 text-amber-950 text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer"
-      title="Alternar luz encendida de la lámpara"
-    >
-      <span class="text-[14px] transition-transform duration-300 group-hover:scale-125">💡</span>
-      <span id="lamp-toggle-text">Luz de Taller: <strong class="text-amber-700">Natural</strong></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-60 group-hover:opacity-100 transition-opacity"></span>
-    </button>
-  </div>
-
-  <!-- ESCENA ESCULTÓRICA PRINCIPAL -->
-  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 flex-grow my-auto">
-    
-    <!-- COLUMNA IZQUIERDA: Narrativa Editorial de Alta Gama -->
-    <div class="w-full lg:w-7/12 text-center lg:text-left space-y-6">
-      
-      <!-- Título Principal de Proporciones Monumentales -->
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-neutral-900 tracking-tight leading-[1.02]">
-        El Arte de <br class="hidden sm:inline">
-        <span class="hero-word-glow relative inline-block text-amber-600 font-serif italic font-normal tracking-normal">
-          Domesticar la Luz
-        </span>
-      </h1>
-
-      <!-- Párrafo Descriptivo -->
-      <p class="text-sm sm:text-base text-gray-700 font-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
-        Cada cristal texturizado, cada cañuela de plomo forjada y cada soldadura de estaño concebidas para transformar cualquier espacio en una atmósfera viva.
-      </p>
-
-      <!-- CTAs Principales con Halos Dorados -->
-      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-        <a
-          href="/catalogo"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-amber-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-[0_4px_20px_-4px_rgba(245,158,11,0.35)] hover:shadow-[0_6px_28px_-4px_rgba(245,158,11,0.55)] transition-all duration-300 text-xs uppercase tracking-widest group"
-        >
-          <span>Explorar Manufacturas</span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </a>
-
-        <a
-          href="/encargos"
-          class="w-full sm:w-auto inline-flex items-center justify-center bg-white/90 hover:bg-amber-50/80 border border-amber-300/50 hover:border-amber-400 text-amber-950 font-semibold px-7 py-3.5 rounded-xl transition-all duration-300 text-xs uppercase tracking-widest shadow-xs"
-        >
-          Encargos Arquitectónicos
-        </a>
-      </div>
-
-      <!-- Métricas / Sellos de Autor -->
-      <div class="pt-6 border-t border-amber-200/50 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
-        <div>
-          <span class="block text-xl sm:text-2xl font-black text-neutral-900">+14</span>
-          <span class="text-[10px] sm:text-xs text-gray-600 font-medium">Años de Maestría</span>
-        </div>
-        <div class="border-x border-amber-200/60 px-3">
-          <span class="block text-xl sm:text-2xl font-black text-neutral-900">100%</span>
-          <span class="text-[10px] sm:text-xs text-gray-600 font-medium">Oficio Manual</span>
-        </div>
-        <div>
-          <span class="block text-xl sm:text-2xl font-black text-amber-700">Autor</span>
-          <span class="text-[10px] sm:text-xs text-gray-600 font-medium">Camagüey, Cuba</span>
-        </div>
-      </div>
+    <!-- Brújula de Orientación Espacial / Indicador 3D -->
+    <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-300/40 text-amber-800 text-[10px] font-medium tracking-wider">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+      <span>Escena Tridimensional Interactiva</span>
     </div>
+  </header>
 
-    <!-- COLUMNA DERECHA: La Pieza Escultórica Central con Reflejo Reactivo 3D -->
-    <div class="w-full lg:w-5/12 flex justify-center items-center relative">
-      <!-- Pedestal Lumínico -->
-      <div class="relative w-72 sm:w-88 md:w-96 aspect-[3/4] group perspective-1000">
-        <!-- Halo Radiante de la Lámpara (se amplifica al encender) -->
-        <div id="lamp-glow-core" class="absolute inset-0 bg-gradient-to-tr from-amber-400/20 via-orange-300/25 to-yellow-200/15 rounded-3xl blur-2xl transition-all duration-700 pointer-events-none scale-95 group-hover:scale-105"></div>
+  <!-- ==========================================
+       ESCENARIO DIORAMA: CAPAS INTERCALADAS (3D)
+       ========================================== -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-grow flex items-center w-full">
+    
+    <div class="relative w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+      <!-- ==========================================
+           CAPA 1: TIPOGRAFÍA MONUMENTAL INTERCALADA
+           (Flota detrás del volumen de la pieza)
+           ========================================== -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left relative z-20 diorama-layer diorama-layer-text" data-depth="0.35">
         
-        <!-- Marco Escultórico de la Obra -->
-        <div id="lamp-frame" class="relative w-full h-full rounded-3xl overflow-hidden bg-white/60 backdrop-blur-sm border border-amber-200/70 shadow-[0_20px_50px_-15px_rgba(217,119,6,0.25)] transition-all duration-500 ease-out group-hover:shadow-[0_25px_60px_-10px_rgba(245,158,11,0.4)]">
-          <img
-            id="hero-art-img"
-            src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
-            alt="Vitral de Colón - VitroArte"
-            class="w-full h-full object-cover object-center transition-all duration-700 filter brightness-95 contrast-105 group-hover:scale-105"
-            loading="eager"
-            fetchpriority="high"
-          />
+        <!-- Letra de Marca Gigante como Sello Espacial de Fondo -->
+        <span class="absolute -top-16 -left-8 text-[140px] sm:text-[200px] font-black text-amber-900/[0.04] select-none pointer-events-none leading-none -z-10 font-serif">
+          VA
+        </span>
 
-          <!-- Lámina de cristal reflectivo que recorre con el mouse -->
-          <div id="glass-reflection-glare" class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-transparent pointer-events-none transition-transform duration-300"></div>
+        <span class="text-amber-600 font-bold uppercase tracking-[0.3em] text-[11px] block">
+          Colección Insigne • 2026
+        </span>
 
-          <!-- Placa de Identificación de la Obra -->
-          <div class="absolute bottom-3 left-3 right-3 p-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-amber-200/60 shadow-xs flex items-center justify-between">
-            <div>
-              <span class="text-[9px] font-bold uppercase tracking-widest text-amber-700 block">Obra Insigne</span>
-              <h4 class="text-xs sm:text-sm font-black text-neutral-900 leading-tight">Vitral de Colón</h4>
+        <!-- Título Monumental de Claroscuro -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-neutral-900 tracking-tight leading-[1.02]">
+          La Luz que <br class="hidden sm:inline">
+          <span class="relative inline-block font-serif italic font-normal text-amber-600 tracking-normal text-shadow-warm">
+            Habita el Cristal
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-gray-700 font-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Diseño escultórico de lámparas y vitrales emplomados forjados a mano. Cada pieza modula la luz del día y proyecta una atmósfera única al anochecer.
+        </p>
+
+        <!-- Botonera de Conversión Rápida -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a
+            href="/catalogo"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-neutral-900 hover:bg-amber-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-[0_10px_25px_-5px_rgba(245,158,11,0.3)] hover:shadow-[0_15px_35px_-5px_rgba(245,158,11,0.55)] transition-all duration-300 text-xs uppercase tracking-widest group"
+          >
+            <span>Ver Piezas Terminadas</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+
+          <a
+            href="/encargos"
+            class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-amber-50/80 border border-amber-300/60 hover:border-amber-400 text-amber-950 font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 text-xs uppercase tracking-widest shadow-xs"
+          >
+            Encargo a Medida
+          </a>
+        </div>
+
+        <!-- Ficha Técnica de Oficio -->
+        <div class="pt-6 border-t border-amber-200/60 grid grid-cols-3 gap-6 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+          <div>
+            <span class="block text-xl sm:text-2xl font-black text-neutral-900">+14</span>
+            <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Años de Taller</span>
+          </div>
+          <div class="border-x border-amber-200/60 px-4">
+            <span class="block text-xl sm:text-2xl font-black text-neutral-900">100%</span>
+            <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Estaño & Plomo</span>
+          </div>
+          <div>
+            <span class="block text-xl sm:text-2xl font-black text-amber-700">Autor</span>
+            <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Camagüey</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           CAPA 2 & 3: EL VOLUMEN ESCULTÓRICO PROTAGONISTA
+           (Plano Principal con Destello de Bisel Anamórfico)
+           ========================================== -->
+      <div class="lg:col-span-5 flex justify-center items-center relative">
+        
+        <!-- Contenedor del Diorama con Elevación 3D -->
+        <div id="diorama-piece-card" class="relative w-80 sm:w-96 aspect-[3/4] diorama-layer diorama-layer-art" data-depth="0.75">
+          
+          <!-- Sombra de Oclusión de Contacto Realista Proyectada en el Suelo/Fondo -->
+          <div id="diorama-drop-shadow" class="absolute -bottom-10 left-6 right-6 h-12 bg-amber-950/20 rounded-full blur-2xl transform transition-transform duration-300"></div>
+
+          <!-- Resplandor Dorado que Emana del Interior de la Obra -->
+          <div class="absolute -inset-4 bg-gradient-to-tr from-amber-400/30 via-orange-300/20 to-yellow-200/30 rounded-[32px] blur-2xl opacity-75 pointer-events-none"></div>
+
+          <!-- Marco Escultórico Vidriado con Profundidad Biselada -->
+          <div class="relative w-full h-full rounded-3xl overflow-hidden bg-white/70 backdrop-blur-md border border-amber-300/80 shadow-[0_25px_60px_-15px_rgba(180,83,9,0.28)] p-2">
+            
+            <div class="relative w-full h-full rounded-2xl overflow-hidden bg-neutral-900">
+              <img
+                src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
+                alt="Vitral de Colón - VitroArte"
+                class="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.08] transition-transform duration-700 ease-out"
+                loading="eager"
+                fetchpriority="high"
+              />
+
+              <!-- DESTELLO ANAMÓRFICO DE BISEL (Lens Flare de Sol en Arista de Vidrio) -->
+              <div class="anamorphic-flare absolute inset-0 pointer-events-none"></div>
+
+              <!-- Reflejo de cristal pulido que se desplaza con el mouse -->
+              <div id="diorama-glare" class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/35 to-transparent pointer-events-none transform -translate-x-full"></div>
             </div>
-            <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
-              Técnica Emplomada
-            </span>
+
+            <!-- Etiqueta Flotante de la Pieza con Profundidad Propia (+Capa 4) -->
+            <div id="diorama-tag" class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-amber-200/80 shadow-md flex items-center justify-between transition-transform duration-200">
+              <div class="space-y-0.5">
+                <span class="text-[9px] font-bold uppercase tracking-widest text-amber-600 block">Pieza Escultórica</span>
+                <h3 class="text-xs sm:text-sm font-black text-neutral-900 leading-tight">Vitral de Colón</h3>
+                <span class="text-[10px] text-gray-500 font-light block">Técnica colonial con cañuela de plomo</span>
+              </div>
+              <div class="text-right">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-2xs">
+                  Original
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Micro-insignia flotante orbital (Capítulo III) -->
+          <div class="absolute -top-4 -right-4 bg-white/90 backdrop-blur-md border border-amber-300 px-3.5 py-1.5 rounded-full shadow-md text-amber-900 text-[10px] font-bold tracking-wider flex items-center gap-1.5 pointer-events-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span>Edición Única</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- PIE DE ESCENA: Los Tres Pilares de Valor Vivos -->
-  <div class="relative z-10 border-t border-amber-200/60 bg-white/70 backdrop-blur-md py-5 sm:py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center sm:text-left">
-      <div class="flex items-start gap-3 sm:gap-3.5 justify-center sm:justify-start">
-        <span class="w-8 h-8 rounded-xl bg-amber-100/80 border border-amber-300/40 flex items-center justify-center text-amber-800 font-black text-xs shrink-0">01</span>
+  <!-- ==========================================
+       PIE DE ESCENA: LOS TRES PILARES NARRATIVOS VIVOS
+       ========================================== -->
+  <footer class="relative z-20 border-t border-amber-200/70 bg-white/80 backdrop-blur-md py-5 sm:py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+      
+      <div class="flex items-start gap-3.5">
+        <span class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300/50 flex items-center justify-center text-amber-800 font-black text-xs shrink-0 shadow-2xs">
+          01
+        </span>
         <div>
           <h4 class="text-xs sm:text-sm font-bold text-neutral-900">El Trazo del Fuego</h4>
-          <p class="text-[11px] text-gray-600 font-light leading-snug">Soldadura de estaño y cañuela de plomo forjada pieza a pieza.</p>
+          <p class="text-[11px] text-gray-600 font-light leading-snug">Soldadura de estaño pulida y cañuela de plomo forjada pieza a pieza.</p>
         </div>
       </div>
-      <div class="flex items-start gap-3 sm:gap-3.5 justify-center sm:justify-start">
-        <span class="w-8 h-8 rounded-xl bg-amber-100/80 border border-amber-300/40 flex items-center justify-center text-amber-800 font-black text-xs shrink-0">02</span>
+
+      <div class="flex items-start gap-3.5 sm:border-x sm:border-amber-200/60 sm:px-6">
+        <span class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300/50 flex items-center justify-center text-amber-800 font-black text-xs shrink-0 shadow-2xs">
+          02
+        </span>
         <div>
           <h4 class="text-xs sm:text-sm font-bold text-neutral-900">La Memoria del Cristal</h4>
-          <p class="text-[11px] text-gray-600 font-light leading-snug">Texturas catedral y opalescentes que proyectan sombras únicas.</p>
+          <p class="text-[11px] text-gray-600 font-light leading-snug">Texturas catedral y opalescentes que proyectan sombras irrepetibles.</p>
         </div>
       </div>
-      <div class="flex items-start gap-3 sm:gap-3.5 justify-center sm:justify-start">
-        <span class="w-8 h-8 rounded-xl bg-amber-100/80 border border-amber-300/40 flex items-center justify-center text-amber-800 font-black text-xs shrink-0">03</span>
+
+      <div class="flex items-start gap-3.5">
+        <span class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300/50 flex items-center justify-center text-amber-800 font-black text-xs shrink-0 shadow-2xs">
+          03
+        </span>
         <div>
           <h4 class="text-xs sm:text-sm font-bold text-neutral-900">Oficio de Taller</h4>
-          <p class="text-[11px] text-gray-600 font-light leading-snug">Obras concebidas para transformar espacios por generaciones.</p>
+          <p class="text-[11px] text-gray-600 font-light leading-snug">Obras maestras concebidas para trascender generaciones en tu espacio.</p>
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 </section>
 
 <style>
-  /* Escenario y Cáusticas */
-  .hero-container {
+  /* Perspectiva tridimensional del escenario */
+  .diorama-perspective {
     perspective: 1200px;
+    transform-style: preserve-3d;
   }
 
-  /* Reflector interactivo que sigue al mouse */
-  #hero-spotlight {
-    background: radial-gradient(circle at center, rgba(251, 191, 36, 0.18) 0%, rgba(245, 158, 11, 0.08) 40%, transparent 70%);
-    filter: blur(40px);
-    will-change: transform, left, top;
+  .text-shadow-warm {
+    text-shadow: 0 4px 20px rgba(245, 158, 11, 0.25);
   }
 
-  /* Textura de cáustica líquida */
-  .caustic-surface {
-    background: 
-      radial-gradient(ellipse 80% 50% at 50% 20%, rgba(251, 191, 36, 0.12) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 60% at 30% 70%, rgba(245, 158, 11, 0.08) 0%, transparent 60%);
-    filter: url(#glass-caustic);
+  /* DESTELLO ANAMÓRFICO: destello horizontal que barre las aristas de cristal pulido */
+  .anamorphic-flare {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(251, 191, 36, 0) 35%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(245, 158, 11, 0.9) 52%,
+      rgba(251, 191, 36, 0) 65%,
+      transparent 100%
+    );
+    transform: rotate(-35deg) translateY(-140%);
+    animation: flare-sweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    mix-blend-mode: overlay;
   }
 
-  /* Haz solar diagonal que cruza el taller */
-  .sunbeam-diagonal {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(251, 191, 36, 0.1) 45%, transparent 70%);
-    transform: rotate(-12deg);
-    filter: blur(20px);
+  @keyframes flare-sweep {
+    0%, 65% {
+      transform: rotate(-35deg) translateY(-150%);
+      opacity: 0;
+    }
+    70% {
+      opacity: 1;
+    }
+    85% {
+      transform: rotate(-35deg) translateY(150%);
+      opacity: 1;
+    }
+    86%, 100% {
+      transform: rotate(-35deg) translateY(150%);
+      opacity: 0;
+    }
   }
 
-  /* Destello pulsante en el titular */
-  .hero-word-glow {
-    text-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
-  }
-
-  /* Punto de filamento que palpita como luz viva */
-  .lamp-filament-dot {
-    box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.6);
-    animation: filament-pulse 2.2s infinite ease-in-out;
-  }
-  @keyframes filament-pulse {
-    0%, 100% { opacity: 0.6; transform: scale(0.9); }
-    50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 14px 4px rgba(245, 158, 11, 0.85); }
-  }
-
-  /* Estado encendido: Atmósfera de Luz Cálida y Vibrante */
-  .hero-lamp-on {
-    background-color: #f6f0e4 !important;
-  }
-  .hero-lamp-on #hero-spotlight {
-    background: radial-gradient(circle at center, rgba(245, 158, 11, 0.35) 0%, rgba(217, 119, 6, 0.18) 45%, transparent 75%) !important;
-    filter: blur(55px) !important;
-  }
-  .hero-lamp-on #lamp-glow-core {
-    opacity: 1 !important;
-    transform: scale(1.22) !important;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.45) 0%, rgba(251, 191, 36, 0.25) 50%, transparent 75%) !important;
-  }
-  .hero-lamp-on #hero-art-img {
-    filter: brightness(1.12) contrast(1.15) saturate(1.25) !important;
+  @media (prefers-reduced-motion: reduce) {
+    .anamorphic-flare {
+      animation: none;
+      display: none;
+    }
   }
 </style>
 
 <script>
-  // CONTROLADOR DE LUZ REACTIVA Y CÁUSTICAS AL MOUSE
-  const scene = document.getElementById("hero-scene");
-  const spotlight = document.getElementById("hero-spotlight");
-  const lampFrame = document.getElementById("lamp-frame");
-  const glare = document.getElementById("glass-reflection-glare");
-  const toggleBtn = document.getElementById("lamp-toggle-btn");
-  const toggleText = document.getElementById("lamp-toggle-text");
+  // MOTOR DE PARALAJE TRIDIMENSIONAL DEL DIORAMA
+  const stage = document.getElementById("diorama-stage");
+  const card = document.getElementById("diorama-piece-card");
+  const shadow = document.getElementById("diorama-drop-shadow");
+  const glare = document.getElementById("diorama-glare");
+  const tag = document.getElementById("diorama-tag");
+  const layers = document.querySelectorAll(".diorama-layer");
 
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let currentX = mouseX;
-  let currentY = mouseY;
-  let isLampOn = false;
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
 
-  // Seguimiento suave del ratón (Lerp / requestAnimationFrame a 60fps)
-  function animateSpotlight() {
-    currentX += (mouseX - currentX) * 0.08;
-    currentY += (mouseY - currentY) * 0.08;
-
-    if (spotlight) {
-      spotlight.style.left = `${currentX}px`;
-      spotlight.style.top = `${currentY}px`;
-    }
-
-    // Efecto 3D interactivo sobre el cuadro de la lámpara
-    if (lampFrame && window.innerWidth >= 1024) {
-      const rect = lampFrame.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const deltaX = (currentX - centerX) / (window.innerWidth / 2);
-      const deltaY = (currentY - centerY) / (window.innerHeight / 2);
-
-      lampFrame.style.transform = `rotateY(${deltaX * 10}deg) rotateX(${-deltaY * 10}deg)`;
-      
-      if (glare) {
-        glare.style.transform = `translate(${deltaX * 30}px, ${deltaY * 30}px)`;
-      }
-    }
-
-    requestAnimationFrame(animateSpotlight);
-  }
-
-  // Capturar coordenadas del cursor
+  // Seguimiento suave del ratón
   window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    // Coordenadas normalizadas entre -1 y 1
+    targetX = (e.clientX - width / 2) / (width / 2);
+    targetY = (e.clientY - height / 2) / (height / 2);
   }, { passive: true });
 
-  // Iniciar bucle de animación
-  animateSpotlight();
+  // Soporte para giroscopio en móviles (DeviceOrientation)
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        // Gamma: inclinación izq/der (-90 a 90)
+        // Beta: inclinación frontal (-180 a 180)
+        targetX = Math.min(Math.max(e.gamma / 30, -1), 1);
+        targetY = Math.min(Math.max((e.beta - 45) / 30, -1), 1);
+      }
+    }, { passive: true });
+  }
 
-  // INTERRUPTOR DE ATMÓSFERA: LUZ DE TALLER ENCENDIDA / NATURAL
-  if (toggleBtn && scene && toggleText) {
-    toggleBtn.addEventListener("click", () => {
-      isLampOn = !isLampOn;
-      if (isLampOn) {
-        scene.classList.add("hero-lamp-on");
-        toggleText.innerHTML = 'Luz de Taller: <strong class="text-amber-600">Encendida 🔥</strong>';
+  function renderDiorama() {
+    // Interpolación física LERP (0.06 = respuesta suave de masa)
+    currentX += (targetX - currentX) * 0.06;
+    currentY += (targetY - currentY) * 0.06;
+
+    // Desplazamiento diferencial por capa según su atributo data-depth
+    layers.forEach((layer) => {
+      const depth = parseFloat(layer.getAttribute("data-depth") || "0.2");
+      const moveX = currentX * depth * 32;
+      const moveY = currentY * depth * 24;
+      
+      if (layer === card) {
+        // La tarjeta de la obra además rota en 3D
+        const rotY = currentX * 12;
+        const rotX = -currentY * 10;
+        card.style.transform = `translate3d(${moveX}px, ${moveY}px, 40px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
       } else {
-        scene.classList.remove("hero-lamp-on");
-        toggleText.innerHTML = 'Luz de Taller: <strong class="text-amber-700">Natural</strong>';
+        (layer as HTMLElement).style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
       }
     });
+
+    // Desplazamiento de la sombra proyectada (inverso al ángulo de luz)
+    if (shadow) {
+      const shadowX = -currentX * 28;
+      const shadowY = -currentY * 12;
+      shadow.style.transform = `translate3d(${shadowX}px, ${shadowY}px, 0) scale(${1 - Math.abs(currentY) * 0.1})`;
+    }
+
+    // Reflejo de cristal dinámico
+    if (glare) {
+      glare.style.transform = `translate3d(${currentX * 60}px, ${currentY * 60}px, 0)`;
+    }
+
+    // Etiqueta flotante con micro-paralaje avanzado
+    if (tag) {
+      tag.style.transform = `translate3d(${currentX * 10}px, ${currentY * 8}px, 20px)`;
+    }
+
+    requestAnimationFrame(renderDiorama);
   }
+
+  // Arrancar el ciclo de renderizado continuo a 60fps
+  renderDiorama();
 </script>
