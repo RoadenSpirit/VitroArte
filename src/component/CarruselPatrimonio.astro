@@ -1,5 +1,4 @@
 ---
-// Carrusel infinito con obra real del Restaurante 1800 + 4 prototipos
 const obras = [
   {
     id: 1,
@@ -12,7 +11,7 @@ const obras = [
   {
     id: 2,
     titulo: "Lucernario Central Emplomado",
-    lugar: "Residencia Colonial Particular",
+    lugar: "Residencia Colonial",
     tipo: "Proyecto Arquitectónico",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg",
     descripcion: "Cúpula y lucernario de vidrio emplomado para captación y baño cenital de luz natural."
@@ -20,7 +19,7 @@ const obras = [
   {
     id: 3,
     titulo: "Rosetón Policromado Catedral",
-    lugar: "Espacio de Interés Histórico",
+    lugar: "Espacio Histórico",
     tipo: "Obra de Autor",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg",
     descripcion: "Composición radial concéntrica con vidrios catedral de alta refracción lumínica."
@@ -36,7 +35,7 @@ const obras = [
   {
     id: 5,
     titulo: "Panel Emplomado Floral",
-    lugar: "Residencia Colonial",
+    lugar: "Restauración Patrimonial",
     tipo: "Restauración y Recreación",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG7.jpg",
     descripcion: "Diseño floral artesanal con cañuelas de plomo y vidrios opalescentes texturizados."
@@ -44,67 +43,95 @@ const obras = [
 ];
 ---
 
-<section class="py-14 sm:py-20 bg-[#161616] text-white overflow-hidden relative">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center reveal-on-scroll">
-    <span class="text-orange-500 font-bold uppercase tracking-widest text-[11px] block mb-1">Solvencia Técnica &amp; Patrimonio</span>
-    <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
-      Obras Arquitectónicas &amp; Intervenciones
-    </h2>
-    <p class="mt-2 text-xs sm:text-sm text-gray-400 font-light max-w-xl mx-auto leading-relaxed">
-      Nuestra experiencia técnica nos permite ejecutar obras monumentales y vitrales arquitectónicos de alta complejidad para espacios históricos y modernos.
-    </p>
-  </div>
+<section class="py-16 sm:py-24 bg-sapphire-radial text-white overflow-hidden relative border-y border-gold/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
+    <div class="max-w-2xl">
+      <span class="text-gold-champagne font-bold uppercase tracking-[0.22em] text-xs block mb-2">
+        Solvencia Técnica &amp; Proyectos a Medida
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+        Vitrales Arquitectónicos &amp; Restauración
+      </h2>
+      <p class="mt-2.5 text-sm text-porcelain/80 font-light leading-relaxed">
+        Ejecutamos vitrales para arcos y vanos, luminarias monumentales de hotelería y restauración patrimonial de piezas históricas.
+      </p>
+    </div>
 
-  <!-- Carrusel Cíclico Horizontal -->
-  <div class="relative w-full overflow-hidden">
-    <div class="flex gap-4 animate-carousel whitespace-nowrap">
-      {/* Duplicamos el array para lograr efecto infinito */}
-      {[...obras, ...obras].map((obra) => (
-        <div class="inline-block w-72 sm:w-80 shrink-0 bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 shadow-lg group">
-          <div class="aspect-[4/3] overflow-hidden bg-neutral-950">
-            <img
-              src={obra.imagen}
-              alt={obra.titulo}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-4 whitespace-normal space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-400 block">{obra.tipo}</span>
-            <h3 class="text-sm font-bold text-white leading-snug">{obra.titulo}</h3>
-            <p class="text-[11px] text-gray-400 font-light leading-relaxed line-clamp-2">{obra.descripcion}</p>
-            <div class="pt-2">
-              <span class="text-[10px] text-gray-500 block">📍 {obra.lugar}</span>
-            </div>
-          </div>
-        </div>
-      ))}
+    <!-- Controles de carrusel accesibles -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <button
+        type="button"
+        id="carousel-prev"
+        aria-label="Obra anterior"
+        class="h-11 w-11 rounded-full border border-gold/40 bg-sapphire/60 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition cursor-pointer"
+      >
+        &larr;
+      </button>
+      <button
+        type="button"
+        id="carousel-next"
+        aria-label="Obra siguiente"
+        class="h-11 w-11 rounded-full border border-gold/40 bg-sapphire/60 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition cursor-pointer"
+      >
+        &rarr;
+      </button>
     </div>
   </div>
 
-  <div class="mt-8 text-center">
+  <!-- Carrusel Horizontal con Snap Táctil y Scroll Suave -->
+  <div id="patrimonio-track" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto snap-x snap-mandatory flex gap-4 sm:gap-5 pb-4 no-scrollbar">
+    {obras.map((obra) => (
+      <article class="snap-start w-[80vw] sm:w-80 shrink-0 bg-sapphire/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-gold/25 hover:border-gold/70 shadow-lg transition-colors group">
+        <div class="aspect-[4/3] overflow-hidden bg-sapphire">
+          <img
+            src={obra.imagen}
+            alt={obra.titulo}
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
+            loading="lazy"
+          />
+        </div>
+        <div class="p-5 space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-champagne block">{obra.tipo}</span>
+          <h3 class="text-base font-bold text-white leading-snug">{obra.titulo}</h3>
+          <p class="text-xs sm:text-sm text-porcelain/75 font-light leading-relaxed line-clamp-2">{obra.descripcion}</p>
+          <div class="pt-2 border-t border-white/10">
+            <span class="text-xs text-porcelain/75 block font-medium">{obra.lugar}</span>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-center sm:text-left">
     <a
       href="/encargos"
-      class="inline-block bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-xs transition text-xs uppercase tracking-wider"
+      class="btn-bronze-metallic inline-block font-bold px-7 py-3.5 rounded-xl text-xs uppercase tracking-widest"
     >
       Consultar Proyecto Arquitectónico &rarr;
     </a>
   </div>
 </section>
 
+<script>
+  const track = document.getElementById("patrimonio-track");
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+
+  prevBtn?.addEventListener("click", () => {
+    track?.scrollBy({ left: -340, behavior: "smooth" });
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    track?.scrollBy({ left: 340, behavior: "smooth" });
+  });
+</script>
+
 <style>
-  @keyframes carousel {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-
-  .animate-carousel {
-    display: flex;
-    width: max-content;
-    animation: carousel 35s linear infinite;
-  }
-
-  .animate-carousel:hover {
-    animation-play-state: paused;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 </style>

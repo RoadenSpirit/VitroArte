@@ -1,46 +1,104 @@
 ---
+const pathname = Astro.url.pathname;
+const isActive = (path: string) =>
+  path === "/" ? pathname === "/" : pathname.startsWith(path);
 ---
 
-<header class="absolute top-0 left-0 right-0 z-50 bg-gradient-to-b from-[#fcfbf9]/90 via-[#fcfbf9]/40 to-transparent backdrop-blur-[2px] transition-all">
+<header class="sticky top-0 z-40 bg-porcelain/95 backdrop-blur-md transition-all">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
-      <!-- Logo de Autor -->
-      <a href="/" class="flex items-center gap-3 group">
-        <img src="/assets/logo/Logo sin letras.jpg" alt="VitroArte" class="h-12 w-12 rounded-full object-cover shadow-md group-hover:scale-105 transition-transform" />
-        <div class="flex flex-col">
-          <span class="text-2xl font-black tracking-wider text-gray-900 group-hover:text-amber-600 transition-colors">VITROARTE</span>
-          <span class="text-[10px] tracking-widest uppercase font-semibold text-amber-700/80">Iluminación & Cristalería</span>
-        </div>
-      </a>
+    <div class="grid grid-cols-2 md:grid-cols-12 items-center h-16 sm:h-20 gap-2">
+      <!-- Marca (Solo Nombre, sin logo) -->
+      <div class="md:col-span-3 flex items-center">
+        <a href="/" class="group inline-flex flex-col">
+          <span class="font-display text-xl sm:text-2xl font-black tracking-wider text-sapphire group-hover:text-cobalt transition-colors leading-none">
+            VITROARTE
+          </span>
+          <span class="text-[10px] sm:text-[11px] tracking-[0.18em] uppercase font-semibold text-gold-dark mt-0.5">
+            Iluminación &amp; Vitrales
+          </span>
+        </a>
+      </div>
 
-      <!-- Navegación Desktop -->
-      <nav class="hidden md:flex items-center gap-8">
-        <a href="/" class="text-xs font-bold tracking-widest text-gray-800 hover:text-amber-600 uppercase transition">Inicio</a>
-        <a href="/catalogo" class="text-xs font-bold tracking-widest text-gray-800 hover:text-amber-600 uppercase transition">Catálogo</a>
-        <a href="/encargos" class="text-xs font-bold tracking-widest text-gray-800 hover:text-amber-600 uppercase transition">Encargos a Medida</a>
+      <!-- Navegación Desktop Centrada -->
+      <nav class="hidden md:flex md:col-span-6 items-center justify-center gap-8" aria-label="Navegación principal">
+        <a
+          href="/"
+          aria-current={isActive("/") ? "page" : undefined}
+          class="relative text-xs font-bold tracking-widest uppercase py-2 transition text-ink hover:text-cobalt"
+        >
+          <span class={isActive("/") ? "text-cobalt" : ""}>Inicio</span>
+          {isActive("/") && <span class="absolute bottom-0 inset-x-0 h-[2px] bg-bronze-metallic rounded-full"></span>}
+        </a>
+        <a
+          href="/catalogo"
+          aria-current={isActive("/catalogo") ? "page" : undefined}
+          class="relative text-xs font-bold tracking-widest uppercase py-2 transition text-ink hover:text-cobalt"
+        >
+          <span class={isActive("/catalogo") ? "text-cobalt" : ""}>Catálogo</span>
+          {isActive("/catalogo") && <span class="absolute bottom-0 inset-x-0 h-[2px] bg-bronze-metallic rounded-full"></span>}
+        </a>
+        <a
+          href="/encargos"
+          aria-current={isActive("/encargos") ? "page" : undefined}
+          class="relative text-xs font-bold tracking-widest uppercase py-2 transition text-ink hover:text-cobalt"
+        >
+          <span class={isActive("/encargos") ? "text-cobalt" : ""}>Encargos a Medida</span>
+          {isActive("/encargos") && <span class="absolute bottom-0 inset-x-0 h-[2px] bg-bronze-metallic rounded-full"></span>}
+        </a>
       </nav>
 
-      <!-- Selector de Moneda y Carrito -->
-      <div class="flex items-center gap-4">
-        <!-- Selector de Moneda -->
-        <select id="currency-select" class="text-xs font-bold uppercase rounded-lg border bg-white border-amber-200/40 px-2.5 py-1.5 text-gray-800 focus:border-amber-500 focus:outline-none">
-          <option value="USD">USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="CUP">CUP ($)</option>
-        </select>
+      <!-- Selector de Moneda Integrado + Carrito + Menú Móvil -->
+      <div class="md:col-span-3 flex items-center justify-end gap-2 sm:gap-3">
+        <!-- Selector USD / CUP siempre visible -->
+        <div
+          id="nav-currency-widget"
+          class="inline-flex items-center rounded-full bg-sapphire p-1 border border-gold/40 shadow-sm"
+          role="group"
+          aria-label="Selector de moneda"
+        >
+          <button
+            type="button"
+            data-currency="USD"
+            class="curr-pill min-h-[30px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all cursor-pointer"
+          >
+            USD
+          </button>
+          <button
+            type="button"
+            data-currency="CUP"
+            class="curr-pill min-h-[30px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all cursor-pointer"
+          >
+            CUP
+          </button>
+        </div>
 
-        <!-- Botón del Carrito -->
-        <button id="open-cart-btn" class="relative p-2.5 rounded-full bg-white hover:bg-amber-500 hover:text-white text-amber-900 shadow-sm border border-amber-200/40 transition duration-200">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <!-- Botón Carrito -->
+        <button
+          id="open-cart-btn"
+          type="button"
+          aria-label="Abrir carrito de compra"
+          class="relative min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] flex items-center justify-center rounded-full bg-white hover:bg-cobalt hover:text-white text-sapphire shadow-sm border border-porcelain-border transition duration-200 cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          <span id="cart-counter" class="absolute -top-1 -right-1 bg-amber-500 text-white text-[11px] font-black rounded-full h-5 w-5 flex items-center justify-center shadow">
+          <span
+            id="cart-counter"
+            class="hidden absolute -top-1 -right-1 bg-bronze-metallic text-sapphire text-[10px] font-black rounded-full h-5 w-5 items-center justify-center shadow-sm"
+          >
             0
           </span>
         </button>
 
         <!-- Menú Hamburguesa Móvil -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-amber-50">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="md:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-sapphire hover:bg-porcelain-soft transition cursor-pointer"
+        >
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -49,12 +107,14 @@
     </div>
 
     <!-- Menú Móvil Desplegable -->
-    <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-amber-200/20 flex flex-col gap-3">
-      <a href="/" class="text-xs font-bold tracking-widest text-gray-800 hover:text-amber-600 uppercase py-1">Inicio</a>
-      <a href="/catalogo" class="text-xs font-bold tracking-widest text-gray-800 hover:text-amber-600 uppercase py-1">Catálogo</a>
-      <a href="/encargos" class="text-xs font-bold tracking-widest text-gray-800 hover:text-amber-600 uppercase py-1">Encargos a Medida</a>
+    <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-porcelain-border flex flex-col gap-1 bg-porcelain">
+      <a href="/" class={`text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-xl transition ${isActive("/") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Inicio</a>
+      <a href="/catalogo" class={`text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-xl transition ${isActive("/catalogo") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Catálogo</a>
+      <a href="/encargos" class={`text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-xl transition ${isActive("/encargos") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Encargos a Medida</a>
     </div>
   </div>
+  <!-- Filete inferior en Bronce Metálico Brillante -->
+  <div class="h-[1.5px] w-full bg-bronze-metallic opacity-80"></div>
 </header>
 
 <script>
@@ -66,23 +126,74 @@
     const cart = getCart();
     const totalItems = cart.reduce((acc: number, i: any) => acc + i.quantity, 0);
     counter.textContent = totalItems.toString();
+    if (totalItems > 0) {
+      counter.classList.remove("hidden");
+      counter.classList.add("flex");
+    } else {
+      counter.classList.add("hidden");
+      counter.classList.remove("flex");
+    }
   }
 
-  const currencySelect = document.getElementById("currency-select") as HTMLSelectElement;
-  if (currencySelect) {
-    currencySelect.value = getSelectedCurrency();
-    currencySelect.addEventListener("change", (e: any) => {
-      setSelectedCurrency(e.target.value);
+  function syncCurrencyPills() {
+    const active = getSelectedCurrency();
+    document.querySelectorAll<HTMLButtonElement>("#nav-currency-widget .curr-pill").forEach((btn) => {
+      const curr = btn.getAttribute("data-currency");
+      if (curr === active) {
+        btn.classList.add("bg-bronze-metallic", "text-sapphire", "shadow-sm");
+        btn.classList.remove("text-porcelain/80", "hover:text-white");
+        btn.setAttribute("aria-pressed", "true");
+      } else {
+        btn.classList.remove("bg-bronze-metallic", "text-sapphire", "shadow-sm");
+        btn.classList.add("text-porcelain/80", "hover:text-white");
+        btn.setAttribute("aria-pressed", "false");
+      }
     });
   }
 
+  document.querySelectorAll<HTMLButtonElement>("#nav-currency-widget .curr-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const curr = btn.getAttribute("data-currency");
+      if (curr) setSelectedCurrency(curr);
+    });
+  });
+
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
-  mobileBtn?.addEventListener("click", () => {
-    mobileMenu?.classList.toggle("hidden");
+
+  function closeMobileMenu() {
+    if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+      mobileMenu.classList.add("hidden");
+      mobileBtn?.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  mobileBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isHidden = mobileMenu?.classList.toggle("hidden");
+    mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (mobileMenu && !mobileMenu.contains(e.target as Node) && e.target !== mobileBtn) {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMobileMenu();
   });
 
   window.addEventListener("cart-updated", updateCounter);
-  document.addEventListener("DOMContentLoaded", updateCounter);
-  updateCounter();
+  window.addEventListener("currency-changed", syncCurrencyPills);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      updateCounter();
+      syncCurrencyPills();
+    });
+  } else {
+    updateCounter();
+    syncCurrencyPills();
+  }
 </script>

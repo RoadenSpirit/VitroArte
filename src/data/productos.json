@@ -104,5 +104,57 @@
     "es_encargo": true,
     "imagen": "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg",
     "imagen_secundaria": "/assets/legacy/carousel/Vitral_arreglado/IMG4.jpg"
+  },
+  {
+    "id": 9,
+    "nombre": "Lámpara Tiffany Zafiro Nocturno",
+    "categoria": "Lámparas",
+    "subcategoria": "Lámpara de Mesa",
+    "precio_usd": 165,
+    "descripcion": "Pantalla abombada en cristal cobalto y nácar con base metálica patinada en bronce envejecido.",
+    "dimensiones": "42 cm alto x 28 cm diámetro",
+    "tecnica": "Cinta de cobre y soldadura de estaño (Tiffany)",
+    "disponible": true,
+    "imagen": "/assets/legacy/collection/ProdoIMG14.jpg",
+    "imagen_secundaria": "/assets/legacy/collection/ProdoIMG15.JPG"
+  },
+  {
+    "id": 10,
+    "nombre": "Aplique Mural Brisa del Caribe",
+    "categoria": "Lámparas",
+    "subcategoria": "Aplique de Pared",
+    "precio_usd": 110,
+    "descripcion": "Luminaria mural semicilíndrica pensada para galerías, pasillos coloniales y terrazas techadas.",
+    "dimensiones": "32 cm alto x 18 cm ancho",
+    "tecnica": "Vitral emplomado y soporte forjado",
+    "disponible": true,
+    "imagen": "/assets/legacy/collection/ProdoIMG18.JPG",
+    "imagen_secundaria": "/assets/legacy/collection/ProdoIMG19.JPG"
+  },
+  {
+    "id": 11,
+    "nombre": "Bandeja Escultórica Cristal Azul",
+    "categoria": "Cristalería",
+    "subcategoria": "Cristalería de Mesa",
+    "precio_usd": 70,
+    "descripcion": "Bandeja artesanal en vidrio fusionado con vetas cobalto y borde pulido al fuego.",
+    "dimensiones": "36 cm largo x 18 cm ancho",
+    "tecnica": "Fusing artesanal en horno cerámico",
+    "disponible": true,
+    "imagen": "/assets/legacy/collection/ProdoIMG28.jpg",
+    "imagen_secundaria": "/assets/legacy/collection/ProdoIMG29.jpg"
+  },
+  {
+    "id": 12,
+    "nombre": "Copa Ceremonial Tallada",
+    "categoria": "Cristalería",
+    "subcategoria": "Decoración",
+    "precio_usd": 65,
+    "descripcion": "Pieza decorativa de cristal soplado con talla geométrica y destellos dorados en el cáliz.",
+    "dimensiones": "24 cm alto x 11 cm boca",
+    "tecnica": "Soplado libre y talla manual",
+    "disponible": true,
+    "imagen": "/assets/legacy/collection/ProdoIMG32.jpg",
+    "imagen_secundaria": "/assets/legacy/collection/ProdoIMG33.JPG"
   }
 ]

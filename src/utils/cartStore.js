@@ -1,36 +1,106 @@
-// store.js - Manejo del carrito y multimoneda en cliente
+// cartStore.js - Manejo del carrito, multimoneda (USD / CUP) y sincronización con API
 const CART_KEY = 'vitroarte_cart';
 const CURRENCY_KEY = 'vitroarte_currency';
 
+export const API_BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.PUBLIC_API_URL) || '';
+
 export const RATES = {
   USD: { symbol: '$', rate: 1, label: 'USD' },
-  EUR: { symbol: '€', rate: 0.92, label: 'EUR' },
-  CUP: { symbol: '$', rate: 350, label: 'CUP' }
+  CUP: { symbol: '$', rate: 350, label: 'CUP' },
 };
 
 export function getSelectedCurrency() {
   if (typeof window === 'undefined') return 'USD';
-  return localStorage.getItem(CURRENCY_KEY) || 'USD';
+  const saved = localStorage.getItem(CURRENCY_KEY);
+  return saved === 'CUP' ? 'CUP' : 'USD';
 }
 
 export function setSelectedCurrency(currency) {
+  const valid = currency === 'CUP' ? 'CUP' : 'USD';
   if (typeof window !== 'undefined') {
-    localStorage.setItem(CURRENCY_KEY, currency);
-    window.dispatchEvent(new CustomEvent('currency-changed', { detail: currency }));
+    localStorage.setItem(CURRENCY_KEY, valid);
+    window.dispatchEvent(new CustomEvent('currency-changed', { detail: valid }));
   }
 }
 
 export function formatPrice(amountUsd, currency) {
   const curr = currency || getSelectedCurrency();
   const info = RATES[curr] || RATES.USD;
-  const converted = Math.round(amountUsd * info.rate);
-  return `${info.symbol} ${converted.toLocaleString()} ${info.label}`;
+  const converted = Math.round(Number(amountUsd || 0) * info.rate);
+  return `${info.symbol}${converted.toLocaleString('en-US')} ${info.label}`;
+}
+
+export function formatPriceParts(amountUsd, currency) {
+  const curr = currency || getSelectedCurrency();
+  const info = RATES[curr] || RATES.USD;
+  const converted = Math.round(Number(amountUsd || 0) * info.rate);
+  return {
+    amount: `${info.symbol}${converted.toLocaleString('en-US')}`,
+    label: info.label,
+  };
+}
+
+/**
+ * Sincroniza la tasa CUP/USD desde el microservicio FastAPI si está disponible.
+ */
+export async function syncConfigFromApi() {
+  if (typeof window === 'undefined') return;
+  try {
+    const res = await fetch(`${API_BASE}/api/config`, { signal: AbortSignal.timeout(2500) });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && typeof data.tasa_cup === 'number' && data.tasa_cup > 0) {
+      RATES.CUP.rate = data.tasa_cup;
+      window.dispatchEvent(new CustomEvent('currency-changed', { detail: getSelectedCurrency() }));
+    }
+  } catch {
+    // Fallback silencioso a tasa local por defecto
+  }
+}
+
+/**
+ * Obtiene el mapa de disponibilidad en vivo { [id]: boolean } desde FastAPI.
+ */
+export async function fetchStockStatus() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const res = await fetch(`${API_BASE}/api/productos/estado`, { signal: AbortSignal.timeout(2500) });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Actualiza todos los elementos .price-tag[data-usd] visibles en el DOM.
+ */
+export function refreshDomPrices(root = document) {
+  if (typeof window === 'undefined') return;
+  const curr = getSelectedCurrency();
+  root.querySelectorAll('.price-tag[data-usd]').forEach((el) => {
+    const usd = parseFloat(el.getAttribute('data-usd') || '0');
+    const { amount, label } = formatPriceParts(usd, curr);
+    const amountEl = el.querySelector('.price-amount');
+    const labelEl = el.querySelector('.price-currency');
+    if (amountEl && labelEl) {
+      amountEl.textContent = amount;
+      labelEl.textContent = label;
+    } else {
+      el.textContent = `${amount} ${label}`;
+    }
+  });
 }
 
 export function getCart() {
   if (typeof window === 'undefined') return [];
-  const stored = localStorage.getItem(CART_KEY);
-  return stored ? JSON.parse(stored) : [];
+  try {
+    const stored = localStorage.getItem(CART_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
 }
 
 export function saveCart(items) {
@@ -52,7 +122,7 @@ export function addToCart(product, quantity = 1) {
       precio_usd: product.precio_usd,
       imagen: product.imagen,
       categoria: product.categoria,
-      quantity
+      quantity,
     });
   }
   saveCart(cart);

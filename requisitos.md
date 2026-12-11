@@ -1,89 +1,71 @@
-# Requisitos del Proyecto: VitroArte (Tienda de Iluminación y Cristalería)
+# Requisitos del Proyecto: VitroArte (E-commerce + Notificación WhatsApp)
 
-## Visión del Proyecto y Modelo Comercial
-VitroArte es una marca de diseño y manufactura artística de iluminación, cristalería y vitrales emplomados de autor.
-- **Lámparas y Cristalería:** Diseños cerrados de autor con piezas fijas (no personalizables). El cliente puede añadirlas al carrito y comprar las unidades disponibles.
-- **Vitrales:** Piezas exclusivas y obras artísticas bajo encargo. El cliente completa una solicitud detallando medidas, entorno y concepto deseado.
-- **Flujo de Venta y Tickets:**
-  1. El cliente selecciona productos fijos en el carrito o envía una solicitud de encargo de vitral.
-  2. La web genera un **Ticket de Compra / Encargo** único con el detalle completo y precios (soporte multimoneda: USD / EUR / CUP).
-  3. El ticket se envía al backend y genera una notificación directa hacia el vendedor mediante el contenedor Docker **`baileys-sales-api`** (WhatsApp en puerto 3000).
-  4. La web ofrece al cliente la opción de abrir una conversación directa en WhatsApp prellenada con su código de ticket para acordar pago y despacho personalizado.
+**Última actualización:** Diciembre 2026  
+**Identidad de Marca:** [BRAND_VITROARTE.md](./BRAND_VITROARTE.md) (*Porcelana, Zafiro y Oro*)  
+**Público Objetivo:** Caribe y Diáspora (Cuba, República Dominicana y clientes en el exterior), tono editorial de lujo artesanal.  
+**Canal de Notificación:** Doble notificación automática por servidor vía FastAPI → `baileys-sales-api` (`localhost:3000`) al vendedor y al cliente.
 
-## Arquitectura del Sistema
-- **Frontend / Catálogo:** Astro SSG + Tailwind CSS (desplegado en Hostinger Web Apps o estático).
-- **Catálogo de Datos:** `src/data/productos.json` y Markdown (sin sobrecarga de base de datos SQL para el catálogo).
-- **Microservicio Backend (VPS):** FastAPI ultraligero (< 45MB RAM) gestionado por Caddy / Uvicorn.
-- **Canal de Notificaciones:** Integración directa por red local con `baileys-sales-api` (WhatsApp API ya activa en VPS).
-- **Sistema de Diseño (Impeccable):** Documentado con `PRODUCT.md` y `DESIGN.md` con detección automática de anti-patrones y tokens normativos.
+---
+
+## Características Completadas
+
+### Base, Identidad y Planificación
+- [x] **Base Frontend Astro + Tailwind:** Estructura de páginas (`/`, `/catalogo`, `/encargos`, `/producto/[product]`), tipografías locales (`Goodnight London Sans`) y compilación estática (`astro check && astro build`).
+- [x] **Curaduría de Catálogo de Prueba (`src/data/productos.json`):** 12 piezas pobladas con fotografías reales locales en `public/assets/legacy/` (6 Lámparas, 4 Cristalería, 2 Vitrales por encargo).
+- [x] **Definición de Identidad y Paleta (*Porcelana, Zafiro y Oro*):** Documentada en `BRAND_VITROARTE.md` a partir del catálogo físico de referencia.
+
+### Fase A: Sistema de Diseño y Navegación (*Porcelana, Zafiro y Oro*)
+- [x] **RF-01.1 — Tokens y Paleta Oficial:** Configurados en `tailwind.config.mjs` (`porcelain`, `sapphire`, `cobalt`, `gold`, `ink`) y aplicados en `Layout.astro` y componentes activos.
+- [x] **RF-01.2 — Navegación y Footer Actualizados:** `Nav.astro` sticky en Porcelana/Cobalto y `Footer.astro` en Azul Zafiro Nocturno (`#0F2342`) con alcance Caribe & Diáspora.
+- [x] **RF-01.3 — Tipografía Legible:** `Goodnight London Sans` para titulares y sans-serif limpia para cuerpo, precios y formularios.
+
+### Fase B: Multimoneda Global Flotante (`USD` / `CUP`)
+- [x] **RF-02.1 — Selector de Moneda Flotante:** `CurrencyFloating.astro` fijo en pantalla para alternar `USD` y `CUP` (eliminado `EUR`).
+- [x] **RF-02.2 — Reactividad Total de Precios:** `refreshDomPrices()` y `currency-changed` conectados en `Layout`, `Hero`, `Card`, `/producto/[product]`, `ModalCompraRapida` y `CartDrawer`.
+- [x] **RF-02.3 — Tasa Dinámica desde Backend:** `syncConfigFromApi()` en `cartStore.js` con fallback seguro.
+
+### Fase C: Reestructuración Integral de la Landing Page (`/`)
+- [x] **RF-03.1 — Hero Innovador "Escaparate de Luz Viva":** Selector interactivo de 3 líneas + interruptor *Luz de Día / Encendida* + precio reactivo en vivo.
+- [x] **RF-03.2 — Piezas Disponibles (`Manufacturas.astro`):** Selección de piezas fijas con enlaces por categoría hacia `/catalogo`.
+- [x] **RF-03.3 — Propuesta de Valor (`ValueProps.astro`):** 3 pilares adaptados a la paleta azul/dorado y enfoque Caribe & Diáspora.
+- [x] **RF-03.4 — Galería Patrimonial (`CarruselPatrimonio.astro`):** Rediseñada en Azul Zafiro Nocturno absorbiendo servicios arquitectónicos y retirando `ServiciosTaller.astro` de `index.astro`.
+- [x] **RF-03.5 — Cierre Dual (`ConversionFinal.astro`):** Tarjetas contrastadas hacia `/catalogo` y `/encargos` con textos `USD / CUP`.
+
+### Fase D: Catálogo, Fichas Técnicas e Inventario Híbrido (Cliente)
+- [x] **RF-04.1 — Catálogo `/catalogo`:** Paleta Porcelana/Zafiro/Oro, soporte de filtro por URL `?cat=...` y sincronización de disponibilidad vía `fetchStockStatus()`.
+- [x] **RF-04.2 — Ficha Técnica `/producto/[product]`:** Enlace corregido a `/encargos`, precio reactivo `USD`/`CUP` y bloqueo de compra si la pieza figura agotada en API.
+
+### Fase E: Carrito, Compra Rápida y Encargos (Cliente, sin `wa.me`)
+- [x] **RF-05.1 — Carrito (`CartDrawer.astro`):** Validación obligatoria de Nombre + WhatsApp con código de país, envío a `POST /api/tickets` y comprobante `#VA-XXXX` en pantalla.
+- [x] **RF-05.2 — Compra Rápida (`ModalCompraRapida.astro`):** Conectado a `POST /api/tickets` con precio reactivo y comprobante `#VA-XXXX`.
+- [x] **RF-05.3 — Encargos (`/encargos`):** Conectado a `POST /api/encargos` con confirmación `#ENC-XXXX` en pantalla.
 
 ---
 
 ## Características Pendientes
 
-### Fase 1: Planificación y Requisitos Detallados
-- [x] Definición del modelo comercial (Venta con Carrito + Tickets de compra WhatsApp + Encargos de Vitrales).
-- [x] Definición de catálogo fijo (lámparas no personalizables) vs encargos abiertos (vitrales).
-- [x] Especificación de política multimoneda (USD / EUR / CUP).
-- [x] Identificación de infraestructura de notificación (`baileys-sales-api` en puerto 3000 de la VPS).
-- [x] Aprobación formal de los requisitos y arquitectura.
+### Fase F: Microservicio Backend (`FastAPI` + `SQLite` + `baileys-sales-api`)
+- [ ] **RF-06.1 — Estructura y Base de Datos (`backend/`):** Proyecto FastAPI ultraligero con SQLite (`tickets`, `ticket_items`, `encargos`, `productos_estado`, `configuracion`).
+- [ ] **RF-06.2 — Endpoints Públicos:** `GET /api/config`, `GET /api/productos/estado`, `POST /api/tickets`, `POST /api/encargos`.
+- [ ] **RF-06.3 — Notificación Automática Doble WhatsApp:** Integración HTTP local con `baileys-sales-api` (`http://localhost:3000`, header `x-api-key`) enviando confirmación automática al vendedor y al teléfono del cliente.
+- [ ] **RF-06.4 — Gestión Ligera de Pedidos y Stock:** Endpoints protegidos (y/o vista admin ligera) para listar pedidos/encargos, actualizar estado, marcar piezas únicas como vendidas/disponibles y editar tasa `CUP`.
 
-### Fase 2: Curaduría de Datos y Activos
-- [x] Extraer y clasificar imágenes en alta calidad desde `VitroArteWeb` y `VitroArteToProd` (Lámparas, Cristalería, Vitrales).
-- [x] Crear el esquema y base de datos local `src/data/productos.json` (id, nombre, categoría, dimensiones, técnica, precio, moneda, fotos, stock/estado).
-- [x] Redactar las fichas técnicas artesanales y textos de autor para cada pieza fija y de vitral.
-
-### Fase 3: Frontend Astro + Tailwind (Hostinger)
-- [x] Rediseño editorial Hero de autor (Tríptico Escultórico de Gran Calado):
-  - Encabezado asimétrico sin etiquetas banales ("La Luz Forjada en Cristal y Plomo").
-  - Tríptico de exhibición física en grid 12 columnas: Lámpara Colonial de Mesa (4 cols), Vitral Monumental 1800 en Plaza San Juan de Dios (5 cols protagonista) y Flor de Loto Tiffany (3 cols).
-  - Eliminación de placeholders, cajitas flotantes genéricas y sombras artificiales.
-  - Firma de taller y especificación técnica de materiales en la base (Técnica, Materia Prima, Estructura, Taller).
-  - Verificación limpia sin anti-patrones con detector mecánico Impeccable (`detect.mjs`).
-- [x] Inicializar la estructura limpia rescatando y modernizando los componentes visuales existentes (`Hero`, `BannerAbout`, `Gallery`, `Movieprincipal`, `Card`, `Best`, `Nav`, `Footer`).
-- [x] Desarrollar Layout principal con selector de moneda (USD/EUR/CUP) y Drawer lateral del carrito interactivo.
-- [x] Desarrollar Catálogo interactivo (`/Shop`) con filtrado por categoría (Todos, Lámparas, Cristalería, Vitrales).
-- [x] Desarrollar Ficha dinámica de Producto (`/ProductOverbiew/[product]`) con galería de fotos, ficha técnica y botón de carrito o encargo.
-- [x] Desarrollar Formulario de encargo personalizado de vitrales con canalización formateada a WhatsApp.
-- [x] Desarrollar generación automática de Ticket de Compra (`#VA-XXXX`) desde el Carrito con derivación directa a WhatsApp.
-- [x] Compilación estática de producción verificada (`astro check && astro build` exitoso).
-- [x] Establecer esquema de trabajo del skill Impeccable (`PRODUCT.md`, `DESIGN.md`).
-- [x] Corrección y simplificación de Card (imagen pura con zoom suave `scale-105` y pie ultra-compacto).
-- [x] Catálogo Pinterest de alta densidad con márgenes mínimos (`gap-3`).
-- [x] Rediseño integral de la página de inicio (Landing Page de alto impacto):
-  - Hero centrado con gradiente sutil ámbar, badge animado, tipografía sobria y métricas clave.
-  - Selección de catálogo reducida y armónica (3 piezas clave) con escala controlada.
-  - Nueva sección narrativa `ValueProps.astro` (Propuesta de valor: autor, técnica emplomada y atención personalizada).
-  - Nueva sección `FeaturedWork.astro` con caso de éxito patrimonial (Restaurante 1800 en Plaza San Juan de Dios, Camagüey).
-  - Flujo narrativo editorial continuo: Hero -> Catálogo Selecto -> Propuesta de Valor -> El Taller -> Caso Emblemático -> Archivo Visual -> Trayectoria -> Contacto.
-- [x] Refinamiento de escalas, proporción y animaciones fluidas:
-  - Eliminación de imágenes gigantes descontextualizadas en toda la web.
-  - Inclusión de tríptico visual de escala moderada en Hero para reflejar variedad de oficio (lámpara ámbar, vitral y flor de loto).
-  - Integración de animaciones fluidas `reveal-on-scroll` vía `IntersectionObserver` con aceleración por hardware.
-  - Reducción general de contenedores a anchos armónicos (`max-w-4xl` y `max-w-5xl`) para una lectura de lujo descansada.
-
-### Fase 4: Microservicio FastAPI (VPS)
-- [ ] Crear estructura del microservicio en carpeta `backend/` con `FastAPI` y dependencias mínimas (`pydantic`, `httpx`).
-- [ ] Implementar endpoint `POST /api/tickets`: Recibe el ticket, lo guarda en SQLite local mínimo y lo despacha a `baileys-sales-api:3000`.
-- [ ] Implementar endpoint `POST /api/encargos`: Recibe solicitudes de vitrales a medida y notifica por WhatsApp.
-- [ ] Configurar CORS y proxy inverso en Caddy para exponer la API pública de forma segura.
-
-### Fase 5: Verificación y Despliegue
-- [ ] Pruebas end-to-end de envío de cotizaciones desde el frontend hacia el microservicio.
-- [ ] Sincronización continua de cambios a GitHub `RoadenSpirit/VitroArte` y verificación en vivo en Hostinger.
+### Fase G: Limpieza, Despliegue y Verificación E2E
+- [ ] **RF-07.1 — Limpieza de Código Legado:** Retirar archivos JS muertos en `src/utils/` y componentes sin uso que apuntan al antiguo `localhost:8000`.
+- [ ] **RF-07.2 — Despliegue y Proxy:** Configurar `PUBLIC_API_URL` en Astro (Hostinger) + servicio `systemd` y proxy inverso con CORS en Caddy (VPS `carmay-dev`).
+- [ ] **RF-07.3 — Pruebas E2E:** Verificar flujo completo Frontend → FastAPI → SQLite → Baileys WhatsApp.
 
 ---
 
-## Características Completadas
-- [x] Diagnóstico de recursos de la VPS (CPU, memoria swap y procesos activos analizados).
-- [x] Análisis a fondo de los 3 repositorios legados (`VitroArteWeb`, `VitroArteTienda`, `VitroArteToProd`).
-- [x] Selección del stack tecnológico híbrido optimizado (Astro SSG + FastAPI ultraligero).
-- [x] Creación del archivo base `requisitos.md` respetando la regla innegociable del proyecto.
-- [x] Migración y reutilización de todos los componentes visuales y fotografías originales sin empezar de cero.
-- [x] Sistema multimoneda dinámico y carrito con tickets de WhatsApp operativos.
-- [x] Limpieza profunda de anti-patrones de diseño y activos placeholders.
-- [x] Integración formal del flujo de trabajo Impeccable (tokens, producto, detector sin fallos).
-- [x] Simplificación de cards (imagen pura + hover scale suave) y ajuste de escala global.
-- [x] Catálogo Pinterest de alta densidad con márgenes mínimos para mezclar fotos orgánicamente.
-- [x] Landing page de alto estándar con storytelling estructurado, centrado estético y casos emblemáticos.
-- [x] Proporciones refinadas sin imágenes gigantes y animaciones de scroll fluidas.
+## Mapa de Revisión Sección por Sección (UI/UX en Vivo)
+- [x] **1. Hero (`src/component/Hero.astro`):** Aprobado en producción (`https://vitro-arte.vercel.app`) — Arco gigante edge-to-edge en viewport exacto, bloque Azul Zafiro Radial centrado, efecto bronce metálico brillante y los 3 pilares oficiales (+14 años, fabricación manual & pulida, iluminación eficiente & a medida).
+- [x] **2. Navegación y Moneda (`src/component/Nav.astro`):** Aprobado en producción — Sin logo, menú centrado, selector `USD | CUP` integrado siempre visible, filete bronce metálico y diseño responsive mobile-first.
+- [x] **3. Piezas Disponibles y Tarjetas (`Manufacturas.astro` + `Card.astro`):** Aprobado en producción — Muestra curada de 4 piezas, card comprimida centrada en fotografía con botón directo al carrito y "Pedir/Hazla Tuya", grid 2×2 en móvil y regla `1 Sección = 1 Viewport` aplicada.
+- [ ] **4. Propuesta de Valor (`ValueProps.astro`)** ← *Siguiente*
+- [ ] **5. Galería Patrimonial (`CarruselPatrimonio.astro`)**
+- [ ] **6. Cierre Dual y Pie de Página (`ConversionFinal.astro` + `Footer.astro`)**
+- [ ] **7. Página de Catálogo (`Heroshop.astro` + `catalogo.astro`)**
+- [ ] **8. Ficha de Producto (`/producto/[product].astro`)**
+- [ ] **9. Página de Encargos (`/encargos.astro`)**
+- [ ] **10. Carrito y Compra Rápida (`CartDrawer.astro` + `ModalCompraRapida.astro`)**
+- [ ] **11. Backend FastAPI + Doble Notificación WhatsApp (`baileys-sales-api`)**

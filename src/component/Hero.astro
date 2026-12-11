@@ -1,178 +1,80 @@
 ---
 ---
 
-<section id="hero-atelier" class="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-between bg-[#FAF8F5] text-neutral-900 select-none overflow-hidden pt-24 sm:pt-28 pb-8">
-  
-  <!-- =========================================================
-       CAPA 0: ATMÓSFERA DE LUZ SOLAR & CRISTAL TEXTURIZADO
-       ========================================================= -->
-  <div class="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-    <!-- Baño de sol cálido diagonal (ventana alta de taller) -->
-    <div class="absolute -top-40 right-0 w-[65vw] h-[85vh] bg-[radial-gradient(ellipse_at_top_right,rgba(251,191,36,0.18)_0%,rgba(245,158,11,0.06)_50%,transparent_75%)] blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-[45vw] h-[55vh] bg-[radial-gradient(ellipse_at_bottom_left,rgba(217,119,6,0.08)_0%,transparent_70%)] blur-2xl"></div>
+<section
+  id="hero-atelier"
+  class="relative w-full h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] bg-sapphire text-white overflow-hidden border-b-2 border-gold/50"
+>
+  <!-- ARCO GIGANTE EDGE-TO-EDGE QUE OCUPA EL 100% DEL VIEWPORT -->
+  <div class="relative w-full h-full p-[2px] sm:p-[3px] rounded-t-[130px] sm:rounded-t-[340px] lg:rounded-t-[520px] bg-bronze-metallic">
+    <div class="relative w-full h-full rounded-t-[128px] sm:rounded-t-[337px] lg:rounded-t-[517px] overflow-hidden bg-sapphire">
+      <img
+        src="/assets/legacy/carousel/Vitral_arreglado/IMG5.jpg"
+        alt="Vitral artístico e iluminación artesanal de VitroArte"
+        class="w-full h-full object-cover object-center brightness-95 contrast-105"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <!-- Velo radial zafiro para dar profundidad y legibilidad al bloque central -->
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(15,35,66,0.42)_0%,rgba(15,35,66,0.78)_100%)]"
+        aria-hidden="true"
+      ></div>
 
-    <!-- Trama sutil de textura de lino / lienzo arquitectónico -->
-    <div class="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#78350f_1px,transparent_1px)] [background-size:24px_24px]"></div>
-  </div>
-
-  <!-- =========================================================
-       CUERPO PRINCIPAL: TRÍPTICO DE AUTOR (EXHIBICIÓN EDITORIAL)
-       ========================================================= -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex flex-col justify-center my-auto relative z-10">
-    
-    <!-- ENCABEZADO EDITORIAL ASIMÉTRICO (Letras Monumentales de Autor) -->
-    <div class="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-12 border-b border-neutral-300/60 pb-6">
-      <div class="max-w-2xl">
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-neutral-900 tracking-tight leading-[0.98]">
-          La Luz Forjada <br>
-          <span class="font-serif italic font-normal text-amber-700">en Cristal y Plomo</span>
-        </h1>
-      </div>
-
-      <div class="lg:max-w-md text-left lg:text-right space-y-3">
-        <p class="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-          Taller de iluminación de autor y vitrales emplomados en Camagüey. Uniendo técnicas coloniales centenarias con conceptos arquitectónicos de vanguardia.
-        </p>
-        <div class="flex items-center lg:justify-end gap-3 text-xs font-semibold uppercase tracking-widest text-neutral-800">
-          <a href="/catalogo" class="hover:text-amber-700 transition flex items-center gap-1 group">
-            <span>Explorar Catálogo</span>
-            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </a>
-          <span class="text-neutral-300">/</span>
-          <a href="/encargos" class="hover:text-amber-700 transition">
-            Encargos a Medida
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- EL TRÍPTICO DE AUTOR: 3 ARTEFACTOS VIVOS EN ESCALA ESCULTÓRICA -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-      
-      <!-- PANEL 1: Lámpara de Mesa Escultórica (4 cols) -->
-      <div class="md:col-span-4 group relative rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-amber-300/80 transition-all duration-500 flex flex-col justify-between">
-        <div class="relative w-full aspect-[4/5] overflow-hidden bg-neutral-100">
-          <img
-            src="/assets/legacy/collection/ProdoIMG1.jpg"
-            alt="Lámpara Colonial de Taller"
-            class="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
-            loading="eager"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
-          
-          <div class="absolute top-3 left-3">
-            <span class="px-2.5 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-white/90 text-neutral-900 shadow-xs backdrop-blur-xs">
-              Luminaria
+      <!-- SECCIÓN EN AZUL CENTRADA SOBRE EL ARCO GIGANTE -->
+      <div class="absolute inset-0 flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-2xl rounded-2xl sm:rounded-3xl bg-sapphire-radial/90 backdrop-blur-md border border-gold/50 px-4 py-5 sm:px-10 sm:py-8 text-center shadow-2xl space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center justify-center gap-2 sm:gap-3">
+            <span class="h-[1.5px] w-4 sm:w-6 bg-bronze-metallic inline-block"></span>
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-gold-champagne">
+              Taller de Vitrales e Iluminación
             </span>
+            <span class="h-[1.5px] w-4 sm:w-6 bg-bronze-metallic inline-block"></span>
           </div>
 
-          <div class="absolute bottom-3 left-3 right-3 text-white">
-            <span class="text-[9px] uppercase tracking-widest text-amber-300 block font-bold">Oficio de Taller</span>
-            <h3 class="text-sm sm:text-base font-bold leading-tight drop-shadow-xs">Lámpara Colonial de Mesa</h3>
-          </div>
-        </div>
-
-        <div class="p-4 bg-white flex items-center justify-between border-t border-neutral-100">
-          <span class="text-xs text-neutral-500 font-light">Soldadura de estaño pulida</span>
-          <a href="/catalogo" class="text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider">
-            Ver Pieza &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- PANEL 2: El Vitral Monumental de Medio Punto (PROTAGONISTA CENTRAL - 5 cols) -->
-      <div class="md:col-span-5 group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-md hover:shadow-2xl hover:border-amber-400/90 transition-all duration-500 flex flex-col justify-between">
-        <div class="relative w-full aspect-[4/5] sm:aspect-[4/5] overflow-hidden">
-          <img
-            src="/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg"
-            alt="Vitral Restaurante 1800 - Camagüey"
-            class="w-full h-full object-cover object-center filter brightness-[1.04] contrast-[1.1] group-hover:scale-105 transition-transform duration-700 ease-out"
-            loading="eager"
-            fetchpriority="high"
-          />
-          <!-- Halo cálido que simula luz retroproyectada -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-          
-          <div class="absolute top-3 left-3 flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-amber-500 text-amber-950 shadow-xs">
-              Obra Monumental
+          <h1 class="text-[1.75rem] leading-[1.06] sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
+            Luz, Cristal y Bronce <br />
+            <span class="font-serif italic font-semibold text-bronze-metallic">
+              Hechos a Mano
             </span>
-            <span class="px-2 py-1 rounded-md text-[9px] font-medium tracking-wider bg-black/60 text-white backdrop-blur-xs">
-              1.60 × 0.90 m
-            </span>
+          </h1>
+
+          <p class="text-xs sm:text-sm lg:text-base text-porcelain/85 font-light leading-relaxed max-w-xl mx-auto">
+            Lámparas de autor, cristalería artística y vitrales elaborados pieza por pieza para lograr la iluminación eficiente y el acabado moderno que tu espacio necesita.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3.5 pt-1">
+            <a
+              href="/catalogo"
+              class="btn-bronze-metallic inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-widest px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl"
+            >
+              <span>Ver Piezas Disponibles</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="/encargos"
+              class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 sm:py-3.5 rounded-xl border border-gold/45 transition"
+            >
+              <span>Encargar a Medida</span>
+            </a>
           </div>
 
-          <div class="absolute bottom-4 left-4 right-4 text-white space-y-1">
-            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold block">Intervención Patrimonial</span>
-            <h2 class="text-lg sm:text-xl font-black leading-tight drop-shadow-md">Vitral Restaurante 1800</h2>
-            <p class="text-xs text-neutral-300 font-light line-clamp-2">
-              Cañuela de plomo forjada y vidrio catedral de alta refracción en la Plaza San Juan de Dios.
-            </p>
+          <!-- 3 Pilares Oficiales de la Marca -->
+          <div class="pt-3 border-t border-gold/25 grid grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto text-center">
+            <div>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-champagne/85 block">Experiencia</span>
+              <span class="text-[11px] sm:text-sm font-bold text-white leading-tight block">+14 Años de Oficio</span>
+            </div>
+            <div>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-champagne/85 block">Fabricación</span>
+              <span class="text-[11px] sm:text-sm font-bold text-white leading-tight block">Manual &amp; Pulida</span>
+            </div>
+            <div>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-champagne/85 block">Iluminación</span>
+              <span class="text-[11px] sm:text-sm font-bold text-white leading-tight block">Eficiente &amp; A Medida</span>
+            </div>
           </div>
         </div>
-
-        <div class="p-4 bg-neutral-950 flex items-center justify-between border-t border-neutral-800 text-white">
-          <span class="text-xs text-neutral-400 font-light">Plaza San Juan de Dios</span>
-          <a href="/encargos" class="text-xs font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
-            Cotizar Vitral &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- PANEL 3: Cristalería Fina de Autor (3 cols) -->
-      <div class="md:col-span-3 group relative rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-amber-300/80 transition-all duration-500 flex flex-col justify-between">
-        <div class="relative w-full aspect-[4/5] overflow-hidden bg-neutral-100">
-          <img
-            src="/assets/legacy/collection/ProdoIMG3.jpg"
-            alt="Lámpara Flor de Loto - VitroArte"
-            class="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
-            loading="eager"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
-
-          <div class="absolute top-3 left-3">
-            <span class="px-2.5 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-white/90 text-neutral-900 shadow-xs backdrop-blur-xs">
-              Diseño de Autor
-            </span>
-          </div>
-
-          <div class="absolute bottom-3 left-3 right-3 text-white">
-            <span class="text-[9px] uppercase tracking-widest text-amber-300 block font-bold">Pieza Única</span>
-            <h3 class="text-sm sm:text-base font-bold leading-tight drop-shadow-xs">Flor de Loto Tiffany</h3>
-          </div>
-        </div>
-
-        <div class="p-4 bg-white flex items-center justify-between border-t border-neutral-100">
-          <span class="text-xs text-neutral-500 font-light">Vidrio opalescente</span>
-          <a href="/catalogo" class="text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider">
-            Ver Pieza &rarr;
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- =========================================================
-       PIE DE ESCENA: FIRMA DE AUTOR Y COMPROMISO DE MATERIA
-       ========================================================= -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-6 pt-4 border-t border-neutral-200/70">
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
-      <div>
-        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Técnica</span>
-        <span class="text-xs sm:text-sm font-bold text-neutral-900">Emplomado & Tiffany</span>
-      </div>
-      <div>
-        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Materia Prima</span>
-        <span class="text-xs sm:text-sm font-bold text-neutral-900">Cristal Catedral & Opalescente</span>
-      </div>
-      <div>
-        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Estructura</span>
-        <span class="text-xs sm:text-sm font-bold text-neutral-900">Cañuela de Plomo & Estaño</span>
-      </div>
-      <div>
-        <span class="text-[10px] uppercase tracking-wider text-neutral-400 block font-semibold">Taller</span>
-        <span class="text-xs sm:text-sm font-bold text-neutral-900">Camagüey, Cuba (+14 Años)</span>
       </div>
     </div>
   </div>

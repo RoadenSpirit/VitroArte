@@ -3,18 +3,31 @@ interface Props {
   img: string;
   img_dos?: string;
   tittle: string;
+  subcategoria?: string;
   price: number;
   productId: number;
   es_encargo?: boolean;
   aspectRatio?: string;
 }
 
-const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect-[4/5]" } = Astro.props;
+const {
+  img,
+  img_dos,
+  tittle,
+  subcategoria,
+  price,
+  productId,
+  es_encargo = false,
+  aspectRatio = "aspect-[4/5]"
+} = Astro.props;
 ---
 
-<div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-gray-200/80 shadow-xs hover:border-amber-400/50 hover:shadow-[0_0_32px_-8px_rgba(251,191,36,0.28)] transition-all duration-300">
-  <!-- Contenedor Visual de la Obra -->
-  <div class="relative w-full overflow-hidden bg-neutral-100">
+<article
+  class="product-card group relative flex flex-col justify-between overflow-hidden rounded-xl sm:rounded-2xl bg-white border border-porcelain-border shadow-sm hover:border-gold hover:shadow-lg transition-all duration-300"
+  data-product-id={productId}
+>
+  <!-- Contenedor Visual Protagonista -->
+  <div class="relative w-full overflow-hidden bg-porcelain-soft">
     <a href={`/producto/${productId}`} class={`block overflow-hidden relative w-full ${aspectRatio}`}>
       <img
         src={img}
@@ -22,74 +35,116 @@ const { img, tittle, price, productId, es_encargo = false, aspectRatio = "aspect
         loading="lazy"
         class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />
+      {img_dos && (
+        <img
+          src={img_dos}
+          alt={`${tittle} — vista encendida`}
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+        />
+      )}
     </a>
 
-    <!-- Badge de Estado en Esquina Superior -->
-    <div class="absolute top-3 left-3 pointer-events-none">
-      {es_encargo ? (
-        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-orange-600 text-white shadow-xs backdrop-blur-xs">
-          Bajo Encargo
+    <!-- Solo badge si es Bajo Encargo -->
+    {es_encargo && (
+      <div class="absolute top-2 left-2 sm:top-3 sm:left-3 pointer-events-none z-10">
+        <span class="stock-badge inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-bronze-metallic text-sapphire shadow-sm">
+          Encargo
         </span>
-      ) : (
-        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-neutral-900/85 text-white shadow-xs backdrop-blur-xs">
-          Pieza Única
-        </span>
-      )}
-    </div>
+      </div>
+    )}
   </div>
 
-  <!-- Contenido y Metadatos con Alineación Perfecta -->
-  <div class="p-4 sm:p-5 flex flex-col justify-between flex-grow gap-3">
-    <!-- Título y Categoría -->
-    <div>
-      <h3 class="text-sm sm:text-base font-bold text-gray-900 group-hover:text-amber-600 transition-colors leading-snug line-clamp-1">
-        <a href={`/producto/${productId}`} title={tittle}>
-          {tittle}
-        </a>
-      </h3>
-      <span class="text-[11px] text-gray-500 font-light block mt-0.5">
-        {es_encargo ? "Dimensiones personalizadas" : "Lista para entrega física"}
-      </span>
-    </div>
+  <!-- Pie Ultra-Compacto Centrado en Precio y Acción -->
+  <div class="p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 sm:gap-2">
+    <h3 class="font-sans text-xs sm:text-sm font-semibold text-sapphire group-hover:text-cobalt transition-colors leading-snug line-clamp-1">
+      <a href={`/producto/${productId}`} title={tittle}>
+        {tittle}
+      </a>
+    </h3>
 
-    <!-- Barra de Precio y Acción -->
-    <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
-      <div>
-        <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block">Precio</span>
+    <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-porcelain-border/70">
+      <div class="min-w-0">
         {es_encargo ? (
-          <span class="text-xs sm:text-sm font-bold text-orange-600">A Cotizar</span>
+          <span class="text-xs sm:text-sm font-bold text-gold-dark">A Cotizar</span>
         ) : (
-          <span class="text-sm sm:text-base font-black text-gray-900 price-tag" data-usd={price}>
-            ${price} <span class="text-[10px] font-normal text-gray-500">USD</span>
+          <span class="text-sm sm:text-base font-black text-sapphire price-tag truncate block" data-usd={price}>
+            <span class="price-amount">${price}</span> <span class="price-currency text-[10px] sm:text-xs font-medium text-ink-muted">USD</span>
           </span>
         )}
       </div>
 
-      <!-- Botón de Acción -->
-      <div>
+      <div class="flex items-center gap-1 shrink-0">
         {es_encargo ? (
           <a
             href="/encargos"
-            class="inline-flex items-center justify-center bg-gray-100 hover:bg-amber-500 hover:text-white text-gray-800 font-bold text-[11px] uppercase tracking-wider py-2 px-3 rounded-xl transition duration-200 shadow-2xs"
+            class="inline-flex items-center justify-center bg-porcelain-soft hover:bg-sapphire hover:text-white text-sapphire font-bold text-[10px] sm:text-xs uppercase tracking-wider py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-lg sm:rounded-xl border border-porcelain-border transition"
           >
             Cotizar
           </a>
         ) : (
-          <button
-            type="button"
-            class="btn-quick-buy inline-flex items-center justify-center gap-1.5 bg-orange-600  text-white font-bold text-[11px] uppercase tracking-wider py-2 px-3.5 rounded-xl shadow-xs hover:shadow-md transition duration-200 cursor-pointer"
-            data-id={productId}
-            data-title={tittle}
-            data-price={price}
-            data-img={img}
-          >
-            <span>Hazla Tuya</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </button>
+          <>
+            <button
+              type="button"
+              aria-label={`Añadir ${tittle} al carrito`}
+              title="Añadir al carrito"
+              class="btn-add-cart h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg sm:rounded-xl border border-porcelain-border bg-porcelain-soft hover:border-gold hover:bg-cobalt-soft text-sapphire transition cursor-pointer"
+              data-id={productId}
+              data-title={tittle}
+              data-price={price}
+              data-img={img}
+              data-cat={subcategoria || ""}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="btn-quick-buy inline-flex items-center justify-center bg-cobalt hover:bg-sapphire-deep text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider h-8 px-2.5 sm:h-9 sm:px-3.5 rounded-lg sm:rounded-xl shadow-sm transition cursor-pointer"
+              data-id={productId}
+              data-title={tittle}
+              data-price={price}
+              data-img={img}
+            >
+              <span class="sm:hidden">Pedir</span>
+              <span class="hidden sm:inline">Hazla Tuya</span>
+            </button>
+          </>
         )}
       </div>
     </div>
   </div>
-</div>
+</article>
+
+<script>
+  import { addToCart } from "../utils/cartStore";
+
+  if (!(window as any).__vitroCardCartBound) {
+    (window as any).__vitroCardCartBound = true;
+    document.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement)?.closest(".btn-add-cart") as HTMLButtonElement | null;
+      if (!btn || btn.disabled) return;
+
+      e.preventDefault();
+      const id = parseInt(btn.getAttribute("data-id") || "0");
+      const nombre = btn.getAttribute("data-title") || "";
+      const precio_usd = parseFloat(btn.getAttribute("data-price") || "0");
+      const imagen = btn.getAttribute("data-img") || "";
+      const categoria = btn.getAttribute("data-cat") || "";
+
+      addToCart({ id, nombre, precio_usd, imagen, categoria }, 1);
+
+      const original = btn.innerHTML;
+      btn.innerHTML = `<span class="text-xs font-black">✓</span>`;
+      btn.classList.add("bg-status-success", "text-white", "border-status-success");
+      btn.classList.remove("bg-porcelain-soft", "text-sapphire");
+
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.classList.remove("bg-status-success", "text-white", "border-status-success");
+        btn.classList.add("bg-porcelain-soft", "text-sapphire");
+      }, 1200);
+    });
+  }
+</script>
