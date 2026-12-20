@@ -21,3 +21,11 @@ pnpm-debug.log*
 .DS_Store
 .vercel
 .env*
+
+# backend
+backend/.venv/
+backend/*.db
+backend/*.db-*
+__pycache__/
+.pytest_cache/
+!backend/.env.example

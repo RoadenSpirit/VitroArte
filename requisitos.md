@@ -45,10 +45,11 @@
 ## Características Pendientes
 
 ### Fase F: Microservicio Backend (`FastAPI` + `SQLite` + `baileys-sales-api`)
-- [ ] **RF-06.1 — Estructura y Base de Datos (`backend/`):** Proyecto FastAPI ultraligero con SQLite (`tickets`, `ticket_items`, `encargos`, `productos_estado`, `configuracion`).
-- [ ] **RF-06.2 — Endpoints Públicos:** `GET /api/config`, `GET /api/productos/estado`, `POST /api/tickets`, `POST /api/encargos`.
-- [ ] **RF-06.3 — Notificación Automática Doble WhatsApp:** Integración HTTP local con `baileys-sales-api` (`http://localhost:3000`, header `x-api-key`) enviando confirmación automática al vendedor y al teléfono del cliente.
-- [ ] **RF-06.4 — Gestión Ligera de Pedidos y Stock:** Endpoints protegidos (y/o vista admin ligera) para listar pedidos/encargos, actualizar estado, marcar piezas únicas como vendidas/disponibles y editar tasa `CUP`.
+- [x] **RF-06.1 — Estructura y Base de Datos (`backend/`):** FastAPI modular (`config`, `database`, `schemas`, `routers/public|admin`, `services/whatsapp`) con SQLite WAL (`tickets`, `ticket_items`, `encargos`, `productos_estado`, `configuracion`), seed desde `productos.json`.
+- [x] **RF-06.2 — Endpoints Públicos:** `GET /api/health`, `GET /api/config`, `GET /api/productos/estado`, `POST /api/tickets` (precios oficiales recalculados en servidor, 409 si la pieza está vendida), `POST /api/encargos`.
+- [x] **RF-06.3 — Notificación Automática Doble WhatsApp (código):** `BaileysWhatsAppService` envía en paralelo al vendedor y al cliente vía `POST /send` de Baileys; estado de envío guardado por ticket. *Pendiente: prueba E2E con envío real (requiere aprobación).*
+- [x] **RF-06.4 — Gestión Ligera de Pedidos y Stock:** `/api/admin/*` protegido con `x-admin-key` (listar/actualizar tickets y encargos, stock por pieza, tasa CUP).
+- [x] **RF-06.5 — Tests:** 7 tests `pytest` en verde (`backend/tests/test_api.py`) con WhatsApp simulado.
 
 ### Fase G: Limpieza, Despliegue y Verificación E2E
 - [ ] **RF-07.1 — Limpieza de Código Legado:** Retirar archivos JS muertos en `src/utils/` y componentes sin uso que apuntan al antiguo `localhost:8000`.
