@@ -1,203 +1,777 @@
 ---
 import Layout from "../layout/Layout.astro";
+import { getOptImage } from "../utils/imgOpt";
+
+const archImg = getOptImage("/assets/legacy/carousel/Vitral_arreglado/IMG4.jpg");
+const skylightImg = getOptImage("/assets/vitralina/vitral-skylight.jpg");
 ---
 
-<Layout>
-  <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-    <!-- Encabezado de Autor -->
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="text-gold-dark font-bold uppercase tracking-[0.22em] text-xs block">
-        Servicios de Autor &amp; Arquitectura
-      </span>
-      <h1 class="font-extrabold text-3xl sm:text-5xl text-sapphire mt-2">
-        Encargos y Proyectos a Medida
-      </h1>
-      <p class="mt-3 text-sm sm:text-base text-ink-muted font-light leading-relaxed">
-        Diseñamos vitrales emplomados, luminarias monumentales y cristalería arquitectónica para residencias, hoteles y restaurantes en el Caribe y la Diáspora.
-      </p>
-    </div>
+<Layout
+  preloadImage={{
+    href: archImg.smallUrl,
+    srcset: archImg.srcset,
+    sizes: "(max-width: 1024px) 90vw, 384px",
+  }}
+>
+  <!-- Cabecera Editorial en Zafiro Radial + Arco de Vitral Real -->
+  <section class="relative bg-sapphire-radial text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Columna Editorial -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-white">
+            Encargos y obras de vidrio
+            <span class="block font-serif font-semibold text-bronze-metallic mt-1">
+              concebidas para tu espacio
+            </span>
+          </h1>
 
-    <!-- Guía del Proceso de Encargo -->
-    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-      <div class="pt-5 border-t-2 border-gold/60 space-y-2">
-        <span class="font-serif italic text-2xl font-semibold text-gold-dark">01.</span>
-        <h3 class="font-bold text-sapphire text-base">Concepto &amp; Dimensiones</h3>
-        <p class="text-sm text-ink-muted leading-relaxed font-light">
-          Analizamos las medidas de tu vano o espacio, la incidencia de la luz solar y el estilo estético deseado.
-        </p>
-      </div>
+          <p class="text-base sm:text-lg text-porcelain/85 font-light leading-relaxed max-w-2xl">
+            Diseñamos vitrales artísticos, luminarias monumentales y cristalería arquitectónica a medida para residencias, hoteles boutique y espacios patrimoniales en el Caribe y la Diáspora.
+          </p>
 
-      <div class="pt-5 border-t-2 border-cobalt/40 space-y-2">
-        <span class="font-serif italic text-2xl font-semibold text-gold-dark">02.</span>
-        <h3 class="font-bold text-sapphire text-base">Boceto &amp; Selección de Vidrios</h3>
-        <p class="text-sm text-ink-muted leading-relaxed font-light">
-          Definimos el trazado de cañuelas de plomo o cinta de cobre y seleccionamos la paleta de vidrios catedral y opalescentes.
-        </p>
-      </div>
-
-      <div class="pt-5 border-t-2 border-gold/60 space-y-2">
-        <span class="font-serif italic text-2xl font-semibold text-gold-dark">03.</span>
-        <h3 class="font-bold text-sapphire text-base">Manufactura &amp; Embalaje</h3>
-        <p class="text-sm text-ink-muted leading-relaxed font-light">
-          Corte manual, ensamble con soldadura de estaño pulida y embalaje técnico para envío o instalación.
-        </p>
-      </div>
-    </div>
-
-    <!-- Formulario Especializado de Solicitud -->
-    <div class="mt-14 max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-3xl shadow-sm border border-porcelain-border">
-      <div class="border-b border-porcelain-border pb-4 mb-6">
-        <h2 class="text-2xl font-bold text-sapphire">Formulario de Solicitud de Proyecto</h2>
-        <p class="text-xs sm:text-sm text-ink-muted font-light mt-1">
-          Completa los datos preliminares; recibirás confirmación automática por WhatsApp con tu número de solicitud.
-        </p>
-      </div>
-
-      <form id="encargoForm" class="space-y-5">
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="enc-name" class="block text-xs font-bold uppercase text-sapphire mb-1.5">Nombre Completo *</label>
-            <input type="text" id="enc-name" required class="w-full rounded-xl border border-porcelain-border p-3 text-base sm:text-sm focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition" placeholder="Tu nombre o empresa" />
-          </div>
-          <div>
-            <label for="enc-phone" class="block text-xs font-bold uppercase text-sapphire mb-1.5">WhatsApp (con código de país) *</label>
-            <input type="tel" id="enc-phone" required class="w-full rounded-xl border border-porcelain-border p-3 text-base sm:text-sm focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition" placeholder="+53 5xxxxxxx / +1 809xxxxxxx" />
+          <!-- Tres sellos de taller alineados a los 3 pilares oficiales -->
+          <div class="pt-4 border-t border-gold/25 grid grid-cols-3 gap-4 sm:gap-6 max-w-xl">
+            <div>
+              <span class="block font-display text-xl sm:text-2xl font-bold text-gold-champagne tabular-nums">+14 años</span>
+              <span class="block text-xs text-porcelain/75 mt-0.5 leading-snug">Oficio y maestría artesanal</span>
+            </div>
+            <div>
+              <span class="block font-display text-xl sm:text-2xl font-bold text-gold-champagne">Fabricación manual</span>
+              <span class="block text-xs text-porcelain/75 mt-0.5 leading-snug">Acabado pulido y estética moderna</span>
+            </div>
+            <div>
+              <span class="block font-display text-xl sm:text-2xl font-bold text-gold-champagne">Iluminación a medida</span>
+              <span class="block text-xs text-porcelain/75 mt-0.5 leading-snug">Eficiente y calibrada para tu espacio</span>
+            </div>
           </div>
 
-          <div>
-            <label for="enc-location" class="block text-xs font-bold uppercase text-sapphire mb-1.5">Ubicación / País</label>
-            <input type="text" id="enc-location" class="w-full rounded-xl border border-porcelain-border p-3 text-base sm:text-sm focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition" placeholder="Camagüey, Santo Domingo, Miami..." />
-          </div>
-
-          <div>
-            <label for="enc-type" class="block text-xs font-bold uppercase text-sapphire mb-1.5">Tipo de Proyecto</label>
-            <select id="enc-type" class="w-full rounded-xl border border-porcelain-border p-3 text-base sm:text-sm focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none bg-white transition">
-              <option value="Vitral Arquitectónico Emplomado">Vitral Arquitectónico Emplomado</option>
-              <option value="Luminaria Monumental a Medida">Luminaria Monumental a Medida</option>
-              <option value="Restauración de Vitral Antiguo">Restauración de Vitral Antiguo</option>
-              <option value="Mamparas o Separadores de Vidrio">Mamparas o Separadores de Vidrio</option>
-              <option value="Cristalería Artística Exclusiva">Cristalería Artística Exclusiva</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label for="enc-dimensions" class="block text-xs font-bold uppercase text-sapphire mb-1.5">Medidas Aproximadas (Ancho x Alto en cm o metros)</label>
-            <input type="text" id="enc-dimensions" class="w-full rounded-xl border border-porcelain-border p-3 text-base sm:text-sm focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition" placeholder="Ejemplo: 120 cm ancho x 85 cm alto" />
-          </div>
-
-          <div class="sm:col-span-2">
-            <label for="enc-message" class="block text-xs font-bold uppercase text-sapphire mb-1.5">Detalles del Concepto y Espacio *</label>
-            <textarea id="enc-message" required rows="4" class="w-full rounded-xl border border-porcelain-border p-3 text-base sm:text-sm focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition" placeholder="Describe el espacio (ventana exterior, puerta, lucernario, techo), colores deseados y si cuentas con fotos o planos..."></textarea>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href="#solicitud-proyecto"
+              class="btn-bronze-metallic inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl font-semibold text-sm tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire"
+            >
+              <span>Iniciar solicitud de proyecto</span>
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
           </div>
         </div>
 
-        <p id="enc-error" class="hidden text-xs font-medium text-status-error"></p>
-
-        <div class="pt-2">
-          <button
-            id="enc-submit-btn"
-            type="submit"
-            class="w-full bg-cobalt hover:bg-sapphire-deep text-white font-bold py-4 px-6 rounded-xl shadow-sm transition duration-200 text-xs uppercase tracking-widest cursor-pointer"
-          >
-            Enviar Solicitud de Proyecto
-          </button>
-        </div>
-      </form>
-
-      <!-- Estado de Confirmación -->
-      <div id="enc-success" class="hidden text-center py-8 space-y-4">
-        <div class="h-14 w-14 mx-auto rounded-2xl bg-cobalt-soft border border-gold/40 flex items-center justify-center text-cobalt font-black text-xl">
-          ✓
-        </div>
-        <span id="enc-code-badge" class="inline-block px-3 py-1 rounded-full bg-sapphire text-gold-champagne text-xs font-bold tracking-widest"></span>
-        <h3 class="text-xl font-black text-sapphire">¡Solicitud de Encargo Recibida!</h3>
-        <p id="enc-success-msg" class="text-sm text-ink-muted max-w-md mx-auto leading-relaxed"></p>
-        <div class="pt-2 flex flex-wrap justify-center gap-3">
-          <a href="/catalogo" class="bg-cobalt hover:bg-sapphire-deep text-white text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition">
-            Explorar Catálogo
-          </a>
-          <button type="button" id="enc-reset-btn" class="bg-porcelain-soft hover:bg-porcelain-border text-sapphire text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition cursor-pointer">
-            Nueva Solicitud
-          </button>
+        <!-- Arco Arquitectónico con Fotografía Real del Taller -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <figure class="enc-arch-figure group w-full max-w-sm">
+            <div class="enc-arch-rim relative p-[2px] rounded-t-[160px] rounded-b-2xl bg-bronze-metallic shadow-xl transition-[filter,box-shadow] duration-300 ease-out">
+              <div class="relative aspect-[4/5] rounded-t-[158px] rounded-b-[14px] overflow-hidden bg-sapphire-deep">
+                <img
+                  src={archImg.smallUrl}
+                  srcset={archImg.srcset}
+                  sizes="(max-width: 1024px) 90vw, 384px"
+                  width={archImg.width}
+                  height={archImg.height}
+                  alt="Vitral arquitectónico elaborado a mano en cristal y metal en el taller Vitralina"
+                  class="enc-arch-img w-full h-full object-cover object-center transition-[filter,transform] duration-500 ease-out"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+                <div
+                  class="enc-arch-glow pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out bg-[radial-gradient(ellipse_at_50%_25%,rgba(255,241,184,0.22)_0%,transparent_65%)]"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-sapphire/90 via-sapphire/45 to-transparent"
+                  aria-hidden="true"
+                ></div>
+                <figcaption class="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
+                  <div>
+                    <span class="block text-xs font-medium text-gold-champagne">Obra arquitectónica a medida</span>
+                    <span class="block text-sm font-semibold text-white mt-0.5">Vidrio artístico y estructura artesanal en metal</span>
+                  </div>
+                </figcaption>
+              </div>
+            </div>
+          </figure>
         </div>
       </div>
     </div>
-  </div>
+    <!-- Filete inferior en Bronce Metálico Brillante -->
+    <div class="h-[2px] w-full bg-bronze-metallic" aria-hidden="true"></div>
+  </section>
+
+  <!-- Proceso de Taller (Secuencia Editorial de 3 Etapas) -->
+  <section class="bg-porcelain-soft border-b border-porcelain-border" aria-labelledby="proceso-titulo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-2xl">
+        <h2 id="proceso-titulo" class="font-display text-3xl sm:text-4xl font-bold text-sapphire tracking-tight">
+          Del vano arquitectónico a la pieza terminada
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-ink-muted leading-relaxed">
+          Cada encargo atraviesa tres fases de estudio y manufactura para asegurar proporción, resistencia estructural y comportamiento lumínico exacto.
+        </p>
+      </div>
+
+      <ol class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <li
+          class="enc-step group relative pt-6 border-t border-porcelain-border space-y-3 reveal-on-scroll cursor-pointer rounded-b-xl focus-within:outline-none"
+          data-step="1"
+          tabindex="0"
+        >
+          <span
+            class="enc-step-bar pointer-events-none absolute -top-[1px] inset-x-0 h-[2px] bg-bronze-metallic origin-left scale-x-0 group-hover:scale-x-100 group-focus:scale-x-100 transition-transform duration-300 ease-out"
+            aria-hidden="true"
+          ></span>
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-semibold text-gold-dark tabular-nums transition-colors group-hover:text-sapphire">01</span>
+            <svg class="h-5 w-5 text-cobalt transition-colors group-hover:text-gold-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sapphire text-lg">Concepto y dimensiones</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Evaluamos las medidas del vano o espacio, la incidencia de luz natural o artificial y la intención estética del proyecto.
+          </p>
+        </li>
+
+        <li
+          class="enc-step group relative pt-6 border-t border-porcelain-border space-y-3 reveal-on-scroll reveal-delay-1 cursor-pointer rounded-b-xl focus-within:outline-none"
+          data-step="2"
+          tabindex="0"
+        >
+          <span
+            class="enc-step-bar pointer-events-none absolute -top-[1px] inset-x-0 h-[2px] bg-bronze-metallic origin-left scale-x-0 group-hover:scale-x-100 group-focus:scale-x-100 transition-transform duration-300 ease-out"
+            aria-hidden="true"
+          ></span>
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-semibold text-gold-dark tabular-nums transition-colors group-hover:text-sapphire">02</span>
+            <svg class="h-5 w-5 text-cobalt transition-colors group-hover:text-gold-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sapphire text-lg">Boceto y selección de vidrios</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Definimos el trazado estructural en cristal y metal, y seleccionamos la paleta de vidrios artísticos, texturas y matices según la luz del entorno.
+          </p>
+        </li>
+
+        <li
+          class="enc-step group relative pt-6 border-t border-porcelain-border space-y-3 reveal-on-scroll reveal-delay-2 cursor-pointer rounded-b-xl focus-within:outline-none"
+          data-step="3"
+          tabindex="0"
+        >
+          <span
+            class="enc-step-bar pointer-events-none absolute -top-[1px] inset-x-0 h-[2px] bg-bronze-metallic origin-left scale-x-0 group-hover:scale-x-100 group-focus:scale-x-100 transition-transform duration-300 ease-out"
+            aria-hidden="true"
+          ></span>
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-semibold text-gold-dark tabular-nums transition-colors group-hover:text-sapphire">03</span>
+            <svg class="h-5 w-5 text-cobalt transition-colors group-hover:text-gold-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sapphire text-lg">Manufactura manual y acabado pulido</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Corte y ensamblado manual pieza por pieza, terminación pulida de estética moderna y coordinación directa de entrega con el taller.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Mesa de Solicitud de Proyecto (Layout Editorial Asimétrico) -->
+  <section id="solicitud-proyecto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 scroll-mt-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <!-- Columna Lateral: Guía de Taller -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+        <div class="rounded-2xl bg-sapphire-radial text-white overflow-hidden border border-gold/30 shadow-lg">
+          <div class="h-[2px] w-full bg-bronze-metallic" aria-hidden="true"></div>
+          <div class="p-6 sm:p-8 space-y-6">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+                Prepara los datos de tu obra
+              </h2>
+              <p class="mt-2 text-sm text-porcelain/80 leading-relaxed">
+                No necesitas planos definitivos para comenzar. Con una referencia aproximada podemos orientarte en técnica, tiempos y cotización.
+              </p>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-gold/25 aspect-[16/9] bg-sapphire-deep">
+              <img
+                src={skylightImg.smallUrl}
+                srcset={skylightImg.srcset}
+                sizes="(max-width: 1024px) 90vw, 420px"
+                width={skylightImg.width}
+                height={skylightImg.height}
+                alt="Detalle de lucernario y vitral arquitectónico del taller Vitralina"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <ul class="space-y-3 text-sm text-porcelain/90">
+              <li class="flex items-start gap-3">
+                <svg class="h-5 w-5 text-gold-champagne shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Medidas estimadas de ancho y alto en centímetros o metros</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="h-5 w-5 text-gold-champagne shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Tipo de ubicación: ventana exterior, puerta, lucernario o techo interior</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="h-5 w-5 text-gold-champagne shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Gama cromática deseada o referencia del estilo arquitectónico</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-gold/25 flex items-start gap-3">
+              <svg class="h-5 w-5 text-gold-champagne shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+              </svg>
+              <p class="text-xs text-porcelain/80 leading-relaxed">
+                Al enviar tu solicitud generamos el código <strong class="text-gold-champagne font-semibold tabular-nums">#ENC-XXXX</strong> y remitimos confirmación automática a tu WhatsApp con el resumen registrado.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Columna Principal: Formulario + Comprobante -->
+      <div class="lg:col-span-7">
+        <div class="bg-white rounded-2xl border border-porcelain-border shadow-sm overflow-hidden">
+          <div class="h-[2px] w-full bg-bronze-metallic" aria-hidden="true"></div>
+
+          <div class="p-6 sm:p-8 lg:p-10">
+            <div id="enc-header" class="border-b border-porcelain-border pb-5 mb-6">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-sapphire">
+                Solicitud de proyecto a medida
+              </h2>
+              <p class="text-sm text-ink-muted mt-1.5 leading-relaxed">
+                Completa los datos preliminares de contacto y las características de la pieza. Los campos con asterisco son obligatorios.
+              </p>
+              <div
+                id="enc-obra-banner"
+                class="hidden mt-4 rounded-xl bg-porcelain-soft border border-gold/40 px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm"
+              >
+                <span class="text-sapphire">
+                  Obra de referencia: <strong id="enc-obra-name" class="font-semibold text-cobalt"></strong>
+                </span>
+                <button
+                  type="button"
+                  id="enc-obra-clear"
+                  aria-label="Quitar obra de referencia"
+                  class="min-h-[36px] px-2 text-xs font-medium text-ink-muted hover:text-sapphire underline underline-offset-2 rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                >
+                  Cambiar
+                </button>
+              </div>
+            </div>
+
+            <form id="encargoForm" class="space-y-6" novalidate>
+              <!-- Bloque 1: Contacto -->
+              <fieldset class="space-y-4">
+                <legend class="text-sm font-semibold text-sapphire mb-1">
+                  Datos de contacto
+                </legend>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="enc-name" class="block text-sm font-medium text-sapphire mb-1.5">
+                      Nombre completo <span class="text-status-error" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="enc-name"
+                      name="cliente"
+                      autocomplete="name"
+                      required
+                      aria-describedby="enc-error"
+                      class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-3 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
+                      placeholder="Tu nombre o estudio"
+                    />
+                  </div>
+                  <div>
+                    <label for="enc-phone" class="block text-sm font-medium text-sapphire mb-1.5">
+                      WhatsApp con código de país <span class="text-status-error" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="enc-phone"
+                      name="telefono"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      required
+                      aria-describedby="enc-phone-hint enc-error"
+                      class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-3 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
+                      placeholder="+53 5xxxxxxx / +1 809xxxxxxx"
+                    />
+                    <p id="enc-phone-hint" class="mt-1 text-xs text-ink-muted">
+                      Incluye prefijo internacional para recibir tu comprobante automático.
+                    </p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Bloque 2: Especificaciones de la Obra -->
+              <fieldset class="space-y-4 pt-2 border-t border-porcelain-border">
+                <legend class="text-sm font-semibold text-sapphire pt-4 mb-1">
+                  Especificaciones de la obra
+                </legend>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="enc-type" class="block text-sm font-medium text-sapphire mb-1.5">
+                      Tipo de proyecto
+                    </label>
+                    <div class="relative">
+                      <select
+                        id="enc-type"
+                        name="tipo_proyecto"
+                        class="w-full appearance-none rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white pl-3.5 pr-10 py-3 text-base sm:text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors cursor-pointer"
+                      >
+                        <option value="Vitral Arquitectónico a Medida">Vitral Arquitectónico a Medida</option>
+                        <option value="Luminaria Monumental a Medida">Luminaria Monumental a Medida</option>
+                        <option value="Restauración de Vitral Antiguo">Restauración de Vitral Antiguo</option>
+                        <option value="Mamparas o Separadores de Vidrio">Mamparas o Separadores de Vidrio</option>
+                        <option value="Cristalería Artística Exclusiva">Cristalería Artística Exclusiva</option>
+                      </select>
+                      <svg
+                        class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        aria-hidden="true"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="enc-location" class="block text-sm font-medium text-sapphire mb-1.5">
+                      Ciudad y país
+                    </label>
+                    <input
+                      type="text"
+                      id="enc-location"
+                      name="ubicacion"
+                      autocomplete="address-level2"
+                      class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-3 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
+                      placeholder="Camagüey, Santo Domingo, Miami..."
+                    />
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label for="enc-dimensions" class="block text-sm font-medium text-sapphire mb-1.5">
+                      Medidas aproximadas (ancho × alto)
+                    </label>
+                    <input
+                      type="text"
+                      id="enc-dimensions"
+                      name="dimensiones"
+                      class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-3 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
+                      placeholder="Ejemplo: 120 cm ancho × 85 cm alto"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label for="enc-message" class="block text-sm font-medium text-sapphire mb-1.5">
+                      Concepto y entorno de instalación <span class="text-status-error" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="enc-message"
+                      name="mensaje"
+                      required
+                      rows="4"
+                      aria-describedby="enc-error"
+                      class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-3 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors resize-y"
+                      placeholder="Describe el espacio (ventana exterior, arco de medio punto, lucernario, techo), colores preferidos y si cuentas con fotografías o planos..."
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <p
+                id="enc-error"
+                role="alert"
+                aria-live="polite"
+                class="hidden rounded-xl border border-status-error/25 bg-status-error/5 px-4 py-3 text-sm font-medium text-status-error"
+              ></p>
+
+              <div class="pt-2">
+                <button
+                  id="enc-submit-btn"
+                  type="submit"
+                  class="btn-bronze-metallic w-full min-h-[50px] font-semibold py-3.5 px-6 rounded-xl text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                >
+                  <span id="enc-submit-label">Enviar solicitud de proyecto</span>
+                  <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <!-- Comprobante Visual de Confirmación (#ENC-XXXX) -->
+            <div
+              id="enc-success"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              class="hidden enc-confirm-enter space-y-6 focus:outline-none"
+            >
+              <div class="rounded-2xl bg-sapphire-radial text-white p-6 sm:p-8 text-center space-y-4 border border-gold/35">
+                <div class="h-14 w-14 mx-auto rounded-2xl bg-white/10 border border-gold/45 flex items-center justify-center text-gold-champagne">
+                  <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+
+                <div>
+                  <span
+                    id="enc-code-badge"
+                    class="enc-badge-glint relative overflow-hidden inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/45 text-gold-champagne text-xs font-semibold tracking-widest tabular-nums"
+                  ></span>
+                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-3">
+                    Solicitud de encargo registrada
+                  </h3>
+                </div>
+
+                <p id="enc-success-msg" class="text-sm text-porcelain/85 max-w-md mx-auto leading-relaxed"></p>
+              </div>
+
+              <dl class="rounded-xl bg-porcelain-soft border border-porcelain-border p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <dt class="text-xs text-ink-muted">Cliente</dt>
+                  <dd id="enc-summary-client" class="font-semibold text-sapphire mt-0.5"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-ink-muted">WhatsApp registrado</dt>
+                  <dd id="enc-summary-phone" class="font-semibold text-sapphire mt-0.5 tabular-nums"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-ink-muted">Tipo de obra</dt>
+                  <dd id="enc-summary-type" class="font-semibold text-sapphire mt-0.5"></dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-ink-muted">Medidas de referencia</dt>
+                  <dd id="enc-summary-dims" class="font-semibold text-sapphire mt-0.5"></dd>
+                </div>
+              </dl>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1">
+                <a
+                  href="/catalogo"
+                  class="inline-flex items-center justify-center min-h-[46px] bg-cobalt hover:bg-sapphire-deep text-white text-sm font-semibold py-3 px-6 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                >
+                  Explorar catálogo
+                </a>
+                <button
+                  type="button"
+                  id="enc-reset-btn"
+                  class="inline-flex items-center justify-center min-h-[46px] bg-porcelain-soft hover:bg-porcelain-border text-sapphire text-sm font-semibold py-3 px-6 rounded-xl border border-porcelain-border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                >
+                  Registrar nueva solicitud
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acceso apartado y discreto al Catálogo de Productos -->
+  <aside
+    aria-label="Catálogo de productos disponibles"
+    class="border-t border-porcelain-border bg-porcelain-soft/80"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1 max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+          Tienda de productos terminados
+        </p>
+        <p class="text-sm sm:text-base font-medium text-sapphire">
+          ¿Prefieres adquirir una lámpara o pieza de cristalería ya disponible?
+        </p>
+      </div>
+
+      <a
+        href="/catalogo"
+        class="shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-porcelain-border bg-white hover:border-cobalt text-sapphire hover:text-cobalt font-semibold text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+      >
+        <span>Ir al Catálogo de Productos</span>
+        <svg aria-hidden="true" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </div>
+  </aside>
 </Layout>
+
+<style>
+  @keyframes encConfirmIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .enc-confirm-enter {
+    animation: encConfirmIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .enc-arch-figure:hover .enc-arch-rim {
+    filter: brightness(1.07);
+    box-shadow: 0 20px 40px -12px rgba(212, 175, 55, 0.35);
+  }
+
+  .enc-arch-figure:hover .enc-arch-img {
+    filter: brightness(1.06) contrast(1.03);
+    transform: scale(1.02);
+  }
+
+  .enc-step[data-active="true"] .enc-step-bar {
+    transform: scaleX(1);
+  }
+
+  .enc-step:focus-visible {
+    outline: 2px solid #1D3E78;
+    outline-offset: 6px;
+  }
+
+  @keyframes badgeGlintOnce {
+    from {
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    to {
+      transform: translateX(240%) skewX(-20deg);
+    }
+  }
+
+  .enc-badge-glint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 241, 184, 0.55), transparent);
+    transform: translateX(-140%) skewX(-20deg);
+    animation: badgeGlintOnce 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 forwards;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enc-confirm-enter,
+    .enc-badge-glint::after {
+      animation: none;
+    }
+    .enc-arch-rim,
+    .enc-arch-img,
+    .enc-arch-glow,
+    .enc-step-bar {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
 
 <script>
   import { API_BASE } from "../utils/cartStore";
 
-  const form = document.getElementById('encargoForm') as HTMLFormElement | null;
-  const errorEl = document.getElementById('enc-error');
-  const submitBtn = document.getElementById('enc-submit-btn') as HTMLButtonElement | null;
-  const successBox = document.getElementById('enc-success');
-  const codeBadge = document.getElementById('enc-code-badge');
-  const successMsg = document.getElementById('enc-success-msg');
-  const resetBtn = document.getElementById('enc-reset-btn');
+  const form = document.getElementById("encargoForm") as HTMLFormElement | null;
+  const headerEl = document.getElementById("enc-header");
+  const errorEl = document.getElementById("enc-error");
+  const submitBtn = document.getElementById("enc-submit-btn") as HTMLButtonElement | null;
+  const submitLabel = document.getElementById("enc-submit-label");
+  const successBox = document.getElementById("enc-success");
+  const codeBadge = document.getElementById("enc-code-badge");
+  const successMsg = document.getElementById("enc-success-msg");
+  const summaryClient = document.getElementById("enc-summary-client");
+  const summaryPhone = document.getElementById("enc-summary-phone");
+  const summaryType = document.getElementById("enc-summary-type");
+  const summaryDims = document.getElementById("enc-summary-dims");
+  const resetBtn = document.getElementById("enc-reset-btn");
 
-  resetBtn?.addEventListener('click', () => {
-    form?.reset();
-    form?.classList.remove('hidden');
-    successBox?.classList.add('hidden');
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar Solicitud de Proyecto';
+  const nameInput = document.getElementById("enc-name") as HTMLInputElement | null;
+  const phoneInput = document.getElementById("enc-phone") as HTMLInputElement | null;
+  const locationInput = document.getElementById("enc-location") as HTMLInputElement | null;
+  const typeSelect = document.getElementById("enc-type") as HTMLSelectElement | null;
+  const dimensionsInput = document.getElementById("enc-dimensions") as HTMLInputElement | null;
+  const messageInput = document.getElementById("enc-message") as HTMLTextAreaElement | null;
+  const obraBanner = document.getElementById("enc-obra-banner");
+  const obraNameEl = document.getElementById("enc-obra-name");
+  const obraClearBtn = document.getElementById("enc-obra-clear");
+
+  // Interacción táctil/teclado en etapas del proceso
+  const stepEls = document.querySelectorAll<HTMLElement>(".enc-step");
+  stepEls.forEach((step) => {
+    const activate = () => {
+      stepEls.forEach((s) => s.removeAttribute("data-active"));
+      step.setAttribute("data-active", "true");
+    };
+    step.addEventListener("click", activate);
+    step.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  // Preselección continua si llega desde ficha de producto (?obra=...)
+  const params = new URLSearchParams(window.location.search);
+  const obraParam = params.get("obra")?.trim();
+  if (obraParam) {
+    if (obraNameEl) obraNameEl.textContent = obraParam;
+    obraBanner?.classList.remove("hidden");
+    if (messageInput && !messageInput.value.trim()) {
+      messageInput.value = `Obra de referencia: ${obraParam}\n`;
+    }
+    if (typeSelect) {
+      const lower = obraParam.toLowerCase();
+      if (lower.includes("vitral") || lower.includes("roset")) {
+        typeSelect.value = "Vitral Arquitectónico a Medida";
+      } else if (lower.includes("lámpara") || lower.includes("lampara") || lower.includes("farol") || lower.includes("aplique")) {
+        typeSelect.value = "Luminaria Monumental a Medida";
+      } else if (lower.includes("copa") || lower.includes("bandeja") || lower.includes("vasos") || lower.includes("frutero")) {
+        typeSelect.value = "Cristalería Artística Exclusiva";
+      }
+    }
+  }
+
+  obraClearBtn?.addEventListener("click", () => {
+    obraBanner?.classList.add("hidden");
+    if (messageInput && obraParam && messageInput.value.startsWith(`Obra de referencia: ${obraParam}`)) {
+      messageInput.value = messageInput.value.replace(`Obra de referencia: ${obraParam}\n`, "");
     }
   });
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const nombre = (document.getElementById('enc-name') as HTMLInputElement)?.value.trim() || '';
-    const telefono = (document.getElementById('enc-phone') as HTMLInputElement)?.value.trim() || '';
-    const ubicacion = (document.getElementById('enc-location') as HTMLInputElement)?.value.trim() || '';
-    const tipo = (document.getElementById('enc-type') as HTMLSelectElement)?.value || '';
-    const dimensiones = (document.getElementById('enc-dimensions') as HTMLInputElement)?.value.trim() || '';
-    const mensaje = (document.getElementById('enc-message') as HTMLTextAreaElement)?.value.trim() || '';
+  function clearFieldErrors() {
+    [nameInput, phoneInput, messageInput].forEach((field) => {
+      field?.removeAttribute("aria-invalid");
+    });
+    errorEl?.classList.add("hidden");
+  }
 
-    if (!nombre || telefono.replace(/\D/g, '').length < 8 || !mensaje) {
-      if (errorEl) {
-        errorEl.textContent = 'Completa tu nombre, un WhatsApp válido con código de país y los detalles del proyecto.';
-        errorEl.classList.remove('hidden');
+  function escapeHtml(text: string): string {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  [nameInput, phoneInput, messageInput].forEach((field) => {
+    field?.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") {
+        field.removeAttribute("aria-invalid");
       }
+    });
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    form?.reset();
+    clearFieldErrors();
+    headerEl?.classList.remove("hidden");
+    form?.classList.remove("hidden");
+    successBox?.classList.add("hidden");
+    if (submitBtn) submitBtn.disabled = false;
+    if (submitLabel) submitLabel.textContent = "Enviar solicitud de proyecto";
+    nameInput?.focus();
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearFieldErrors();
+
+    const nombre = nameInput?.value.trim() || "";
+    const telefono = phoneInput?.value.trim() || "";
+    const ubicacion = locationInput?.value.trim() || "";
+    const tipo = typeSelect?.value || "";
+    const dimensiones = dimensionsInput?.value.trim() || "";
+    const mensaje = messageInput?.value.trim() || "";
+
+    const digits = telefono.replace(/\D/g, "");
+    const invalidName = !nombre;
+    const invalidPhone = digits.length < 8;
+    const invalidMsg = !mensaje;
+
+    if (invalidName || invalidPhone || invalidMsg) {
+      if (invalidName) nameInput?.setAttribute("aria-invalid", "true");
+      if (invalidPhone) phoneInput?.setAttribute("aria-invalid", "true");
+      if (invalidMsg) messageInput?.setAttribute("aria-invalid", "true");
+
+      if (errorEl) {
+        errorEl.textContent =
+          "Completa tu nombre, un número de WhatsApp válido con código de país (mínimo 8 dígitos) y los detalles del proyecto.";
+        errorEl.classList.remove("hidden");
+      }
+
+      if (invalidName) nameInput?.focus();
+      else if (invalidPhone) phoneInput?.focus();
+      else messageInput?.focus();
       return;
     }
 
-    errorEl?.classList.add('hidden');
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando Solicitud...';
-    }
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = "Enviando solicitud...";
 
     const codigo = `ENC-${Math.floor(1000 + Math.random() * 9000)}`;
     let backendOk = false;
 
-    try {
-      const res = await fetch(`${API_BASE}/api/encargos`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          codigo,
-          cliente: nombre,
-          telefono,
-          ubicacion: ubicacion || 'No especificada',
-          tipo_proyecto: tipo,
-          dimensiones: dimensiones || 'A coordinar',
-          mensaje,
-        }),
-      });
-      backendOk = res.ok;
-    } catch {
-      backendOk = false;
+    if (API_BASE) {
+      try {
+        const res = await fetch(`${API_BASE}/api/encargos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            codigo,
+            cliente: nombre,
+            telefono,
+            ubicacion: ubicacion || "No especificada",
+            tipo_proyecto: tipo,
+            dimensiones: dimensiones || "A coordinar",
+            mensaje,
+          }),
+        });
+        backendOk = res.ok;
+      } catch {
+        backendOk = false;
+      }
     }
 
-    form.classList.add('hidden');
-    successBox?.classList.remove('hidden');
+    headerEl?.classList.add("hidden");
+    form.classList.add("hidden");
+    successBox?.classList.remove("hidden");
+
     if (codeBadge) codeBadge.textContent = `SOLICITUD #${codigo}`;
+    if (summaryClient) summaryClient.textContent = nombre;
+    if (summaryPhone) summaryPhone.textContent = telefono;
+    if (summaryType) summaryType.textContent = tipo;
+    if (summaryDims) summaryDims.textContent = dimensiones || "A coordinar con el taller";
+
+    const safeTipo = escapeHtml(tipo);
+    const safePhone = escapeHtml(telefono);
     if (successMsg) {
       successMsg.innerHTML = backendOk
-        ? `Hemos registrado tu proyecto <strong>${tipo}</strong> y enviado la confirmación automática a tu WhatsApp <strong>${telefono}</strong>.`
-        : `Solicitud <strong>#${codigo}</strong> registrada en vista previa para <strong>${tipo}</strong>. La notificación automática por WhatsApp se activará al conectar el microservicio FastAPI.`;
+        ? `Registramos tu proyecto <strong>${safeTipo}</strong> y enviamos la confirmación automática a tu WhatsApp <strong>${safePhone}</strong>.`
+        : `Solicitud <strong>#${codigo}</strong> registrada en vista previa para <strong>${safeTipo}</strong>. La notificación automática por WhatsApp se activará al conectar el microservicio FastAPI.`;
     }
+
+    if (submitBtn) submitBtn.disabled = false;
+    if (submitLabel) submitLabel.textContent = "Enviar solicitud de proyecto";
+    successBox?.focus();
   });
 </script>

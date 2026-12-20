@@ -2,9 +2,8 @@
 import Card from "./Card.astro";
 import productos from "../data/productos.json";
 
-// 4 piezas elegidas a mano como muestra representativa del taller
-const featuredIds = [1, 2, 3, 5];
-const productosDestacados = productos.filter((p: any) => featuredIds.includes(p.id));
+// 4 piezas destacadas controladas directamente desde src/data/productos.json (destacado: true)
+const productosDestacados = productos.filter((p) => p.destacado).slice(0, 4);
 ---
 
 <section class="max-w-7xl mx-auto px-4 py-3 sm:py-6 sm:px-6 lg:px-8 h-auto min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center relative">
@@ -58,7 +57,6 @@ const productosDestacados = productos.filter((p: any) => featuredIds.includes(p.
         subcategoria={prod.subcategoria}
         price={prod.precio_usd}
         productId={prod.id}
-        es_encargo={prod.es_encargo}
         aspectRatio="aspect-square sm:aspect-[4/5]"
       />
     ))}

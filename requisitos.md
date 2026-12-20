@@ -1,7 +1,7 @@
-# Requisitos del Proyecto: VitroArte (E-commerce + Notificación WhatsApp)
+# Requisitos del Proyecto: Vitralina (E-commerce + Notificación WhatsApp)
 
 **Última actualización:** Diciembre 2026  
-**Identidad de Marca:** [BRAND_VITROARTE.md](./BRAND_VITROARTE.md) (*Porcelana, Zafiro y Oro*)  
+**Identidad de Marca:** [BRAND_VITROARTE.md](./BRAND_VITROARTE.md) (*Porcelana, Zafiro y Bronce Metálico Brillante* — Rebranding oficial a **Vitralina**, con logotipo propio y 19 fotografías locales de alta resolución sin repetición en `public/assets/vitralina/`)  
 **Público Objetivo:** Caribe y Diáspora (Cuba, República Dominicana y clientes en el exterior), tono editorial de lujo artesanal.  
 **Canal de Notificación:** Doble notificación automática por servidor vía FastAPI → `baileys-sales-api` (`localhost:3000`) al vendedor y al cliente.
 
@@ -61,11 +61,14 @@
 - [x] **1. Hero (`src/component/Hero.astro`):** Aprobado en producción (`https://vitro-arte.vercel.app`) — Arco gigante edge-to-edge en viewport exacto, bloque Azul Zafiro Radial centrado, efecto bronce metálico brillante y los 3 pilares oficiales (+14 años, fabricación manual & pulida, iluminación eficiente & a medida).
 - [x] **2. Navegación y Moneda (`src/component/Nav.astro`):** Aprobado en producción — Sin logo, menú centrado, selector `USD | CUP` integrado siempre visible, filete bronce metálico y diseño responsive mobile-first.
 - [x] **3. Piezas Disponibles y Tarjetas (`Manufacturas.astro` + `Card.astro`):** Aprobado en producción — Muestra curada de 4 piezas, card comprimida centrada en fotografía con botón directo al carrito y "Pedir/Hazla Tuya", grid 2×2 en móvil y regla `1 Sección = 1 Viewport` aplicada.
-- [ ] **4. Propuesta de Valor (`ValueProps.astro`)** ← *Siguiente*
-- [ ] **5. Galería Patrimonial (`CarruselPatrimonio.astro`)**
-- [ ] **6. Cierre Dual y Pie de Página (`ConversionFinal.astro` + `Footer.astro`)**
-- [ ] **7. Página de Catálogo (`Heroshop.astro` + `catalogo.astro`)**
-- [ ] **8. Ficha de Producto (`/producto/[product].astro`)**
-- [ ] **9. Página de Encargos (`/encargos.astro`)**
-- [ ] **10. Carrito y Compra Rápida (`CartDrawer.astro` + `ModalCompraRapida.astro`)**
+- [ ] **4. Propuesta de Valor (`ValueProps.astro`)** — *Rediseñada por swarm y aprobada en doble verificación (A11Y + Unslop); pendiente aprobación visual final*
+- [ ] **5. Galería Patrimonial (`CarruselPatrimonio.astro`)** — *Rediseñada por swarm y aprobada en doble verificación (A11Y + Unslop); pendiente aprobación visual final*
+- [ ] **6. Cierre Dual y Pie de Página (`ConversionFinal.astro` + `Footer.astro`)** — *Rediseñada por swarm y aprobada en doble verificación (A11Y + Unslop); pendiente aprobación visual final*
+- [ ] **7. Página de Catálogo (`Heroshop.astro` + `catalogo.astro`)** — *Separación estricta de Catálogo vs Servicios + Pinterest Masonry real (`aspectRatio="natural"`, `0%` recorte, `3` cols desktop / `2` cols móvil) + curaduría de fotos reales y editoriales aplicada; pendiente aprobación visual final*
+- [ ] **8. Ficha de Producto (`/producto/[product].astro`)** — *Vocabulario alineado a productos y fotos curadas de alta resolución; pendiente aprobación visual final*
+- [ ] **9. Página de Encargos (`/encargos.astro`)** — *Separación estricta aplicada (Hero 100% enfocado en encargos, acceso al catálogo apartado al pie)*
+- [ ] **10. Carrito y Compra Rápida (`CartDrawer.astro` + `ModalCompraRapida.astro`)** — *Rediseñada por swarm y aprobada en doble verificación (A11Y + Unslop); pendiente aprobación visual final*
+- [ ] **10.1. Rediseño de Logo Artístico Vitralina (`BrandMark.astro`, `Nav.astro`, `Footer.astro`, `favicon.svg`)** — *Opción B (Lámpara Escultórica Art Nouveau con rayos de luz en bronce metálico y cristal zafiro) implementada; pendiente aprobación visual*
+- [ ] **10.2. Estilo de Imágenes y Curaduría Real de Productos (`catalogo.astro`, `Card.astro`, `productos.json`)** — *Pinterest Masonry real con altura natural (`0%` recorte) y fotos de mala calidad/vitrales reemplazadas; pendiente aprobación visual*
+- [x] **10.3. Optimización Extrema de Rendimiento (< 500 Kbps — Mercado Cubano):** Conversión de todas las imágenes activas a WebP responsive (`400w`/`760w`/`1440w`) en `public/assets/opt/` (-90% a -98% de peso), eliminación de descarga fantasma de `img_dos` en `Card.astro` (carga solo en hover de escritorio, 0 bytes extra en móvil), carga bajo demanda de vista secundaria en `/producto/[id]`, atributos `width`/`height` + `decoding="async"` + `preloadImage` en LCP, Google Fonts reducido y no bloqueante, y `vercel.json` con `Cache-Control: immutable`.
 - [ ] **11. Backend FastAPI + Doble Notificación WhatsApp (`baileys-sales-api`)**

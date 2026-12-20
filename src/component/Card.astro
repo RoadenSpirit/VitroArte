@@ -1,4 +1,6 @@
 ---
+import { getOptImage } from "../utils/imgOpt";
+
 interface Props {
   img: string;
   img_dos?: string;
@@ -8,6 +10,7 @@ interface Props {
   productId: number;
   es_encargo?: boolean;
   aspectRatio?: string;
+  priority?: boolean;
 }
 
 const {
@@ -18,31 +21,48 @@ const {
   price,
   productId,
   es_encargo = false,
-  aspectRatio = "aspect-[4/5]"
+  aspectRatio = "aspect-[4/5]",
+  priority = false,
 } = Astro.props;
+
+const isNatural = aspectRatio === "natural";
+const optPrimary = getOptImage(img);
+const optSecondary = img_dos ? getOptImage(img_dos) : null;
+const imgSizes = isNatural
+  ? "(max-width: 640px) 46vw, (max-width: 1024px) 46vw, 390px"
+  : "(max-width: 640px) 46vw, (max-width: 1024px) 32vw, 290px";
 ---
 
 <article
-  class="product-card group relative flex flex-col justify-between overflow-hidden rounded-xl sm:rounded-2xl bg-white border border-porcelain-border shadow-sm hover:border-gold hover:shadow-lg transition-all duration-300"
+  class="product-card group relative flex flex-col justify-between overflow-hidden rounded-xl sm:rounded-2xl bg-white border border-porcelain-border shadow-sm hover:-translate-y-0.5 hover:border-gold hover:shadow-xl transition-all duration-300"
   data-product-id={productId}
 >
-  <!-- Contenedor Visual Protagonista -->
+  <!-- Contenedor Visual Protagonista (img_dos se carga solo bajo demanda en hover de escritorio) -->
   <div class="relative w-full overflow-hidden bg-porcelain-soft">
-    <a href={`/producto/${productId}`} class={`block overflow-hidden relative w-full ${aspectRatio}`}>
+    <a
+      href={`/producto/${productId}`}
+      class={`card-img-link block overflow-hidden relative w-full ${isNatural ? "" : aspectRatio}`}
+      data-hover-src={optSecondary?.smallUrl}
+      data-hover-srcset={optSecondary?.srcset}
+      data-hover-sizes={imgSizes}
+      data-hover-alt={`${tittle} — vista alternativa`}
+    >
       <img
-        src={img}
+        src={optPrimary.smallUrl}
+        srcset={optPrimary.srcset}
+        sizes={imgSizes}
+        width={optPrimary.width}
+        height={optPrimary.height}
         alt={tittle}
-        loading="lazy"
-        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchpriority={priority ? "high" : "auto"}
+        class={
+          isNatural
+            ? "block w-full h-auto max-h-[290px] sm:max-h-[460px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            : "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        }
       />
-      {img_dos && (
-        <img
-          src={img_dos}
-          alt={`${tittle} — vista encendida`}
-          loading="lazy"
-          class="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
-        />
-      )}
     </a>
 
     <!-- Solo badge si es Bajo Encargo -->
@@ -92,7 +112,7 @@ const {
               data-id={productId}
               data-title={tittle}
               data-price={price}
-              data-img={img}
+              data-img={optPrimary.smallUrl}
               data-cat={subcategoria || ""}
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -105,7 +125,7 @@ const {
               data-id={productId}
               data-title={tittle}
               data-price={price}
-              data-img={img}
+              data-img={optPrimary.smallUrl}
             >
               <span class="sm:hidden">Pedir</span>
               <span class="hidden sm:inline">Hazla Tuya</span>
@@ -122,6 +142,31 @@ const {
 
   if (!(window as any).__vitroCardCartBound) {
     (window as any).__vitroCardCartBound = true;
+
+    // Carga diferida de imagen secundaria SOLO en hover con ratón (0 bytes extra en móvil)
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener(
+        "mouseenter",
+        (e) => {
+          const link = (e.target as HTMLElement)?.closest?.(".card-img-link") as HTMLElement | null;
+          if (!link || link.dataset.hoverLoaded === "1") return;
+          const hoverSrc = link.dataset.hoverSrc;
+          if (!hoverSrc) return;
+          link.dataset.hoverLoaded = "1";
+          const img = document.createElement("img");
+          img.src = hoverSrc;
+          if (link.dataset.hoverSrcset) img.srcset = link.dataset.hoverSrcset;
+          if (link.dataset.hoverSizes) img.sizes = link.dataset.hoverSizes;
+          img.alt = link.dataset.hoverAlt || "";
+          img.decoding = "async";
+          img.className =
+            "absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out pointer-events-none";
+          link.appendChild(img);
+        },
+        true
+      );
+    }
+
     document.addEventListener("click", (e) => {
       const btn = (e.target as HTMLElement)?.closest(".btn-add-cart") as HTMLButtonElement | null;
       if (!btn || btn.disabled) return;

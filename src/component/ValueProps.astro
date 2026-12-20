@@ -1,56 +1,229 @@
 ---
+import { getOptImage } from "../utils/imgOpt";
+
+const vpImg = getOptImage("/assets/legacy/carousel/Vitral_arreglado/IMG9.jpg");
+
+const pilares = [
+  {
+    id: "experiencia",
+    romano: "I",
+    titulo: "+14 Años de Oficio",
+    resumen:
+      "Más de una década de maestría artesanal en vidrio y metal respaldando cada luminaria, cristalería y vitral del taller.",
+    notaTaller: "Experiencia acumulada en obra residencial, comercial y patrimonial.",
+  },
+  {
+    id: "fabricacion",
+    romano: "II",
+    titulo: "Fabricación Manual & Acabado Pulido",
+    resumen:
+      "Cada pieza se trabaja a mano y a medida, cuidando cada corte, unión y pulido para lograr una estética moderna e impecable.",
+    notaTaller: "Terminación limpia en vidrio y bronce pensada para durar generaciones.",
+  },
+  {
+    id: "iluminacion",
+    romano: "III",
+    titulo: "Iluminación Eficiente & A Medida",
+    resumen:
+      "Concebimos cada diseño para brindar la mejor iluminación o exactamente la intensidad y atmósfera que pide tu espacio.",
+    notaTaller: "Luz cálida y eficiente calibrada según proporción y uso real del ambiente.",
+  },
+];
 ---
 
-<section class="py-12 sm:py-20 bg-porcelain-soft border-y border-porcelain-border relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-    <div class="max-w-2xl mb-14 reveal-on-scroll">
-      <span class="text-gold-dark font-bold uppercase tracking-[0.22em] text-xs block mb-2">
-        El Oficio del Taller
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-black text-sapphire leading-tight">
-        Lo que Ningún Taller Industrial Puede Replicar
+<section
+  id="propuesta-valor"
+  aria-labelledby="value-props-heading"
+  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-6 sm:py-10 bg-porcelain-soft border-y border-porcelain-border relative overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative">
+    <!-- Encabezado Editorial -->
+    <div class="max-w-2xl mb-5 sm:mb-8 reveal-on-scroll">
+      <div class="inline-flex items-center gap-2 mb-1.5">
+        <span class="h-[1.5px] w-5 bg-bronze-metallic inline-block" aria-hidden="true"></span>
+        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
+          El Sello del Taller
+        </span>
+      </div>
+      <h2
+        id="value-props-heading"
+        class="text-2xl sm:text-3xl lg:text-4xl font-black text-sapphire leading-tight"
+      >
+        Oficio de Autor para Espacios con Luz Propia
       </h2>
-      <p class="mt-3 text-ink-muted text-sm sm:text-base font-light leading-relaxed">
-        Cada vidrio cortado y soldado a mano conserva una refracción única que transforma la atmósfera de cualquier espacio.
+      <p class="mt-1.5 sm:mt-2 text-xs sm:text-sm lg:text-base text-ink-muted font-light leading-relaxed">
+        Tres principios sostienen cada pieza que nace en Vitralina, desde una luminaria de mesa hasta un vitral arquitectónico.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-      <!-- Pilar I -->
-      <div class="pt-6 border-t-2 border-gold/60 reveal-on-scroll space-y-3">
-        <div class="flex items-baseline justify-between">
-          <span class="font-serif italic text-2xl font-semibold text-gold-dark">I.</span>
-          <span class="text-xs uppercase tracking-widest text-ink-subtle font-semibold">Materialidad</span>
+    <!-- Composición Asimétrica: Monolito con Arco de Bronce + Ledger Interactivo de 3 Pilares -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-stretch">
+      <!-- Bloque Escultórico Zafiro & Arco de Bronce -->
+      <div class="lg:col-span-5 reveal-on-scroll">
+        <div class="relative h-full rounded-t-[48px] sm:rounded-t-[64px] lg:rounded-t-[180px] rounded-b-2xl p-[1.5px] bg-bronze-metallic shadow-md">
+          <div class="relative h-full rounded-t-[46.5px] sm:rounded-t-[62.5px] lg:rounded-t-[178.5px] rounded-b-[14.5px] bg-sapphire-radial text-white overflow-hidden flex flex-row lg:flex-col justify-between p-4 sm:p-6 lg:p-7 gap-4">
+            <!-- Calidez lumínica de taller (responde sutilmente al pilar activo) -->
+            <div
+              id="vp-lamp-glow"
+              class="vp-lamp-glow pointer-events-none absolute inset-0"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Arco Fotográfico en Bronce (continuidad directa con el Hero) -->
+            <div class="relative z-10 w-24 sm:w-32 lg:w-full shrink-0 aspect-[4/5] lg:aspect-[16/10] p-[1.5px] rounded-t-[60px] lg:rounded-t-[150px] rounded-b-xl bg-bronze-metallic self-center">
+              <div class="w-full h-full rounded-t-[58.5px] lg:rounded-t-[148.5px] rounded-b-[10.5px] overflow-hidden bg-sapphire">
+                <img
+                  src={vpImg.smallUrl}
+                  srcset={vpImg.srcset}
+                  sizes="(max-width: 1024px) 140px, 460px"
+                  width={vpImg.width}
+                  height={vpImg.height}
+                  alt="Detalle artesanal de cristal y ensamblado manual en el taller Vitralina"
+                  class="w-full h-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <!-- Cifra Monumental y Nota Viva Sincronizada con el Pilar Activo -->
+            <div class="relative z-10 flex flex-col justify-center lg:pt-2 space-y-1.5 sm:space-y-2.5 flex-1">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-display text-4xl sm:text-5xl lg:text-6xl font-black leading-none tabular-nums text-bronze-metallic">
+                  +14
+                </span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-champagne">
+                  Años de Oficio
+                </span>
+              </div>
+              <p
+                id="vp-active-note"
+                aria-live="polite"
+                class="text-xs sm:text-sm text-porcelain/90 font-light leading-relaxed transition-opacity duration-300"
+              >
+                {pilares[0].notaTaller}
+              </p>
+            </div>
+          </div>
         </div>
-        <h3 class="text-lg font-bold text-sapphire">Materia de Autor</h3>
-        <p class="text-sm text-ink-muted leading-relaxed font-light">
-          Cristales catedral y opalescentes, cañuela de plomo extruida, cinta de cobre y soldadura de estaño pulida a mano hasta lograr acabado espejo.
-        </p>
       </div>
 
-      <!-- Pilar II -->
-      <div class="pt-6 border-t-2 border-cobalt/40 reveal-on-scroll reveal-delay-1 space-y-3">
-        <div class="flex items-baseline justify-between">
-          <span class="font-serif italic text-2xl font-semibold text-gold-dark">II.</span>
-          <span class="text-xs uppercase tracking-widest text-ink-subtle font-semibold">Luminotecnia</span>
-        </div>
-        <h3 class="text-lg font-bold text-sapphire">Luz Escultórica</h3>
-        <p class="text-sm text-ink-muted leading-relaxed font-light">
-          Diseñamos el reflejo, no solo la lámpara: cada luminaria proyecta un halo cálido calculado para vestir paredes y techos al caer la tarde.
-        </p>
-      </div>
+      <!-- 3 Pilares Oficiales en Ledger Editorial Interactivo (hover + tap + teclado) -->
+      <div
+        class="lg:col-span-7 flex flex-col justify-between divide-y divide-porcelain-border border-y border-porcelain-border"
+        role="group"
+        aria-label="Los tres pilares de Vitralina"
+      >
+        {pilares.map((pilar, index) => (
+          <button
+            type="button"
+            data-pillar-index={index}
+            data-note={pilar.notaTaller}
+            data-active={index === 0 ? "true" : "false"}
+            aria-pressed={index === 0 ? "true" : "false"}
+            class={`vp-pillar group relative w-full text-left py-3.5 sm:py-5 lg:py-6 flex items-start gap-4 sm:gap-6 cursor-pointer transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-inset reveal-on-scroll ${
+              index === 1 ? "reveal-delay-1" : index === 2 ? "reveal-delay-2" : ""
+            }`}
+          >
+            <!-- Filamento vertical de bronce que se enciende con transform scaleY -->
+            <span
+              class="vp-filament absolute left-0 top-3 bottom-3 w-[2.5px] bg-bronze-metallic rounded-full origin-top"
+              aria-hidden="true"
+            ></span>
 
-      <!-- Pilar III -->
-      <div class="pt-6 border-t-2 border-gold/60 reveal-on-scroll reveal-delay-2 space-y-3">
-        <div class="flex items-baseline justify-between">
-          <span class="font-serif italic text-2xl font-semibold text-gold-dark">III.</span>
-          <span class="text-xs uppercase tracking-widest text-ink-subtle font-semibold">Proyección</span>
-        </div>
-        <h3 class="text-lg font-bold text-sapphire">Caribe &amp; Diáspora</h3>
-        <p class="text-sm text-ink-muted leading-relaxed font-light">
-          Embalaje técnico protegido y coordinación directa por WhatsApp para entregas y encargos en Cuba, República Dominicana y el exterior.
-        </p>
+            <!-- Numeral Romano -->
+            <div class="pl-3.5 sm:pl-5 shrink-0 w-10 sm:w-12 pt-0.5">
+              <span class="vp-roman font-serif italic text-xl sm:text-2xl lg:text-3xl font-semibold text-bronze-metallic-dark leading-none block transition-transform duration-300">
+                {pilar.romano}.
+              </span>
+            </div>
+
+            <!-- Contenido del Pilar -->
+            <div class="flex-1 min-w-0 space-y-1 pr-2">
+              <h3 class="vp-title text-base sm:text-lg lg:text-xl font-bold text-sapphire transition-colors duration-200 leading-snug">
+                {pilar.titulo}
+              </h3>
+              <p class="text-xs sm:text-sm text-ink-muted leading-relaxed font-light max-w-[65ch]">
+                {pilar.resumen}
+              </p>
+            </div>
+          </button>
+        ))}
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const pillarButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".vp-pillar"));
+  const activeNote = document.getElementById("vp-active-note");
+  const lampGlow = document.getElementById("vp-lamp-glow");
+
+  const glowPositions = [
+    "radial-gradient(circle at 25% 25%, rgba(255, 241, 184, 0.16), transparent 62%)",
+    "radial-gradient(circle at 75% 45%, rgba(212, 175, 55, 0.18), transparent 62%)",
+    "radial-gradient(circle at 50% 80%, rgba(255, 241, 184, 0.2), transparent 62%)",
+  ];
+
+  function activatePillar(idx: number) {
+    pillarButtons.forEach((btn, i) => {
+      const isActive = i === idx;
+      btn.dataset.active = isActive ? "true" : "false";
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+
+    const selected = pillarButtons[idx];
+    if (selected && activeNote && selected.dataset.note) {
+      activeNote.textContent = selected.dataset.note;
+    }
+    if (lampGlow && glowPositions[idx]) {
+      lampGlow.style.background = glowPositions[idx];
+    }
+  }
+
+  pillarButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => activatePillar(idx));
+    btn.addEventListener("mouseenter", () => activatePillar(idx));
+    btn.addEventListener("focus", () => activatePillar(idx));
+  });
+</script>
+
+<style>
+  .vp-lamp-glow {
+    background: radial-gradient(circle at 25% 25%, rgba(255, 241, 184, 0.16), transparent 62%);
+    transition: opacity 0.4s ease;
+  }
+
+  .vp-filament {
+    opacity: 0.25;
+    transform: scaleY(0.45);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  }
+
+  .vp-pillar[data-active="true"] {
+    background-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .vp-pillar[data-active="true"] .vp-filament {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .vp-pillar[data-active="true"] .vp-title {
+    color: #1D3E78;
+  }
+
+  .vp-pillar[data-active="true"] .vp-roman {
+    transform: translateX(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vp-filament,
+    .vp-roman,
+    .vp-lamp-glow,
+    .vp-pillar {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

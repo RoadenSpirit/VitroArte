@@ -4,43 +4,79 @@ import Heroshop from "../component/Heroshop.astro";
 import Card from "../component/Card.astro";
 import productos from "../data/productos.json";
 
-const pinterestAspects = [
-  "aspect-[3/4]",
-  "aspect-[4/5]",
-  "aspect-[1/1]",
-  "aspect-[3/4]",
-  "aspect-[4/5]",
-  "aspect-[1/1]",
-  "aspect-[4/3]",
-  "aspect-[1/1]"
+const categorias = [
+  { id: "all", label: "Todos", count: productos.length },
+  {
+    id: "Lámparas",
+    label: "Lámparas",
+    count: productos.filter((p) => p.categoria === "Lámparas").length,
+  },
+  {
+    id: "Cristalería",
+    label: "Cristalería",
+    count: productos.filter((p) => p.categoria === "Cristalería").length,
+  },
 ];
 ---
 
 <Layout>
   <Heroshop />
 
-  <section class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-5 border-b border-porcelain-border gap-4">
-      <div>
-        <span class="text-gold-dark font-bold text-xs tracking-widest uppercase block mb-1">Galería de Obras</span>
-        <div class="flex items-baseline gap-3">
-          <h2 class="font-extrabold text-3xl sm:text-4xl text-sapphire">Catálogo de Piezas</h2>
-          <span id="catalog-count" class="text-xs font-semibold text-ink-subtle">({productos.length} obras)</span>
-        </div>
+  <section class="max-w-7xl mx-auto px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
+    <!-- Barra de dirección y filtros fluidos -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 pb-5 border-b border-porcelain-border gap-5">
+      <div class="flex items-baseline gap-3">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-sapphire tracking-tight">
+          Productos Disponibles
+        </h2>
+        <span
+          id="catalog-count"
+          aria-live="polite"
+          class="text-sm font-medium text-ink-muted tabular-nums"
+        >
+          {productos.length} productos
+        </span>
       </div>
 
-      <div class="flex gap-2 flex-wrap" id="category-filter-buttons" role="group" aria-label="Filtrar por categoría">
-        <button type="button" aria-pressed="true" class="filter-btn active px-4 py-2.5 rounded-xl border border-cobalt bg-cobalt text-white font-semibold text-xs uppercase tracking-wider transition cursor-pointer" data-filter="all">Todos</button>
-        <button type="button" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-xl border border-porcelain-border bg-white hover:border-cobalt text-ink-muted font-semibold text-xs uppercase tracking-wider transition cursor-pointer" data-filter="Lámparas">Lámparas</button>
-        <button type="button" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-xl border border-porcelain-border bg-white hover:border-cobalt text-ink-muted font-semibold text-xs uppercase tracking-wider transition cursor-pointer" data-filter="Cristalería">Cristalería</button>
-        <button type="button" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-xl border border-porcelain-border bg-white hover:border-cobalt text-ink-muted font-semibold text-xs uppercase tracking-wider transition cursor-pointer" data-filter="Vitrales">Vitrales por Encargo</button>
+      <div
+        class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        id="category-filter-buttons"
+        role="group"
+        aria-label="Filtrar colección por categoría"
+      >
+        {categorias.map((cat, idx) => (
+          <button
+            type="button"
+            aria-pressed={idx === 0 ? "true" : "false"}
+            data-filter={cat.id}
+            class:list={[
+              "filter-btn shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2",
+              idx === 0
+                ? "bg-sapphire text-white border-sapphire shadow-sm"
+                : "bg-white text-ink-muted border-porcelain-border hover:border-cobalt hover:text-sapphire",
+            ]}
+          >
+            <span>{cat.label}</span>
+            <span
+              class:list={[
+                "filter-count text-xs tabular-nums transition-colors duration-200",
+                idx === 0 ? "text-gold-champagne" : "text-ink-subtle",
+              ]}
+            >
+              {cat.count}
+            </span>
+          </button>
+        ))}
       </div>
     </div>
 
-    <!-- Catálogo Layout Masonry Responsivo (2 cols en móvil gracias a Card compacta) -->
-    <div class="columns-2 md:columns-3 xl:columns-4 gap-3 sm:gap-5" id="products-grid">
-      {productos.map((prod, index) => (
-        <div class="product-item break-inside-avoid mb-3 sm:mb-5 transition-all duration-300" data-category={prod.categoria}>
+    <!-- Cuadrícula Pinterest Masonry Real (altura natural por imagen, 0% recorte arbitrario) -->
+    <div class="columns-2 lg:columns-3 gap-3 sm:gap-6" id="products-grid">
+      {productos.map((prod, idx) => (
+        <div
+          class="product-item break-inside-avoid mb-3 sm:mb-6"
+          data-category={prod.categoria}
+        >
           <Card
             img={prod.imagen}
             img_dos={prod.imagen_secundaria}
@@ -48,101 +84,203 @@ const pinterestAspects = [
             subcategoria={prod.subcategoria}
             price={prod.precio_usd}
             productId={prod.id}
-            es_encargo={prod.es_encargo}
-            aspectRatio={pinterestAspects[index % pinterestAspects.length]}
+            aspectRatio="natural"
+            priority={idx < 2}
           />
         </div>
       ))}
     </div>
-  </section>
 
-  <!-- Banner de Encargo a Medida -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-    <div class="bg-sapphire-radial text-white border border-gold/35 p-8 sm:p-12 rounded-3xl text-center space-y-4 shadow-lg">
-      <span class="text-gold-champagne font-bold uppercase tracking-widest text-xs">Obras Personalizadas</span>
-      <h3 class="text-2xl sm:text-3xl font-extrabold text-white">¿Tienes un Proyecto o Vitral en Mente?</h3>
-      <p class="text-porcelain/80 text-sm max-w-lg mx-auto font-light leading-relaxed">
-        Realizamos obras adaptadas a las dimensiones arquitectónicas de tu hogar, restaurante o espacio patrimonial.
+    <!-- Estado vacío accesible si un filtro no devuelve productos -->
+    <div
+      id="catalog-empty"
+      class="hidden py-16 px-6 text-center rounded-2xl bg-porcelain-soft border border-porcelain-border"
+    >
+      <p class="text-base font-medium text-sapphire">
+        No hay productos disponibles en esta categoría en este momento
       </p>
-      <div class="pt-2">
-        <a
-          href="/encargos"
-          class="inline-block bg-gold hover:bg-gold-champagne text-sapphire font-bold px-7 py-3.5 rounded-xl shadow-sm transition text-xs uppercase tracking-wider"
-        >
-          Solicitar Presupuesto a Medida &rarr;
-        </a>
-      </div>
+      <p class="mt-2 text-sm text-ink-muted">
+        Explora la colección completa de lámparas y cristalería disponibles.
+      </p>
+      <button
+        type="button"
+        id="reset-catalog-filter"
+        class="mt-5 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-cobalt hover:bg-sapphire-deep text-white text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+      >
+        Ver toda la colección
+      </button>
     </div>
   </section>
+
+  <!-- Acceso apartado y discreto a Encargos (sin competir visualmente con el catálogo) -->
+  <aside
+    aria-label="Servicios de proyectos a medida"
+    class="mt-10 border-t border-porcelain-border bg-porcelain-soft/80"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1 max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+          Apartado de servicios del taller
+        </p>
+        <p class="text-sm sm:text-base font-medium text-sapphire">
+          ¿Buscas un vitral arquitectónico o una obra diseñada a medida?
+        </p>
+      </div>
+
+      <a
+        href="/encargos"
+        class="shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-porcelain-border bg-white hover:border-cobalt text-sapphire hover:text-cobalt font-semibold text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+      >
+        <span>Ir a Encargos y Obras</span>
+        <svg aria-hidden="true" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </div>
+  </aside>
 </Layout>
+
+<style>
+  @keyframes catalogItemReveal {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .catalog-item-enter {
+    animation: catalogItemReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .catalog-item-enter {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
   import { fetchStockStatus } from "../utils/cartStore";
 
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const items = document.querySelectorAll('.product-item');
-  const countEl = document.getElementById('catalog-count');
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const items = document.querySelectorAll<HTMLElement>(".product-item");
+  const countEl = document.getElementById("catalog-count");
+  const emptyEl = document.getElementById("catalog-empty");
+  const resetBtn = document.getElementById("reset-catalog-filter");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function applyFilter(filter: string) {
+  const validFilters = new Set(
+    Array.from(filterBtns).map((b) => b.getAttribute("data-filter") || "all")
+  );
+
+  function applyFilter(rawFilter: string, updateUrl = false) {
+    const filter = validFilters.has(rawFilter) ? rawFilter : "all";
+
     filterBtns.forEach((b) => {
-      const btnFilter = b.getAttribute('data-filter');
+      const btnFilter = b.getAttribute("data-filter");
       const isSelected = btnFilter === filter;
-      b.setAttribute('aria-pressed', String(isSelected));
+      const badge = b.querySelector(".filter-count");
+
+      b.setAttribute("aria-pressed", String(isSelected));
       if (isSelected) {
-        b.classList.add('bg-cobalt', 'text-white', 'border-cobalt');
-        b.classList.remove('border-porcelain-border', 'text-ink-muted', 'bg-white');
+        b.classList.add("bg-sapphire", "text-white", "border-sapphire", "shadow-sm");
+        b.classList.remove("bg-white", "text-ink-muted", "border-porcelain-border", "hover:border-cobalt", "hover:text-sapphire");
+        if (badge) {
+          badge.classList.add("text-gold-champagne");
+          badge.classList.remove("text-ink-subtle");
+        }
       } else {
-        b.classList.remove('bg-cobalt', 'text-white', 'border-cobalt');
-        b.classList.add('border-porcelain-border', 'text-ink-muted', 'bg-white');
+        b.classList.remove("bg-sapphire", "text-white", "border-sapphire", "shadow-sm");
+        b.classList.add("bg-white", "text-ink-muted", "border-porcelain-border", "hover:border-cobalt", "hover:text-sapphire");
+        if (badge) {
+          badge.classList.remove("text-gold-champagne");
+          badge.classList.add("text-ink-subtle");
+        }
       }
     });
 
     let visibleCount = 0;
-    items.forEach((item: any) => {
-      const cat = item.getAttribute('data-category');
-      if (filter === 'all' || filter === cat) {
-        item.style.display = 'block';
+    items.forEach((item) => {
+      const cat = item.getAttribute("data-category");
+      const matches = filter === "all" || filter === cat;
+      item.classList.remove("catalog-item-enter");
+      item.style.animationDelay = "";
+
+      if (matches) {
+        item.style.display = "block";
+        if (!prefersReduced) {
+          void item.offsetWidth;
+          item.style.animationDelay = `${Math.min(visibleCount * 35, 210)}ms`;
+          item.classList.add("catalog-item-enter");
+        }
         visibleCount++;
       } else {
-        item.style.display = 'none';
+        item.style.display = "none";
       }
     });
 
     if (countEl) {
-      countEl.textContent = `(${visibleCount} ${visibleCount === 1 ? 'obra' : 'obras'})`;
+      countEl.textContent = `${visibleCount} ${visibleCount === 1 ? "producto" : "productos"}`;
+    }
+
+    if (emptyEl) {
+      emptyEl.classList.toggle("hidden", visibleCount > 0);
+    }
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (filter === "all") {
+        url.searchParams.delete("cat");
+      } else {
+        url.searchParams.set("cat", filter);
+      }
+      window.history.replaceState({}, "", url.toString());
     }
   }
 
   filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter') || 'all';
-      applyFilter(filter);
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter") || "all";
+      applyFilter(filter, true);
     });
   });
 
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      applyFilter("all", true);
+    });
+  }
+
   const params = new URLSearchParams(window.location.search);
-  const initialCat = params.get('cat');
+  const initialCat = params.get("cat");
   if (initialCat) {
-    applyFilter(initialCat);
+    applyFilter(initialCat, false);
   }
 
   fetchStockStatus().then((stockMap) => {
     if (!stockMap) return;
-    document.querySelectorAll<HTMLElement>('.product-card[data-product-id]').forEach((card) => {
-      const id = card.getAttribute('data-product-id');
+    document.querySelectorAll<HTMLElement>(".product-card[data-product-id]").forEach((card) => {
+      const id = card.getAttribute("data-product-id");
       if (id && stockMap[id] === false) {
-        const badge = card.querySelector('.stock-badge');
-        const subtitle = card.querySelector('.stock-subtitle');
-        const buyBtn = card.querySelector('.btn-quick-buy') as HTMLButtonElement | null;
+        const badge = card.querySelector(".stock-badge");
+        const buyBtn = card.querySelector(".btn-quick-buy") as HTMLButtonElement | null;
+        const cartBtn = card.querySelector(".btn-add-cart") as HTMLButtonElement | null;
         if (badge) {
-          badge.textContent = 'Vendido';
-          badge.className = 'stock-badge inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-ink/85 text-white shadow-sm';
+          badge.textContent = "Vendida";
+          badge.className = "stock-badge inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-ink/85 text-white";
         }
-        if (subtitle) subtitle.textContent = 'Pieza adquirida recientemente';
         if (buyBtn) {
           buyBtn.disabled = true;
-          buyBtn.textContent = 'Agotada';
-          buyBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          buyBtn.textContent = "Agotada";
+          buyBtn.classList.add("opacity-50", "cursor-not-allowed");
+        }
+        if (cartBtn) {
+          cartBtn.disabled = true;
+          cartBtn.classList.add("opacity-40", "cursor-not-allowed");
         }
       }
     });

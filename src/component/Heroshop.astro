@@ -1,22 +1,88 @@
 ---
+import productos from "../data/productos.json";
+
+const totalProductos = productos.length;
+const totalLamparas = productos.filter((p) => p.categoria === "Lámparas").length;
+const totalCristaleria = productos.filter((p) => p.categoria === "Cristalería").length;
 ---
 
-<section class="relative bg-sapphire-radial text-white py-14 sm:py-18 border-b border-gold/30 overflow-hidden">
-  <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(197,155,56,0.16)_0%,transparent_65%)]"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center space-y-3">
-    <nav class="flex justify-center items-center gap-2 text-xs text-porcelain/75 mb-2" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-gold-champagne transition">Inicio</a>
-      <span>/</span>
-      <span class="text-gold-champagne font-semibold">Catálogo</span>
+<section class="relative bg-sapphire-radial text-white overflow-hidden">
+  <!-- Filete arquitectónico superior e inferior de bronce metálico -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-bronze-metallic" aria-hidden="true"></div>
+
+  <!-- Trazo geométrico sutil de arco emplomado (firma del taller) -->
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 1200 320"
+    fill="none"
+    preserveAspectRatio="xMidYMax slice"
+    class="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+  >
+    <path
+      d="M140 320 V190 A460 175 0 0 1 1060 190 V320"
+      stroke="url(#heroshop-bronze-arch)"
+      stroke-width="1.25"
+    />
+    <path
+      d="M220 320 V205 A380 140 0 0 1 980 205 V320"
+      stroke="url(#heroshop-bronze-arch)"
+      stroke-width="0.75"
+      stroke-dasharray="4 6"
+    />
+    <defs>
+      <linearGradient id="heroshop-bronze-arch" x1="140" y1="40" x2="1060" y2="320" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#9B6F1E" stop-opacity="0.2" />
+        <stop offset="0.35" stop-color="#FFF1B8" stop-opacity="0.85" />
+        <stop offset="0.7" stop-color="#D4AF37" stop-opacity="0.7" />
+        <stop offset="1" stop-color="#9B6F1E" stop-opacity="0.2" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <nav aria-label="Ruta de navegación" class="mb-5">
+      <ol class="flex items-center gap-2 text-xs text-porcelain/80">
+        <li>
+          <a
+            href="/"
+            class="hover:text-gold-champagne transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire"
+          >
+            Inicio
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-gold/60">/</li>
+        <li aria-current="page" class="text-gold-champagne font-medium">Catálogo</li>
+      </ol>
     </nav>
-    <span class="text-gold-champagne font-bold uppercase tracking-[0.22em] text-xs block">
-      Galería de Obras VitroArte
-    </span>
-    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
-      Colección de Iluminación &amp; Cristal
-    </h1>
-    <p class="text-sm text-porcelain/80 font-light max-w-xl mx-auto leading-relaxed">
-      Piezas únicas manufacturadas en taller listas para entrega en USD o CUP, junto a referentes de vitrales arquitectónicos bajo encargo.
-    </p>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
+      <div class="max-w-2xl space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
+          Colección de{" "}
+          <span class="font-serif italic font-semibold text-bronze-metallic">
+            Iluminación y Cristal
+          </span>
+        </h1>
+        <p class="text-sm sm:text-base text-porcelain/85 font-light leading-relaxed max-w-xl">
+          Lámparas de autor y cristalería artesanal fabricadas a mano, listas para reserva inmediata en USD o CUP.
+        </p>
+      </div>
+
+      <!-- Índice real del catálogo en formato editorial -->
+      <dl class="grid grid-cols-3 gap-4 sm:gap-6 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-gold/25 lg:pl-8 shrink-0">
+        <div>
+          <dt class="text-xs text-porcelain/75">Productos</dt>
+          <dd class="mt-0.5 text-xl sm:text-2xl font-semibold text-white tabular-nums">{totalProductos}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-porcelain/75">Lámparas</dt>
+          <dd class="mt-0.5 text-xl sm:text-2xl font-semibold text-gold-champagne tabular-nums">{totalLamparas}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-porcelain/75">Cristalería</dt>
+          <dd class="mt-0.5 text-xl sm:text-2xl font-semibold text-white tabular-nums">{totalCristaleria}</dd>
+        </div>
+      </dl>
+    </div>
   </div>
 </section>

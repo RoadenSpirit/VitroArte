@@ -1,20 +1,24 @@
 ---
+import { getOptImage } from "../utils/imgOpt";
+
 const obras = [
   {
     id: 1,
     titulo: "Vitral Restaurante 1800",
     lugar: "Plaza San Juan de Dios, Camagüey",
-    tipo: "Obra Patrimonial Real",
+    tipo: "Obra Patrimonial",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg",
-    descripcion: "Vitral de medio punto estilo colonial de 1.60 x 0.90 m emplomado para el Restaurante 1800."
+    descripcion:
+      "Vitral de medio punto de 1.60 × 0.90 m concebido para dialogar con la arquitectura colonial del espacio.",
   },
   {
     id: 2,
-    titulo: "Lucernario Central Emplomado",
+    titulo: "Lucernario Central de Luz Natural",
     lugar: "Residencia Colonial",
     tipo: "Proyecto Arquitectónico",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg",
-    descripcion: "Cúpula y lucernario de vidrio emplomado para captación y baño cenital de luz natural."
+    descripcion:
+      "Cúpula y lucernario a medida diseñados para tamizar la luz cenital con calidez y equilibrio cromático.",
   },
   {
     id: 3,
@@ -22,7 +26,8 @@ const obras = [
     lugar: "Espacio Histórico",
     tipo: "Obra de Autor",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg",
-    descripcion: "Composición radial concéntrica con vidrios catedral de alta refracción lumínica."
+    descripcion:
+      "Composición radial concéntrica en cristales de alta refracción lumínica con acabado pulido.",
   },
   {
     id: 4,
@@ -30,85 +35,184 @@ const obras = [
     lugar: "Restaurante Contemporáneo",
     tipo: "Diseño a Medida",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG8.jpg",
-    descripcion: "Separador de ambientes acústico y visual que preserva el flujo de luz natural."
+    descripcion:
+      "Separador de ambientes de líneas modernas que conserva la continuidad de la luz en todo el salón.",
   },
   {
     id: 5,
-    titulo: "Panel Emplomado Floral",
+    titulo: "Panel Floral de Restauración",
     lugar: "Restauración Patrimonial",
-    tipo: "Restauración y Recreación",
+    tipo: "Restauración & Recreación",
     imagen: "/assets/legacy/carousel/Vitral_arreglado/IMG7.jpg",
-    descripcion: "Diseño floral artesanal con cañuelas de plomo y vidrios opalescentes texturizados."
-  }
+    descripcion:
+      "Recuperación artesanal de motivos florales con vidrios texturizados y fidelidad al diseño original.",
+  },
 ];
 ---
 
-<section class="py-16 sm:py-24 bg-sapphire-radial text-white overflow-hidden relative border-y border-gold/30">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
-    <div class="max-w-2xl">
-      <span class="text-gold-champagne font-bold uppercase tracking-[0.22em] text-xs block mb-2">
-        Solvencia Técnica &amp; Proyectos a Medida
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
-        Vitrales Arquitectónicos &amp; Restauración
-      </h2>
-      <p class="mt-2.5 text-sm text-porcelain/80 font-light leading-relaxed">
-        Ejecutamos vitrales para arcos y vanos, luminarias monumentales de hotelería y restauración patrimonial de piezas históricas.
-      </p>
+<section
+  id="galeria-patrimonio"
+  aria-labelledby="patrimonio-heading"
+  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-6 sm:py-10 bg-sapphire-radial text-white overflow-hidden relative border-y border-gold/30"
+>
+  <!-- Filete arquitectónico superior en bronce -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-bronze-metallic opacity-80" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+    <!-- Encabezado + Controles de Exposición -->
+    <div class="mb-4 sm:mb-7 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 reveal-on-scroll">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 mb-1.5">
+          <span class="h-[1.5px] w-5 bg-bronze-metallic inline-block" aria-hidden="true"></span>
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-champagne">
+            Exposición Arquitectónica &amp; Patrimonio
+          </span>
+        </div>
+        <h2
+          id="patrimonio-heading"
+          class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight"
+        >
+          Vitrales Arquitectónicos &amp; Restauración
+        </h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-porcelain/85 font-light leading-relaxed">
+          Vitrales para arcos y lucernarios, luminarias monumentales de hotelería y restauración fiel de piezas históricas.
+        </p>
+      </div>
+
+      <!-- Controles accesibles + índice en vivo -->
+      <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
+        <span
+          id="patrimonio-counter"
+          aria-live="polite"
+          class="text-xs font-semibold tracking-[0.18em] text-gold-champagne tabular-nums"
+        >
+          01 / 0{obras.length}
+        </span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="carousel-prev"
+            aria-label="Ver obra anterior"
+            aria-controls="patrimonio-track"
+            class="h-10 w-10 sm:h-11 sm:w-11 rounded-full border border-gold/45 bg-sapphire/70 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire active:scale-95"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="carousel-next"
+            aria-label="Ver obra siguiente"
+            aria-controls="patrimonio-track"
+            class="h-10 w-10 sm:h-11 sm:w-11 rounded-full border border-gold/45 bg-sapphire/70 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire active:scale-95"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Controles de carrusel accesibles -->
-    <div class="flex items-center gap-2.5 shrink-0">
-      <button
-        type="button"
-        id="carousel-prev"
-        aria-label="Obra anterior"
-        class="h-11 w-11 rounded-full border border-gold/40 bg-sapphire/60 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition cursor-pointer"
-      >
-        &larr;
-      </button>
-      <button
-        type="button"
-        id="carousel-next"
-        aria-label="Obra siguiente"
-        class="h-11 w-11 rounded-full border border-gold/40 bg-sapphire/60 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition cursor-pointer"
-      >
-        &rarr;
-      </button>
-    </div>
-  </div>
-
-  <!-- Carrusel Horizontal con Snap Táctil y Scroll Suave -->
-  <div id="patrimonio-track" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto snap-x snap-mandatory flex gap-4 sm:gap-5 pb-4 no-scrollbar">
-    {obras.map((obra) => (
-      <article class="snap-start w-[80vw] sm:w-80 shrink-0 bg-sapphire/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-gold/25 hover:border-gold/70 shadow-lg transition-colors group">
-        <div class="aspect-[4/3] overflow-hidden bg-sapphire">
-          <img
-            src={obra.imagen}
-            alt={obra.titulo}
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
-            loading="lazy"
-          />
-        </div>
-        <div class="p-5 space-y-1.5">
-          <span class="text-xs font-bold uppercase tracking-wider text-gold-champagne block">{obra.tipo}</span>
-          <h3 class="text-base font-bold text-white leading-snug">{obra.titulo}</h3>
-          <p class="text-xs sm:text-sm text-porcelain/75 font-light leading-relaxed line-clamp-2">{obra.descripcion}</p>
-          <div class="pt-2 border-t border-white/10">
-            <span class="text-xs text-porcelain/75 block font-medium">{obra.lugar}</span>
-          </div>
-        </div>
-      </article>
-    ))}
-  </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-center sm:text-left">
-    <a
-      href="/encargos"
-      class="btn-bronze-metallic inline-block font-bold px-7 py-3.5 rounded-xl text-xs uppercase tracking-widest"
+    <!-- Galería Horizontal con Marcos de Arco de Bronce y Foco Lumínico en Obra Activa -->
+    <div
+      id="patrimonio-track"
+      role="region"
+      aria-roledescription="carrusel"
+      aria-label="Galería de vitrales arquitectónicos y restauración de Vitralina"
+      tabindex="0"
+      class="overflow-x-auto snap-x snap-mandatory flex gap-4 sm:gap-6 pb-3 no-scrollbar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne rounded-2xl"
     >
-      Consultar Proyecto Arquitectónico &rarr;
-    </a>
+      {obras.map((obra, idx) => (
+        <article
+          data-slide-index={idx}
+          data-active={idx === 0 ? "true" : "false"}
+          class="patrimonio-card snap-start w-[80vw] sm:w-[310px] lg:w-[340px] shrink-0 rounded-t-[130px] sm:rounded-t-[155px] rounded-b-2xl p-[1.5px] transition-[opacity,transform] duration-500 ease-out cursor-pointer flex flex-col"
+        >
+          <div class="patrimonio-inner h-full w-full rounded-t-[128.5px] sm:rounded-t-[153.5px] rounded-b-[14.5px] bg-sapphire/90 overflow-hidden flex flex-col">
+            <!-- Vano de Arco con Fotografía Real -->
+            <div class="relative aspect-[4/3] overflow-hidden bg-sapphire">
+              {(() => {
+                const opt = getOptImage(obra.imagen);
+                return (
+                  <img
+                    src={opt.smallUrl}
+                    srcset={opt.srcset}
+                    sizes="(max-width: 640px) 80vw, 340px"
+                    width={opt.width}
+                    height={opt.height}
+                    alt={`${obra.titulo} — ${obra.lugar}`}
+                    class="patrimonio-img w-full h-full object-cover object-center transition-transform duration-700 ease-out"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                );
+              })()}
+              <div
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sapphire/80 to-transparent"
+                aria-hidden="true"
+              ></div>
+            </div>
+
+            <!-- Ficha de Museo Bajo el Arco -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-champagne">
+                    {obra.tipo}
+                  </span>
+                  <span class="text-[11px] font-semibold text-porcelain/70 tabular-nums">
+                    0{obra.id}
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+                  {obra.titulo}
+                </h3>
+                <p class="text-xs sm:text-sm text-porcelain/80 font-light leading-relaxed line-clamp-2">
+                  {obra.descripcion}
+                </p>
+              </div>
+              <div class="pt-2 border-t border-white/10">
+                <span class="text-xs text-porcelain/80 font-medium block truncate">
+                  {obra.lugar}
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Pie de Exposición: Indicadores GPU (scaleX/opacity) con target WCAG >= 28px + CTA -->
+    <div class="mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+      <div class="flex items-center gap-1.5" role="group" aria-label="Seleccionar obra de la galería">
+        {obras.map((obra, idx) => (
+          <button
+            type="button"
+            data-dot-index={idx}
+            aria-label={`Ir a ${obra.titulo}`}
+            aria-current={idx === 0 ? "true" : undefined}
+            class="patrimonio-dot group min-h-[28px] min-w-[28px] inline-flex items-center justify-center px-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire rounded"
+          >
+            <span
+              class="patrimonio-dot-bar block h-1.5 w-7 rounded-full origin-center bg-bronze-metallic transition-[transform,opacity] duration-300"
+              aria-hidden="true"
+            ></span>
+          </button>
+        ))}
+      </div>
+
+      <a
+        href="/encargos"
+        class="btn-bronze-metallic group inline-flex items-center justify-center gap-2 font-bold px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl text-xs uppercase tracking-widest w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire"
+      >
+        <span>Consultar Proyecto Arquitectónico</span>
+        <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -116,14 +220,92 @@ const obras = [
   const track = document.getElementById("patrimonio-track");
   const prevBtn = document.getElementById("carousel-prev");
   const nextBtn = document.getElementById("carousel-next");
+  const counter = document.getElementById("patrimonio-counter");
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".patrimonio-dot"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".patrimonio-card"));
+  const total = cards.length;
+  let activeIndex = 0;
+
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function updateIndicators(index: number) {
+    activeIndex = Math.max(0, Math.min(total - 1, index));
+    if (counter) {
+      counter.textContent = `0${activeIndex + 1} / 0${total}`;
+    }
+    cards.forEach((card, i) => {
+      card.dataset.active = i === activeIndex ? "true" : "false";
+    });
+    dots.forEach((dot, i) => {
+      if (i === activeIndex) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function scrollToSlide(index: number) {
+    if (!track || !cards[index]) return;
+    const targetCard = cards[index];
+    const left = targetCard.offsetLeft - track.offsetLeft;
+    track.scrollTo({
+      left,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+    updateIndicators(index);
+  }
 
   prevBtn?.addEventListener("click", () => {
-    track?.scrollBy({ left: -340, behavior: "smooth" });
+    scrollToSlide(activeIndex > 0 ? activeIndex - 1 : total - 1);
   });
 
   nextBtn?.addEventListener("click", () => {
-    track?.scrollBy({ left: 340, behavior: "smooth" });
+    scrollToSlide(activeIndex < total - 1 ? activeIndex + 1 : 0);
   });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => scrollToSlide(idx));
+  });
+
+  cards.forEach((card, idx) => {
+    card.addEventListener("click", () => scrollToSlide(idx));
+  });
+
+  track?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      scrollToSlide(activeIndex < total - 1 ? activeIndex + 1 : 0);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      scrollToSlide(activeIndex > 0 ? activeIndex - 1 : total - 1);
+    }
+  });
+
+  let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+  track?.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (!track || cards.length === 0) return;
+        const scrollLeft = track.scrollLeft;
+        let closest = 0;
+        let minDist = Infinity;
+        cards.forEach((card, i) => {
+          const dist = Math.abs(card.offsetLeft - track.offsetLeft - scrollLeft);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+        updateIndicators(closest);
+      }, 60);
+    },
+    { passive: true }
+  );
 </script>
 
 <style>
@@ -133,5 +315,51 @@ const obras = [
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Estado inactivo: cede protagonismo suavemente */
+  .patrimonio-card {
+    background: rgba(212, 175, 55, 0.28);
+    opacity: 0.72;
+  }
+
+  /* Estado activo: despierta el arco de bronce metálico */
+  .patrimonio-card[data-active="true"] {
+    background: linear-gradient(135deg, #9B6F1E 0%, #D4AF37 28%, #FFF1B8 52%, #C9972C 78%, #8F6417 100%);
+    opacity: 1;
+    box-shadow: 0 12px 30px -8px rgba(15, 35, 66, 0.75);
+  }
+
+  .patrimonio-card:hover {
+    opacity: 1;
+  }
+
+  .patrimonio-card:hover .patrimonio-img,
+  .patrimonio-card[data-active="true"] .patrimonio-img {
+    transform: scale(1.03);
+  }
+
+  /* Indicadores sin animar width: solo transform scaleX y opacity */
+  .patrimonio-dot:not([aria-current="true"]) .patrimonio-dot-bar {
+    opacity: 0.3;
+    transform: scaleX(0.32);
+  }
+
+  .patrimonio-dot:not([aria-current="true"]):hover .patrimonio-dot-bar {
+    opacity: 0.65;
+  }
+
+  .patrimonio-dot[aria-current="true"] .patrimonio-dot-bar {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .patrimonio-card,
+    .patrimonio-img,
+    .patrimonio-dot-bar {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 </style>

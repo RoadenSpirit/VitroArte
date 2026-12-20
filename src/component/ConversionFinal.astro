@@ -1,104 +1,175 @@
 ---
+import { getOptImage } from "../utils/imgOpt";
+
+const prodArchImg = getOptImage("/assets/legacy/collection/ProdoIMG12.JPG");
+const obraArchImg = getOptImage("/assets/legacy/carousel/Vitral_arreglado/IMG2.jpg");
 ---
 
-<section class="py-12 sm:py-20 bg-porcelain relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-    <div class="max-w-2xl mb-12 reveal-on-scroll">
-      <span class="text-gold-dark font-bold uppercase tracking-[0.22em] text-xs block mb-2">
-        Nuestras Dos Vertientes
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-black text-sapphire leading-tight">
-        ¿Cómo Deseas Trabajar con VitroArte?
+<section
+  id="como-trabajar"
+  aria-labelledby="conversion-heading"
+  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-4 sm:py-10 bg-porcelain relative overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative">
+    <!-- Encabezado Editorial -->
+    <div class="max-w-2xl mb-3 sm:mb-8 reveal-on-scroll">
+      <div class="inline-flex items-center gap-2 mb-1 sm:mb-1.5">
+        <span class="h-[1.5px] w-5 bg-bronze-metallic inline-block" aria-hidden="true"></span>
+        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
+          Dos Caminos de Taller
+        </span>
+      </div>
+      <h2
+        id="conversion-heading"
+        class="text-xl sm:text-3xl lg:text-4xl font-black text-sapphire leading-tight"
+      >
+        Elige Cómo Iluminar Tu Espacio
       </h2>
-      <p class="mt-3 text-sm sm:text-base text-ink-muted font-light leading-relaxed">
-        Adquiere una pieza única terminada en taller o encarga un proyecto arquitectónico diseñado a la medida de tu espacio.
+      <p class="hidden sm:block mt-2 text-sm lg:text-base text-ink-muted font-light leading-relaxed">
+        Adquiere una pieza terminada disponible hoy o proyecta junto a Vitralina una obra arquitectónica a la medida de tu ambiente.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-      <!-- Vertiente 1: Productos Manufacturados -->
-      <div class="relative bg-white rounded-3xl p-8 sm:p-10 border border-porcelain-border shadow-sm hover:border-gold/60 transition-all duration-300 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">01 &bull; Catálogo Fijo</span>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cobalt-soft text-cobalt">
-              Entrega Inmediata
-            </span>
+    <!-- Díptico Equilibrado de Galería (50/50) con Doble Arco Fotográfico en Bronce -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6 lg:gap-7 items-stretch">
+      <!-- Folio Izquierdo: Productos Disponibles en Porcelana + Arco de Lámpara Real -->
+      <article class="cf-folio relative rounded-2xl p-[1.5px] bg-bronze-metallic shadow-sm reveal-on-scroll">
+        <div class="relative h-full bg-white rounded-[14.5px] p-4 sm:p-6 lg:p-7 overflow-hidden flex flex-col justify-between gap-3 sm:gap-5">
+          <!-- Fila Superior: Texto Editorial + Arco Fotográfico en Bronce -->
+          <div class="flex items-start justify-between gap-3 sm:gap-5">
+            <div class="flex-1 min-w-0 space-y-1.5 sm:space-y-2.5">
+              <span class="font-serif italic text-base sm:text-lg font-semibold text-bronze-metallic-dark block leading-none">
+                I &middot; Colección Disponible
+              </span>
+
+              <h3 class="text-lg sm:text-2xl font-black text-sapphire leading-snug">
+                Lámparas &amp; Cristalería Terminadas
+              </h3>
+
+              <p class="text-xs sm:text-sm text-ink-muted leading-relaxed font-light">
+                Lámparas de mesa, colgantes, faroles y cristalería artística acabados a mano en Vitralina, listos para reservar.
+              </p>
+            </div>
+
+            <!-- Arco Fotográfico de Producto Real (equilibrado con Encargos) -->
+            <div class="w-16 h-20 sm:w-28 sm:h-36 lg:w-32 lg:h-40 shrink-0 p-[1.5px] rounded-t-[60px] sm:rounded-t-[90px] rounded-b-xl bg-bronze-metallic shadow-sm">
+              <div class="w-full h-full rounded-t-[58.5px] sm:rounded-t-[88.5px] rounded-b-[10.5px] overflow-hidden bg-porcelain-soft">
+                <img
+                  src={prodArchImg.smallUrl}
+                  width={prodArchImg.width}
+                  height={prodArchImg.height}
+                  alt="Lámpara artesanal terminada disponible en el catálogo de Vitralina"
+                  class="cf-arch-img w-full h-full object-cover object-center transition-transform duration-700 ease-out"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
 
-          <h3 class="text-2xl font-black text-sapphire">Productos Manufacturados</h3>
+          <!-- Datos de Taller + CTA -->
+          <div class="pt-2.5 sm:pt-4 border-t border-porcelain-border space-y-2.5 sm:space-y-4">
+            <dl class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <dt class="uppercase tracking-[0.14em] text-ink-subtle font-semibold">Moneda</dt>
+                <dd class="mt-0.5 font-semibold text-sapphire tabular-nums">USD &middot; CUP en vivo</dd>
+              </div>
+              <div>
+                <dt class="uppercase tracking-[0.14em] text-ink-subtle font-semibold">Confirmación</dt>
+                <dd class="mt-0.5 font-semibold text-sapphire tabular-nums">Ticket #VL-XXXX</dd>
+              </div>
+            </dl>
 
-          <p class="text-sm text-ink-muted leading-relaxed font-light">
-            Lámparas de mesa, colgantes, faroles y cristalería de autor listos para empaque y despacho físico.
-          </p>
-
-          <ul class="pt-4 border-t border-porcelain-border space-y-2.5 text-sm text-ink font-light">
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 mt-2 rounded-full bg-cobalt shrink-0"></span>
-              <span>Unidades únicas en stock con precio en vivo en USD y CUP</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 mt-2 rounded-full bg-cobalt shrink-0"></span>
-              <span>Ticket oficial #VA-XXXX con confirmación automática en tu WhatsApp</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 mt-2 rounded-full bg-cobalt shrink-0"></span>
-              <span>Embalaje técnico protegido para envíos al Caribe y exterior</span>
-            </li>
-          </ul>
+            <a
+              href="/catalogo"
+              class="group inline-flex items-center justify-center gap-2 w-full bg-cobalt hover:bg-sapphire-deep text-white font-bold py-2.5 sm:py-3.5 px-6 rounded-xl shadow-sm transition-colors duration-200 text-xs uppercase tracking-widest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            >
+              <span>Explorar Catálogo</span>
+              <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
+      </article>
 
-        <div class="pt-8">
-          <a
-            href="/catalogo"
-            class="block w-full text-center bg-cobalt hover:bg-sapphire-deep text-white font-bold py-4 px-6 rounded-xl shadow-sm transition text-xs uppercase tracking-widest"
-          >
-            Ver Catálogo de Piezas &rarr;
-          </a>
-        </div>
-      </div>
+      <!-- Folio Derecho: Encargos Arquitectónicos en Zafiro + Arco de Vitral Real -->
+      <article class="cf-atelier relative rounded-2xl p-[1.5px] bg-bronze-metallic shadow-md reveal-on-scroll reveal-delay-1">
+        <div class="relative h-full bg-sapphire-radial text-white rounded-[14.5px] p-4 sm:p-6 lg:p-7 overflow-hidden flex flex-col justify-between gap-3 sm:gap-5">
+          <!-- Halo cálido de lámpara que responde en hover (solo opacidad) -->
+          <div class="cf-warmth pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-      <!-- Vertiente 2: Servicios de Iluminación y Restauración -->
-      <div class="relative bg-sapphire-radial text-white rounded-3xl p-8 sm:p-10 border border-gold/45 shadow-lg flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-champagne">02 &bull; Arquitectura &amp; Patrimonio</span>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/20 text-gold-champagne border border-gold/40">
-              Servicios a Medida
-            </span>
+          <!-- Fila Superior: Texto Editorial + Arco Fotográfico de Vitral Real -->
+          <div class="relative z-10 flex items-start justify-between gap-3 sm:gap-5">
+            <div class="flex-1 min-w-0 space-y-1.5 sm:space-y-2.5">
+              <span class="font-serif italic text-base sm:text-lg font-semibold text-bronze-metallic block leading-none">
+                II &middot; Obra &amp; Iluminación a Medida
+              </span>
+
+              <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">
+                Vitrales, Hotelería &amp; Restauración
+              </h3>
+
+              <p class="text-xs sm:text-sm text-porcelain/85 leading-relaxed font-light">
+                Diseñamos y ejecutamos sobre plano o espacio real: arcos, lucernarios, iluminación eficiente y restauración patrimonial.
+              </p>
+            </div>
+
+            <!-- Arco Fotográfico de Vitral Real (misma escala exacta que Productos) -->
+            <div class="w-16 h-20 sm:w-28 sm:h-36 lg:w-32 lg:h-40 shrink-0 p-[1.5px] rounded-t-[60px] sm:rounded-t-[90px] rounded-b-xl bg-bronze-metallic shadow-md">
+              <div class="w-full h-full rounded-t-[58.5px] sm:rounded-t-[88.5px] rounded-b-[10.5px] overflow-hidden bg-sapphire">
+                <img
+                  src={obraArchImg.smallUrl}
+                  width={obraArchImg.width}
+                  height={obraArchImg.height}
+                  alt="Vitral artesanal iluminado creado a medida en Vitralina"
+                  class="cf-arch-img w-full h-full object-cover object-center transition-transform duration-700 ease-out"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
 
-          <h3 class="text-2xl font-black text-white">Vitrales &amp; Iluminación</h3>
+          <!-- Etiquetas Arquitectónicas + CTA -->
+          <div class="relative z-10 pt-2.5 sm:pt-4 border-t border-white/15 space-y-2.5 sm:space-y-4">
+            <p class="text-xs text-gold-champagne/90 font-medium">
+              Arcos &bull; Lucernarios &bull; Residencias &bull; Hoteles Boutique
+            </p>
 
-          <p class="text-sm text-porcelain/85 leading-relaxed font-light">
-            Ejecución técnica sobre plano o espacio real: vitrales emplomados, luminarias monumentales para hotelería y restauración.
-          </p>
-
-          <ul class="pt-4 border-t border-white/15 space-y-2.5 text-sm text-porcelain/90 font-light">
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 mt-2 rounded-full bg-gold shrink-0"></span>
-              <span>Vitrales adaptados a vanos, arcos, lucernarios y domos</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 mt-2 rounded-full bg-gold shrink-0"></span>
-              <span>Proyectos lumínicos a medida para hoteles, restaurantes y residencias</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 mt-2 rounded-full bg-gold shrink-0"></span>
-              <span>Restauración integral de vitrales antiguos y lámparas de época</span>
-            </li>
-          </ul>
+            <a
+              href="/encargos"
+              class="btn-bronze-metallic group inline-flex items-center justify-center gap-2 w-full font-bold py-2.5 sm:py-3.5 px-6 rounded-xl text-xs uppercase tracking-widest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire"
+            >
+              <span>Solicitar Proyecto a Medida</span>
+              <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
-
-        <div class="pt-8">
-          <a
-            href="/encargos"
-            class="btn-bronze-metallic block w-full text-center font-bold py-4 px-6 rounded-xl text-xs uppercase tracking-widest"
-          >
-            Solicitar Presupuesto a Medida &rarr;
-          </a>
-        </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
+
+<style>
+  .cf-warmth {
+    background: radial-gradient(circle at 80% 35%, rgba(255, 241, 184, 0.16), transparent 60%);
+    opacity: 0.45;
+    transition: opacity 0.45s ease;
+  }
+
+  .cf-atelier:hover .cf-warmth {
+    opacity: 1;
+  }
+
+  .cf-folio:hover .cf-arch-img,
+  .cf-atelier:hover .cf-arch-img {
+    transform: scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-warmth,
+    .cf-arch-img {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

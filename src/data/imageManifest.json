@@ -1,0 +1,490 @@
+{
+  "/assets/legacy/collection/ProdoIMG17.JPG": {
+    "slug": "prod-prodoimg17",
+    "origBytes": 42437,
+    "origWidth": 576,
+    "origHeight": 768,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-prodoimg17-400w.webp",
+        "width": 400,
+        "height": 533,
+        "bytes": 11774
+      },
+      "760": {
+        "url": "/assets/opt/prod-prodoimg17-760w.webp",
+        "width": 576,
+        "height": 768,
+        "bytes": 20160
+      }
+    }
+  },
+  "/assets/vitralina/lampara-calida-mesa.jpg": {
+    "slug": "prod-lampara-calida-mesa",
+    "origBytes": 88088,
+    "origWidth": 1023,
+    "origHeight": 683,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-lampara-calida-mesa-400w.webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 3346
+      },
+      "760": {
+        "url": "/assets/opt/prod-lampara-calida-mesa-760w.webp",
+        "width": 760,
+        "height": 507,
+        "bytes": 13572
+      }
+    }
+  },
+  "/assets/vitralina/lampara-colgante-loto.jpg": {
+    "slug": "prod-lampara-colgante-loto",
+    "origBytes": 590159,
+    "origWidth": 1152,
+    "origHeight": 864,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-lampara-colgante-loto-400w.webp",
+        "width": 400,
+        "height": 300,
+        "bytes": 10718
+      },
+      "760": {
+        "url": "/assets/opt/prod-lampara-colgante-loto-760w.webp",
+        "width": 760,
+        "height": 570,
+        "bytes": 26472
+      }
+    }
+  },
+  "/assets/vitralina/lampara-floral-colgante.jpg": {
+    "slug": "prod-lampara-floral-colgante",
+    "origBytes": 206675,
+    "origWidth": 1024,
+    "origHeight": 683,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-lampara-floral-colgante-400w.webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 17812
+      },
+      "760": {
+        "url": "/assets/opt/prod-lampara-floral-colgante-760w.webp",
+        "width": 760,
+        "height": 507,
+        "bytes": 41654
+      }
+    }
+  },
+  "/assets/vitralina/lampara-mesa-zafiro.jpg": {
+    "slug": "prod-lampara-mesa-zafiro",
+    "origBytes": 503548,
+    "origWidth": 864,
+    "origHeight": 1152,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-lampara-mesa-zafiro-400w.webp",
+        "width": 400,
+        "height": 533,
+        "bytes": 11400
+      },
+      "760": {
+        "url": "/assets/opt/prod-lampara-mesa-zafiro-760w.webp",
+        "width": 760,
+        "height": 1013,
+        "bytes": 27184
+      }
+    }
+  },
+  "/assets/legacy/collection/ProdoIMG12.JPG": {
+    "slug": "conversion-prod12",
+    "origBytes": 23005,
+    "origWidth": 576,
+    "origHeight": 768,
+    "variants": {
+      "320": {
+        "url": "/assets/opt/conversion-prod12-320w.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 4374
+      }
+    }
+  },
+  "/assets/legacy/collection/ProdoIMG46.jpg": {
+    "slug": "prod-prodoimg46",
+    "origBytes": 54443,
+    "origWidth": 624,
+    "origHeight": 768,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-prodoimg46-400w.webp",
+        "width": 400,
+        "height": 492,
+        "bytes": 17368
+      },
+      "760": {
+        "url": "/assets/opt/prod-prodoimg46-760w.webp",
+        "width": 624,
+        "height": 768,
+        "bytes": 29880
+      }
+    }
+  },
+  "/assets/vitralina/farol-mural-bronce.jpg": {
+    "slug": "prod-farol-mural-bronce",
+    "origBytes": 546040,
+    "origWidth": 864,
+    "origHeight": 1152,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-farol-mural-bronce-400w.webp",
+        "width": 400,
+        "height": 533,
+        "bytes": 8216
+      },
+      "760": {
+        "url": "/assets/opt/prod-farol-mural-bronce-760w.webp",
+        "width": 760,
+        "height": 1013,
+        "bytes": 21304
+      }
+    }
+  },
+  "/assets/vitralina/copa-ceremonial-cristal.jpg": {
+    "slug": "prod-copa-ceremonial-cristal",
+    "origBytes": 623627,
+    "origWidth": 864,
+    "origHeight": 1152,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-copa-ceremonial-cristal-400w.webp",
+        "width": 400,
+        "height": 533,
+        "bytes": 16420
+      },
+      "760": {
+        "url": "/assets/opt/prod-copa-ceremonial-cristal-760w.webp",
+        "width": 760,
+        "height": 1013,
+        "bytes": 46506
+      }
+    }
+  },
+  "/assets/vitralina/cristaleria-mesa-azul.jpg": {
+    "slug": "prod-cristaleria-mesa-azul",
+    "origBytes": 109544,
+    "origWidth": 1024,
+    "origHeight": 696,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-cristaleria-mesa-azul-400w.webp",
+        "width": 400,
+        "height": 272,
+        "bytes": 10298
+      },
+      "760": {
+        "url": "/assets/opt/prod-cristaleria-mesa-azul-760w.webp",
+        "width": 760,
+        "height": 517,
+        "bytes": 23426
+      }
+    }
+  },
+  "/assets/legacy/collection/ProdoIMG20.jpg": {
+    "slug": "prod-prodoimg20",
+    "origBytes": 61058,
+    "origWidth": 1192,
+    "origHeight": 768,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-prodoimg20-400w.webp",
+        "width": 400,
+        "height": 258,
+        "bytes": 5816
+      },
+      "760": {
+        "url": "/assets/opt/prod-prodoimg20-760w.webp",
+        "width": 760,
+        "height": 490,
+        "bytes": 13488
+      }
+    }
+  },
+  "/assets/legacy/collection/ProdoIMG21.jpg": {
+    "slug": "prod-prodoimg21",
+    "origBytes": 48467,
+    "origWidth": 576,
+    "origHeight": 768,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-prodoimg21-400w.webp",
+        "width": 400,
+        "height": 533,
+        "bytes": 13866
+      },
+      "760": {
+        "url": "/assets/opt/prod-prodoimg21-760w.webp",
+        "width": 576,
+        "height": 768,
+        "bytes": 25676
+      }
+    }
+  },
+  "/assets/legacy/collection/ProdoIMG40.jpg": {
+    "slug": "prod-prodoimg40",
+    "origBytes": 92693,
+    "origWidth": 768,
+    "origHeight": 1024,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-prodoimg40-400w.webp",
+        "width": 400,
+        "height": 533,
+        "bytes": 11486
+      },
+      "760": {
+        "url": "/assets/opt/prod-prodoimg40-760w.webp",
+        "width": 760,
+        "height": 1013,
+        "bytes": 24982
+      }
+    }
+  },
+  "/assets/vitralina/lampara-hoboken-colgante.jpg": {
+    "slug": "prod-lampara-hoboken-colgante",
+    "origBytes": 168574,
+    "origWidth": 1024,
+    "origHeight": 682,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-lampara-hoboken-colgante-400w.webp",
+        "width": 400,
+        "height": 266,
+        "bytes": 18150
+      },
+      "760": {
+        "url": "/assets/opt/prod-lampara-hoboken-colgante-760w.webp",
+        "width": 760,
+        "height": 506,
+        "bytes": 44008
+      }
+    }
+  },
+  "/assets/vitralina/cristaleria-jarron-ambar.jpg": {
+    "slug": "prod-cristaleria-jarron-ambar",
+    "origBytes": 197008,
+    "origWidth": 1024,
+    "origHeight": 768,
+    "variants": {
+      "400": {
+        "url": "/assets/opt/prod-cristaleria-jarron-ambar-400w.webp",
+        "width": 400,
+        "height": 300,
+        "bytes": 12386
+      },
+      "760": {
+        "url": "/assets/opt/prod-cristaleria-jarron-ambar-760w.webp",
+        "width": 760,
+        "height": 570,
+        "bytes": 29652
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG5.jpg": {
+    "slug": "hero-img5",
+    "origBytes": 2455181,
+    "origWidth": 3000,
+    "origHeight": 1355,
+    "variants": {
+      "768": {
+        "url": "/assets/opt/hero-img5-768w.webp",
+        "width": 768,
+        "height": 347,
+        "bytes": 54808
+      },
+      "1440": {
+        "url": "/assets/opt/hero-img5-1440w.webp",
+        "width": 1440,
+        "height": 650,
+        "bytes": 115820
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG9.jpg": {
+    "slug": "patrimonio-img9",
+    "origBytes": 598218,
+    "origWidth": 1988,
+    "origHeight": 1365,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/patrimonio-img9-480w.webp",
+        "width": 480,
+        "height": 329,
+        "bytes": 43740
+      },
+      "800": {
+        "url": "/assets/opt/patrimonio-img9-800w.webp",
+        "width": 800,
+        "height": 549,
+        "bytes": 82030
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG1.jpg": {
+    "slug": "patrimonio-img1",
+    "origBytes": 528891,
+    "origWidth": 2035,
+    "origHeight": 1282,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/patrimonio-img1-480w.webp",
+        "width": 480,
+        "height": 303,
+        "bytes": 34734
+      },
+      "720": {
+        "url": "/assets/opt/patrimonio-img1-720w.webp",
+        "width": 720,
+        "height": 454,
+        "bytes": 59926
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG10.jpg": {
+    "slug": "patrimonio-img10",
+    "origBytes": 592606,
+    "origWidth": 1993,
+    "origHeight": 1368,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/patrimonio-img10-480w.webp",
+        "width": 480,
+        "height": 330,
+        "bytes": 42904
+      },
+      "720": {
+        "url": "/assets/opt/patrimonio-img10-720w.webp",
+        "width": 720,
+        "height": 494,
+        "bytes": 70846
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG3.jpg": {
+    "slug": "patrimonio-img3",
+    "origBytes": 650395,
+    "origWidth": 1964,
+    "origHeight": 1360,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/patrimonio-img3-480w.webp",
+        "width": 480,
+        "height": 332,
+        "bytes": 45148
+      },
+      "720": {
+        "url": "/assets/opt/patrimonio-img3-720w.webp",
+        "width": 720,
+        "height": 499,
+        "bytes": 73702
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG8.jpg": {
+    "slug": "patrimonio-img8",
+    "origBytes": 593005,
+    "origWidth": 2000,
+    "origHeight": 1400,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/patrimonio-img8-480w.webp",
+        "width": 480,
+        "height": 336,
+        "bytes": 40820
+      },
+      "720": {
+        "url": "/assets/opt/patrimonio-img8-720w.webp",
+        "width": 720,
+        "height": 504,
+        "bytes": 68874
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG7.jpg": {
+    "slug": "patrimonio-img7",
+    "origBytes": 560863,
+    "origWidth": 2012,
+    "origHeight": 1388,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/patrimonio-img7-480w.webp",
+        "width": 480,
+        "height": 331,
+        "bytes": 38300
+      },
+      "720": {
+        "url": "/assets/opt/patrimonio-img7-720w.webp",
+        "width": 720,
+        "height": 497,
+        "bytes": 64216
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG2.jpg": {
+    "slug": "conversion-img2",
+    "origBytes": 536603,
+    "origWidth": 2004,
+    "origHeight": 1384,
+    "variants": {
+      "320": {
+        "url": "/assets/opt/conversion-img2-320w.webp",
+        "width": 320,
+        "height": 221,
+        "bytes": 19618
+      }
+    }
+  },
+  "/assets/legacy/carousel/Vitral_arreglado/IMG4.jpg": {
+    "slug": "encargos-img4",
+    "origBytes": 772731,
+    "origWidth": 1984,
+    "origHeight": 1356,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/encargos-img4-480w.webp",
+        "width": 480,
+        "height": 328,
+        "bytes": 43110
+      },
+      "800": {
+        "url": "/assets/opt/encargos-img4-800w.webp",
+        "width": 800,
+        "height": 547,
+        "bytes": 78980
+      }
+    }
+  },
+  "/assets/vitralina/vitral-skylight.jpg": {
+    "slug": "encargos-skylight",
+    "origBytes": 345966,
+    "origWidth": 1024,
+    "origHeight": 768,
+    "variants": {
+      "480": {
+        "url": "/assets/opt/encargos-skylight-480w.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 69366
+      },
+      "720": {
+        "url": "/assets/opt/encargos-skylight-720w.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 124930
+      }
+    }
+  }
+}

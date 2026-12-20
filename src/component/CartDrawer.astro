@@ -6,171 +6,446 @@
   role="dialog"
   aria-modal="true"
   aria-labelledby="cart-drawer-title"
-  class="fixed inset-0 bg-sapphire/60 backdrop-blur-sm z-50 hidden transition-opacity"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 hidden opacity-0 bg-sapphire/60 backdrop-blur-sm transition-opacity duration-200 ease-out"
 >
-  <div id="cart-drawer-wrapper" class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-8">
-    <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+  <div id="cart-drawer-wrapper" class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+    <div
+      id="cart-drawer-panel"
+      class="w-screen max-w-md bg-white shadow-xl border-l border-porcelain-border flex flex-col justify-between translate-x-full transition-transform duration-300 ease-out"
+    >
+      <!-- Filete superior en Bronce Metálico Brillante -->
+      <div class="h-[2px] w-full bg-bronze-metallic shrink-0" aria-hidden="true"></div>
+
       <!-- Header del Carrito -->
-      <div class="p-4 sm:p-6 border-b border-porcelain-border flex items-center justify-between bg-porcelain">
-        <div class="flex items-center gap-2.5">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cobalt" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
-          <h2 id="cart-drawer-title" class="text-xl font-black text-sapphire">Tu Solicitud de Compra</h2>
+      <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-porcelain-border flex items-center justify-between gap-3 bg-porcelain shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="h-10 w-10 rounded-xl bg-cobalt-soft border border-porcelain-border flex items-center justify-center text-cobalt shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 id="cart-drawer-title" class="font-display text-xl sm:text-2xl font-bold text-sapphire leading-tight truncate">
+              Tu solicitud de compra
+            </h2>
+            <p id="cart-header-count" class="text-xs text-ink-muted tabular-nums">
+              0 piezas seleccionadas
+            </p>
+          </div>
         </div>
         <button
           id="close-cart-btn"
           type="button"
           aria-label="Cerrar carrito"
-          class="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-subtle hover:text-sapphire rounded-lg hover:bg-porcelain-soft transition cursor-pointer"
+          class="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:text-sapphire rounded-xl hover:bg-porcelain-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
         >
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Lista de Ítems / Comprobante -->
-      <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cart-items-container">
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-3.5" id="cart-items-container">
         <!-- Render dinámico desde cartStore -->
       </div>
 
       <!-- Checkout / Generador de Ticket -->
-      <div id="cart-checkout-footer" class="hidden p-6 bg-porcelain-soft border-t border-porcelain-border space-y-4">
-        <div class="flex items-center justify-between text-base font-bold text-sapphire">
-          <span>Total Estimado:</span>
-          <span id="cart-total-price" class="text-2xl font-black text-cobalt">$0 USD</span>
+      <form
+        id="cart-checkout-footer"
+        novalidate
+        class="hidden p-5 sm:p-6 bg-porcelain-soft border-t border-porcelain-border space-y-4 shrink-0"
+      >
+        <div class="flex items-baseline justify-between gap-3 pb-3 border-b border-porcelain-border">
+          <span class="text-sm font-medium text-ink-muted">Total estimado</span>
+          <span id="cart-total-price" class="text-2xl font-bold text-sapphire tabular-nums">$0 USD</span>
         </div>
 
-        <div class="space-y-3 pt-1">
+        <div class="space-y-3">
           <div>
-            <label for="order-customer-name" class="block text-xs font-bold uppercase tracking-wider text-sapphire mb-1">Nombre completo *</label>
+            <label for="order-customer-name" class="block text-xs font-semibold text-sapphire mb-1">
+              Nombre completo <span class="text-status-error" aria-hidden="true">*</span>
+            </label>
             <input
               type="text"
               id="order-customer-name"
+              name="cliente"
+              autocomplete="name"
               required
+              aria-describedby="cart-form-error"
               placeholder="Tu nombre y apellido"
-              class="w-full rounded-xl border border-porcelain-border bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition"
+              class="w-full rounded-xl border border-porcelain-border bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
             />
           </div>
           <div>
-            <label for="order-customer-phone" class="block text-xs font-bold uppercase tracking-wider text-sapphire mb-1">WhatsApp (con código de país) *</label>
+            <label for="order-customer-phone" class="block text-xs font-semibold text-sapphire mb-1">
+              WhatsApp con código de país <span class="text-status-error" aria-hidden="true">*</span>
+            </label>
             <input
               type="tel"
               id="order-customer-phone"
+              name="telefono"
+              autocomplete="tel"
+              inputmode="tel"
               required
+              aria-describedby="cart-form-error"
               placeholder="+53 5xxxxxxx / +1 809xxxxxxx"
-              class="w-full rounded-xl border border-porcelain-border bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition"
+              class="w-full rounded-xl border border-porcelain-border bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
             />
           </div>
-          <p id="cart-form-error" class="hidden text-xs font-medium text-status-error"></p>
+          <p
+            id="cart-form-error"
+            role="alert"
+            aria-live="polite"
+            class="hidden rounded-lg border border-status-error/25 bg-status-error/5 px-3 py-2 text-xs font-medium text-status-error"
+          ></p>
         </div>
 
         <button
           id="generate-ticket-btn"
-          type="button"
-          class="w-full bg-cobalt hover:bg-sapphire-deep text-white font-bold py-3.5 px-4 rounded-xl text-center shadow-md transition flex items-center justify-center gap-2 text-xs uppercase tracking-widest cursor-pointer"
+          type="submit"
+          class="btn-bronze-metallic w-full min-h-[48px] font-semibold py-3.5 px-4 rounded-xl text-center flex items-center justify-center gap-2 text-sm tracking-wide cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
         >
-          <span>Confirmar Pedido &amp; Enviar Ticket</span>
+          <span id="generate-ticket-label">Confirmar pedido y enviar ticket</span>
+          <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
         </button>
 
-        <p class="text-xs text-ink-muted text-center">
-          Recibirás tu comprobante oficial <strong>#VA-XXXX</strong> automáticamente en tu WhatsApp.
+        <p class="text-xs text-ink-muted text-center leading-relaxed">
+          Recibirás tu comprobante oficial <strong class="text-sapphire font-semibold tabular-nums">#VL-XXXX</strong> automáticamente en tu WhatsApp.
         </p>
-      </div>
+      </form>
     </div>
   </div>
 </div>
 
+<style>
+  @keyframes cartReceiptIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cart-receipt-enter {
+    animation: cartReceiptIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes cartBadgeGlint {
+    from {
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    to {
+      transform: translateX(240%) skewX(-20deg);
+    }
+  }
+
+  :global(.cart-badge-glint::after) {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 241, 184, 0.55), transparent);
+    transform: translateX(-140%) skewX(-20deg);
+    animation: cartBadgeGlint 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 forwards;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cart-drawer-backdrop,
+    #cart-drawer-panel {
+      transition: none !important;
+    }
+    .cart-receipt-enter,
+    :global(.cart-badge-glint::after) {
+      animation: none;
+    }
+  }
+</style>
+
 <script>
-  import { API_BASE, getCart, removeFromCart, updateCartQuantity, clearCart, formatPrice, getSelectedCurrency } from "../utils/cartStore";
+  import {
+    API_BASE,
+    getCart,
+    removeFromCart,
+    updateCartQuantity,
+    clearCart,
+    formatPrice,
+    getSelectedCurrency,
+  } from "../utils/cartStore";
 
   const backdrop = document.getElementById("cart-drawer-backdrop");
+  const wrapper = document.getElementById("cart-drawer-wrapper");
+  const panel = document.getElementById("cart-drawer-panel");
   const openBtn = document.getElementById("open-cart-btn");
   const closeBtn = document.getElementById("close-cart-btn");
   const container = document.getElementById("cart-items-container");
-  const footer = document.getElementById("cart-checkout-footer");
+  const footer = document.getElementById("cart-checkout-footer") as HTMLFormElement | null;
+  const headerCountEl = document.getElementById("cart-header-count");
   const totalPriceEl = document.getElementById("cart-total-price");
   const ticketBtn = document.getElementById("generate-ticket-btn") as HTMLButtonElement | null;
+  const ticketLabel = document.getElementById("generate-ticket-label");
   const errorEl = document.getElementById("cart-form-error");
+  const nameInput = document.getElementById("order-customer-name") as HTMLInputElement | null;
+  const phoneInput = document.getElementById("order-customer-phone") as HTMLInputElement | null;
+
+  let isOpen = false;
+  let lastFocusedEl: HTMLElement | null = null;
+  let closeTimer: number | null = null;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function escapeHtml(text: string): string {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function clearErrors() {
+    nameInput?.removeAttribute("aria-invalid");
+    phoneInput?.removeAttribute("aria-invalid");
+    errorEl?.classList.add("hidden");
+  }
+
+  function getFocusableElements(): HTMLElement[] {
+    if (!panel) return [];
+    const selector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(panel.querySelectorAll<HTMLElement>(selector)).filter(
+      (el) => el.offsetParent !== null
+    );
+  }
 
   function openCart() {
-    errorEl?.classList.add("hidden");
+    if (!backdrop || !panel) return;
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+
+    lastFocusedEl = document.activeElement as HTMLElement | null;
+    clearErrors();
     renderCart();
-    backdrop?.classList.remove("hidden");
-    closeBtn?.focus();
+
+    isOpen = true;
+    backdrop.classList.remove("hidden");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    if (prefersReducedMotion()) {
+      backdrop.classList.remove("opacity-0");
+      panel.classList.remove("translate-x-full");
+      closeBtn?.focus();
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          backdrop.classList.remove("opacity-0");
+          panel.classList.remove("translate-x-full");
+          closeBtn?.focus();
+        });
+      });
+    }
   }
 
   function closeCart() {
-    backdrop?.classList.add("hidden");
+    if (!backdrop || !panel || !isOpen) return;
+    isOpen = false;
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.classList.add("opacity-0");
+    panel.classList.add("translate-x-full");
+    document.body.style.overflow = "";
+
+    const finishClose = () => {
+      if (!isOpen) {
+        backdrop.classList.add("hidden");
+        lastFocusedEl?.focus();
+      }
+    };
+
+    if (prefersReducedMotion()) {
+      finishClose();
+    } else {
+      closeTimer = window.setTimeout(finishClose, 260);
+    }
   }
 
   openBtn?.addEventListener("click", openCart);
   closeBtn?.addEventListener("click", closeCart);
+
   backdrop?.addEventListener("click", (e) => {
     if (e.target === backdrop) closeCart();
   });
+  wrapper?.addEventListener("click", (e) => {
+    if (e.target === wrapper) closeCart();
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !backdrop?.classList.contains("hidden")) {
+    if (!isOpen) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
       closeCart();
+      return;
     }
+
+    if (e.key === "Tab") {
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  [nameInput, phoneInput].forEach((field) => {
+    field?.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") {
+        field.removeAttribute("aria-invalid");
+      }
+    });
   });
 
   function renderCart() {
     if (!container || !totalPriceEl) return;
     const cart = getCart();
+    const totalCount = cart.reduce((acc: number, i: any) => acc + i.quantity, 0);
+
+    if (headerCountEl) {
+      headerCountEl.textContent =
+        totalCount === 1
+          ? "1 pieza seleccionada"
+          : `${totalCount} piezas seleccionadas`;
+    }
 
     if (cart.length === 0) {
       footer?.classList.add("hidden");
       container.innerHTML = `
-        <div class="text-center py-16 px-4">
-          <div class="h-16 w-16 mx-auto mb-4 rounded-2xl bg-cobalt-soft border border-cobalt/15 flex items-center justify-center text-cobalt">
-            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        <div class="text-center py-14 px-4 space-y-4">
+          <div class="h-16 w-16 mx-auto rounded-t-full rounded-b-xl bg-porcelain-soft border border-porcelain-border flex items-center justify-center text-cobalt">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
           </div>
-          <h3 class="font-bold text-sapphire text-base">Tu solicitud está vacía</h3>
-          <p class="text-xs text-ink-muted mt-1.5 max-w-xs mx-auto leading-relaxed">
-            Aún no has seleccionado piezas de iluminación ni cristalería de autor.
-          </p>
-          <a href="/catalogo" id="empty-cart-explore" class="mt-6 inline-block bg-cobalt hover:bg-sapphire-deep text-white text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition shadow-sm">
-            Explorar Catálogo
-          </a>
+          <div class="space-y-1.5">
+            <h3 class="font-display text-xl font-bold text-sapphire">Tu solicitud está vacía</h3>
+            <p class="text-sm text-ink-muted max-w-xs mx-auto leading-relaxed">
+              Explora nuestras lámparas de autor y cristalería artesanal o solicita una obra arquitectónica a medida.
+            </p>
+          </div>
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <a
+              href="/catalogo"
+              id="empty-cart-explore"
+              class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] bg-cobalt hover:bg-sapphire-deep text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+            >
+              Explorar catálogo
+            </a>
+            <a
+              href="/encargos"
+              id="empty-cart-encargos"
+              class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] bg-porcelain-soft hover:bg-porcelain-border text-sapphire text-sm font-semibold py-2.5 px-5 rounded-xl border border-porcelain-border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+            >
+              Encargar a medida
+            </a>
+          </div>
         </div>
       `;
       document.getElementById("empty-cart-explore")?.addEventListener("click", closeCart);
+      document.getElementById("empty-cart-encargos")?.addEventListener("click", closeCart);
       totalPriceEl.textContent = formatPrice(0);
       return;
     }
 
     footer?.classList.remove("hidden");
     let totalUsd = 0;
-    container.innerHTML = cart.map((item: any) => {
-      totalUsd += item.precio_usd * item.quantity;
-      return `
-        <div class="flex items-center gap-4 bg-porcelain-soft p-3.5 rounded-2xl border border-porcelain-border">
-          <img src="${item.imagen}" class="h-16 w-16 object-cover rounded-xl shrink-0" alt="${item.nombre}" />
-          <div class="flex-1 min-w-0">
-            <h4 class="font-bold text-sapphire text-sm truncate">${item.nombre}</h4>
-            <span class="text-xs text-gold-dark font-semibold">${formatPrice(item.precio_usd)} c/u</span>
-            <div class="flex items-center gap-2 mt-2">
-              <button type="button" aria-label="Disminuir cantidad" class="qty-btn h-9 w-9 rounded-lg bg-white border border-porcelain-border font-bold text-sm text-sapphire hover:border-cobalt cursor-pointer" data-id="${item.id}" data-delta="-1">-</button>
-              <span class="text-xs font-bold text-sapphire min-w-[20px] text-center">${item.quantity}</span>
-              <button type="button" aria-label="Aumentar cantidad" class="qty-btn h-9 w-9 rounded-lg bg-white border border-porcelain-border font-bold text-sm text-sapphire hover:border-cobalt cursor-pointer" data-id="${item.id}" data-delta="1">+</button>
+
+    container.innerHTML = cart
+      .map((item: any) => {
+        const lineUsd = item.precio_usd * item.quantity;
+        totalUsd += lineUsd;
+        const safeName = escapeHtml(item.nombre);
+        const safeImg = escapeHtml(item.imagen);
+        return `
+          <article class="flex items-start gap-3.5 bg-porcelain p-3.5 rounded-2xl border border-porcelain-border">
+            <img
+              src="${safeImg}"
+              class="h-[72px] w-[72px] object-cover rounded-xl border border-porcelain-border shrink-0"
+              alt="${safeName}"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-semibold text-sapphire text-sm leading-snug line-clamp-2">${safeName}</h4>
+                <button
+                  type="button"
+                  class="remove-btn -mt-1 -mr-1 min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-status-error rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                  data-id="${item.id}"
+                  aria-label="Eliminar ${safeName}"
+                >
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-2.5">
+                <div class="inline-flex items-center rounded-xl bg-white border border-porcelain-border p-0.5">
+                  <button
+                    type="button"
+                    aria-label="Disminuir cantidad de ${safeName}"
+                    class="qty-btn h-9 w-9 rounded-lg flex items-center justify-center text-sapphire hover:bg-porcelain-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                    data-id="${item.id}"
+                    data-delta="-1"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <span class="text-sm font-semibold text-sapphire min-w-[28px] text-center tabular-nums">${item.quantity}</span>
+                  <button
+                    type="button"
+                    aria-label="Aumentar cantidad de ${safeName}"
+                    class="qty-btn h-9 w-9 rounded-lg flex items-center justify-center text-sapphire hover:bg-porcelain-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                    data-id="${item.id}"
+                    data-delta="1"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="text-right">
+                  <span class="block text-sm font-bold text-sapphire tabular-nums">${formatPrice(lineUsd)}</span>
+                  ${
+                    item.quantity > 1
+                      ? `<span class="block text-[11px] text-gold-dark font-medium tabular-nums">${formatPrice(item.precio_usd)} c/u</span>`
+                      : ""
+                  }
+                </div>
+              </div>
             </div>
-          </div>
-          <button type="button" class="remove-btn min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-status-error rounded-lg cursor-pointer" data-id="${item.id}" aria-label="Eliminar ${item.nombre}">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-          </button>
-        </div>
-      `;
-    }).join("");
+          </article>
+        `;
+      })
+      .join("");
 
     totalPriceEl.textContent = formatPrice(totalUsd);
 
-    container.querySelectorAll(".qty-btn").forEach(btn => {
+    container.querySelectorAll(".qty-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = parseInt(btn.getAttribute("data-id") || "0");
         const delta = parseInt(btn.getAttribute("data-delta") || "0");
@@ -178,15 +453,29 @@
         if (item) {
           updateCartQuantity(id, item.quantity + delta);
           renderCart();
+          const nextBtn = container.querySelector<HTMLElement>(
+            `.qty-btn[data-id="${id}"][data-delta="${delta}"]`
+          );
+          if (nextBtn) {
+            nextBtn.focus();
+          } else {
+            closeBtn?.focus();
+          }
         }
       });
     });
 
-    container.querySelectorAll(".remove-btn").forEach(btn => {
+    container.querySelectorAll(".remove-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = parseInt(btn.getAttribute("data-id") || "0");
         removeFromCart(id);
         renderCart();
+        const remainingRemove = container.querySelector<HTMLElement>(".remove-btn");
+        if (remainingRemove) {
+          remainingRemove.focus();
+        } else {
+          closeBtn?.focus();
+        }
       });
     });
   }
@@ -197,33 +486,40 @@
     errorEl.classList.remove("hidden");
   }
 
-  ticketBtn?.addEventListener("click", async () => {
+  footer?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors();
+
     const cart = getCart();
     if (cart.length === 0) {
-      showError("Añade al menos un producto al carrito antes de confirmar.");
+      showError("Añade al menos una pieza al carrito antes de confirmar.");
       return;
     }
 
-    const nameInput = document.getElementById("order-customer-name") as HTMLInputElement;
-    const phoneInput = document.getElementById("order-customer-phone") as HTMLInputElement;
     const nombre = nameInput?.value.trim() || "";
     const telefono = phoneInput?.value.trim() || "";
+    const invalidName = !nombre;
+    const invalidPhone = telefono.replace(/\D/g, "").length < 8;
 
-    if (!nombre || telefono.replace(/\D/g, "").length < 8) {
-      showError("Ingresa tu nombre completo y un número WhatsApp válido con código de país (ej. +53 5xxxxxxx).");
+    if (invalidName || invalidPhone) {
+      if (invalidName) nameInput?.setAttribute("aria-invalid", "true");
+      if (invalidPhone) phoneInput?.setAttribute("aria-invalid", "true");
+      showError(
+        "Ingresa tu nombre completo y un número de WhatsApp válido con código de país (ej. +53 5xxxxxxx)."
+      );
+      if (invalidName) nameInput?.focus();
+      else phoneInput?.focus();
       return;
     }
 
-    errorEl?.classList.add("hidden");
-    if (ticketBtn) {
-      ticketBtn.disabled = true;
-      ticketBtn.textContent = "Registrando Ticket...";
-    }
+    if (ticketBtn) ticketBtn.disabled = true;
+    if (ticketLabel) ticketLabel.textContent = "Registrando ticket...";
 
-    const ticketCode = "VA-" + Math.floor(1000 + Math.random() * 9000);
+    const ticketCode = "VL-" + Math.floor(1000 + Math.random() * 9000);
     const curr = getSelectedCurrency();
     const totalUsd = cart.reduce((sum: number, i: any) => sum + i.precio_usd * i.quantity, 0);
     const totalFormatted = formatPrice(totalUsd, curr);
+    const itemsSnapshot = cart.map((i: any) => ({ ...i }));
 
     const ticketPayload = {
       ticket: ticketCode,
@@ -237,56 +533,93 @@
     };
 
     let backendOk = false;
-    try {
-      const res = await fetch(`${API_BASE}/api/tickets`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(ticketPayload),
-      });
-      backendOk = res.ok;
-    } catch {
-      backendOk = false;
+    if (API_BASE) {
+      try {
+        const res = await fetch(`${API_BASE}/api/tickets`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(ticketPayload),
+        });
+        backendOk = res.ok;
+      } catch {
+        backendOk = false;
+      }
     }
 
     clearCart();
-    footer?.classList.add("hidden");
+    footer.classList.add("hidden");
+    if (headerCountEl) headerCountEl.textContent = `Comprobante #${ticketCode}`;
+
+    const safeName = escapeHtml(nombre);
+    const safePhone = escapeHtml(telefono);
 
     if (container) {
+      const itemsHtml = itemsSnapshot
+        .map(
+          (i: any) => `
+            <li class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-ink-muted truncate">${i.quantity}× ${escapeHtml(i.nombre)}</span>
+              <span class="font-semibold text-sapphire tabular-nums shrink-0">${formatPrice(i.precio_usd * i.quantity, curr)}</span>
+            </li>
+          `
+        )
+        .join("");
+
       container.innerHTML = `
-        <div class="text-center py-10 px-4 space-y-4">
-          <div class="h-14 w-14 mx-auto rounded-2xl bg-cobalt-soft border border-gold/40 flex items-center justify-center text-cobalt font-black text-xl">
-            ✓
+        <div class="cart-receipt-enter py-4 space-y-5" role="status" aria-live="polite">
+          <div class="rounded-2xl bg-sapphire-radial text-white p-6 text-center space-y-3 border border-gold/35">
+            <div class="h-12 w-12 mx-auto rounded-2xl bg-white/10 border border-gold/45 flex items-center justify-center text-gold-champagne">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <span class="cart-badge-glint relative overflow-hidden inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/45 text-gold-champagne text-xs font-semibold tracking-widest tabular-nums">
+              TICKET #${ticketCode}
+            </span>
+            <h3 class="font-display text-2xl font-bold text-white">Pedido registrado</h3>
+            <p class="text-xs sm:text-sm text-porcelain/85 leading-relaxed">
+              ${
+                backendOk
+                  ? `Enviamos la confirmación automática y el detalle de tu solicitud al WhatsApp <strong>${safePhone}</strong> y a nuestro taller.`
+                  : `Tu ticket <strong>#${ticketCode}</strong> fue generado en vista previa. La notificación automática por WhatsApp se activará al conectar el microservicio.`
+              }
+            </p>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-sapphire text-gold-champagne text-xs font-bold tracking-widest">
-            TICKET #${ticketCode}
-          </span>
-          <h3 class="text-xl font-black text-sapphire">¡Pedido Registrado!</h3>
-          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed max-w-xs mx-auto">
-            ${backendOk
-              ? `Hemos enviado la confirmación automática y el detalle de tu pedido al WhatsApp <strong>${telefono}</strong> y a nuestro taller.`
-              : `Tu ticket <strong>#${ticketCode}</strong> fue generado en modo vista previa (el microservicio WhatsApp se activará en el despliegue).`
-            }
-          </p>
-          <div class="bg-porcelain-soft rounded-xl p-4 text-left text-xs border border-porcelain-border space-y-1">
-            <div><span class="text-ink-muted">Cliente:</span> <strong class="text-sapphire">${nombre}</strong></div>
-            <div><span class="text-ink-muted">Total:</span> <strong class="text-cobalt">${totalFormatted}</strong></div>
+
+          <div class="bg-porcelain-soft rounded-xl p-4 border border-porcelain-border space-y-3">
+            <div class="flex items-center justify-between text-xs pb-2 border-b border-porcelain-border">
+              <span class="text-ink-muted">Cliente</span>
+              <strong class="text-sapphire font-semibold">${safeName}</strong>
+            </div>
+            <ul class="space-y-1.5">
+              ${itemsHtml}
+            </ul>
+            <div class="flex items-baseline justify-between pt-2 border-t border-porcelain-border">
+              <span class="text-xs font-medium text-ink-muted">Total</span>
+              <strong class="text-base font-bold text-cobalt tabular-nums">${totalFormatted}</strong>
+            </div>
           </div>
-          <button type="button" id="cart-done-close" class="mt-2 inline-block bg-cobalt hover:bg-sapphire-deep text-white text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition cursor-pointer">
-            Seguir Explorando
+
+          <button
+            type="button"
+            id="cart-done-close"
+            class="w-full min-h-[46px] bg-cobalt hover:bg-sapphire-deep text-white text-sm font-semibold py-3 px-6 rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+          >
+            Seguir explorando
           </button>
         </div>
       `;
-      document.getElementById("cart-done-close")?.addEventListener("click", closeCart);
+      const doneBtn = document.getElementById("cart-done-close");
+      doneBtn?.addEventListener("click", closeCart);
+      doneBtn?.focus();
     }
 
-    if (ticketBtn) {
-      ticketBtn.disabled = false;
-      ticketBtn.textContent = "Confirmar Pedido & Enviar Ticket";
-    }
+    if (ticketBtn) ticketBtn.disabled = false;
+    if (ticketLabel) ticketLabel.textContent = "Confirmar pedido y enviar ticket";
   });
 
   window.addEventListener("currency-changed", () => {
-    if (!backdrop?.classList.contains("hidden") && !footer?.classList.contains("hidden")) {
+    if (isOpen && !footer?.classList.contains("hidden")) {
       renderCart();
     }
   });

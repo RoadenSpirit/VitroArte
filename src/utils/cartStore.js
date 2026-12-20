@@ -1,6 +1,6 @@
 // cartStore.js - Manejo del carrito, multimoneda (USD / CUP) y sincronización con API
-const CART_KEY = 'vitroarte_cart';
-const CURRENCY_KEY = 'vitroarte_currency';
+const CART_KEY = 'vitralina_cart';
+const CURRENCY_KEY = 'vitralina_currency';
 
 export const API_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.PUBLIC_API_URL) || '';
@@ -45,7 +45,7 @@ export function formatPriceParts(amountUsd, currency) {
  * Sincroniza la tasa CUP/USD desde el microservicio FastAPI si está disponible.
  */
 export async function syncConfigFromApi() {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !API_BASE) return;
   try {
     const res = await fetch(`${API_BASE}/api/config`, { signal: AbortSignal.timeout(2500) });
     if (!res.ok) return;
@@ -63,7 +63,7 @@ export async function syncConfigFromApi() {
  * Obtiene el mapa de disponibilidad en vivo { [id]: boolean } desde FastAPI.
  */
 export async function fetchStockStatus() {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined' || !API_BASE) return null;
   try {
     const res = await fetch(`${API_BASE}/api/productos/estado`, { signal: AbortSignal.timeout(2500) });
     if (!res.ok) return null;

@@ -1,132 +1,277 @@
+---
+---
+
 <div
-  class="fixed inset-0 bg-sapphire/60 backdrop-blur-sm z-50 hidden"
+  class="fixed inset-0 z-50 hidden opacity-0 bg-sapphire/60 backdrop-blur-sm transition-opacity duration-200 ease-out"
   id="modal-backdrop"
   role="dialog"
   aria-modal="true"
   aria-labelledby="modal-title"
+  aria-hidden="true"
 >
   <div id="modal-wrapper" class="fixed inset-0 flex items-center justify-center p-3 sm:p-4">
-    <div id="modal-card" class="bg-white rounded-2xl shadow-2xl border border-porcelain-border w-full max-w-md mx-auto max-h-[92dvh] overflow-y-auto">
-      <!-- Header -->
-      <div class="p-5 border-b border-porcelain-border flex justify-between items-center bg-porcelain">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-cobalt-soft flex items-center justify-center text-cobalt">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+    <div
+      id="modal-card"
+      class="bg-white rounded-2xl shadow-xl border border-porcelain-border w-full max-w-md mx-auto max-h-[92dvh] overflow-y-auto opacity-0 translate-y-3 scale-[0.98] transition-[transform,opacity] duration-200 ease-out"
+    >
+      <!-- Filete superior en Bronce Metálico Brillante -->
+      <div class="h-[2px] w-full bg-bronze-metallic" aria-hidden="true"></div>
+
+      <!-- Header en Zafiro Radial -->
+      <div class="px-5 py-4 bg-sapphire-radial text-white flex justify-between items-center gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/10 border border-gold/40 flex items-center justify-center text-gold-champagne shrink-0">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
           </div>
-          <div>
-            <h3 id="modal-title" class="text-sm font-bold text-sapphire leading-tight">Adquisición Directa</h3>
-            <span class="text-xs text-gold-dark font-semibold uppercase tracking-wider">VitroArte Taller de Autor</span>
+          <div class="min-w-0">
+            <h3 id="modal-title" class="font-display text-xl font-bold text-white leading-tight truncate">
+              Adquisición directa
+            </h3>
+            <span class="text-xs text-gold-champagne/90 font-medium block">
+              Vitralina · Taller de Autor
+            </span>
           </div>
         </div>
         <button
           id="close-modal-btn"
           type="button"
           aria-label="Cerrar ventana"
-          class="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-sapphire rounded-lg hover:bg-porcelain-soft transition cursor-pointer"
+          class="min-h-[44px] min-w-[44px] flex items-center justify-center text-porcelain/80 hover:text-white rounded-xl hover:bg-white/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne"
         >
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Contenido Principal (Formulario) -->
-      <div id="modal-form-body" class="p-5 space-y-4">
-        <div class="flex items-center gap-3.5 p-3 rounded-xl bg-porcelain-soft border border-porcelain-border">
-          <img id="modal-product-img" src="" alt="" class="w-16 h-16 object-cover rounded-lg border border-porcelain-border shrink-0" />
+      <form id="modal-form-body" novalidate class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-porcelain-soft border border-porcelain-border">
+          <img
+            id="modal-product-img"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+            class="w-[68px] h-[68px] object-cover rounded-xl border border-porcelain-border shrink-0"
+          />
           <div class="min-w-0 flex-1">
-            <h4 id="modal-product-name" class="font-bold text-sapphire text-sm truncate"></h4>
-            <div class="flex items-baseline gap-1 mt-0.5">
-              <span id="modal-product-price" class="text-base font-black text-cobalt"></span>
+            <h4 id="modal-product-name" class="font-semibold text-sapphire text-sm leading-snug line-clamp-2"></h4>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="modal-product-price" class="text-lg font-bold text-cobalt tabular-nums"></span>
             </div>
-            <span class="text-xs font-medium text-status-success block mt-0.5">● Pieza única disponible en taller</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-status-success mt-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-status-success shrink-0" aria-hidden="true"></span>
+              <span>Pieza única disponible en taller</span>
+            </span>
           </div>
         </div>
 
         <div class="space-y-3 pt-1">
           <div>
-            <label for="modal-customer-name" class="block text-xs font-bold uppercase tracking-wider text-sapphire mb-1">Tu Nombre Completo *</label>
+            <label for="modal-customer-name" class="block text-xs font-semibold text-sapphire mb-1">
+              Nombre completo <span class="text-status-error" aria-hidden="true">*</span>
+            </label>
             <input
               type="text"
               id="modal-customer-name"
+              name="cliente"
+              autocomplete="name"
               required
-              class="w-full rounded-xl border border-porcelain-border px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition"
+              aria-describedby="modal-form-error"
+              class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
               placeholder="Ej. Roberto González"
             />
           </div>
           <div>
-            <label for="modal-customer-phone" class="block text-xs font-bold uppercase tracking-wider text-sapphire mb-1">WhatsApp (con código de país) *</label>
+            <label for="modal-customer-phone" class="block text-xs font-semibold text-sapphire mb-1">
+              WhatsApp con código de país <span class="text-status-error" aria-hidden="true">*</span>
+            </label>
             <input
               type="tel"
               id="modal-customer-phone"
+              name="telefono"
+              autocomplete="tel"
+              inputmode="tel"
               required
-              class="w-full rounded-xl border border-porcelain-border px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition"
+              aria-describedby="modal-form-error"
+              class="w-full rounded-xl border border-porcelain-border bg-porcelain/50 focus:bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 focus:outline-none transition-colors"
               placeholder="+53 5xxxxxxx / +1 809xxxxxxx"
             />
           </div>
-          <p id="modal-form-error" class="hidden text-xs font-medium text-status-error"></p>
+          <p
+            id="modal-form-error"
+            role="alert"
+            aria-live="polite"
+            class="hidden rounded-lg border border-status-error/25 bg-status-error/5 px-3 py-2 text-xs font-medium text-status-error"
+          ></p>
         </div>
 
-        <div class="pt-2">
+        <div class="pt-1">
           <button
             id="modal-submit-btn"
-            type="button"
-            class="w-full bg-cobalt hover:bg-sapphire-deep text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition duration-200 text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer"
+            type="submit"
+            class="btn-bronze-metallic w-full min-h-[48px] font-semibold py-3.5 px-4 rounded-xl text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
           >
-            <span>Reservar Pieza &amp; Enviar Ticket</span>
+            <span id="modal-submit-label">Reservar pieza y enviar ticket</span>
+            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
           </button>
         </div>
 
-        <p class="text-xs text-ink-muted text-center leading-normal">
-          Se generará tu ticket oficial #VA-XXXX y recibirás confirmación automática en tu WhatsApp.
+        <p class="text-xs text-ink-muted text-center leading-relaxed">
+          Se generará tu ticket oficial <strong class="text-sapphire font-semibold tabular-nums">#VL-XXXX</strong> con confirmación automática a tu WhatsApp.
         </p>
-      </div>
+      </form>
 
       <!-- Comprobante de Éxito -->
-      <div id="modal-success-body" class="hidden p-6 text-center space-y-4">
-        <div class="h-12 w-12 mx-auto rounded-2xl bg-cobalt-soft border border-gold/40 flex items-center justify-center text-cobalt font-black text-lg">
-          ✓
+      <div
+        id="modal-success-body"
+        role="status"
+        aria-live="polite"
+        class="hidden modal-receipt-enter p-5 sm:p-6 text-center space-y-4"
+      >
+        <div class="rounded-2xl bg-sapphire-radial text-white p-5 space-y-3 border border-gold/35">
+          <div class="h-12 w-12 mx-auto rounded-2xl bg-white/10 border border-gold/45 flex items-center justify-center text-gold-champagne">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <span
+            id="modal-ticket-badge"
+            class="modal-badge-glint relative overflow-hidden inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/45 text-gold-champagne text-xs font-semibold tracking-widest tabular-nums"
+          ></span>
+          <h4 class="font-display text-2xl font-bold text-white">Reserva confirmada</h4>
+          <p id="modal-success-msg" class="text-xs sm:text-sm text-porcelain/85 leading-relaxed"></p>
         </div>
-        <span id="modal-ticket-badge" class="inline-block px-3 py-1 rounded-full bg-sapphire text-gold-champagne text-xs font-bold tracking-widest"></span>
-        <h4 class="text-lg font-black text-sapphire">¡Reserva Confirmada!</h4>
-        <p id="modal-success-msg" class="text-xs sm:text-sm text-ink-muted leading-relaxed"></p>
-        <button id="modal-done-btn" type="button" class="bg-cobalt hover:bg-sapphire-deep text-white text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-xl transition cursor-pointer">
-          Cerrar
+
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="w-full min-h-[46px] bg-cobalt hover:bg-sapphire-deep text-white text-sm font-semibold py-3 px-6 rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+        >
+          Cerrar comprobante
         </button>
       </div>
     </div>
   </div>
 </div>
 
+<style>
+  @keyframes modalReceiptIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .modal-receipt-enter {
+    animation: modalReceiptIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes modalBadgeGlint {
+    from {
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    to {
+      transform: translateX(240%) skewX(-20deg);
+    }
+  }
+
+  .modal-badge-glint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 241, 184, 0.55), transparent);
+    transform: translateX(-140%) skewX(-20deg);
+    animation: modalBadgeGlint 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 forwards;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #modal-backdrop,
+    #modal-card {
+      transition: none !important;
+    }
+    .modal-receipt-enter,
+    .modal-badge-glint::after {
+      animation: none;
+    }
+  }
+</style>
+
 <script>
   import { API_BASE, formatPrice, getSelectedCurrency } from "../utils/cartStore";
 
-  let currentProduct = { id: 0, title: '', price: 0, img: '' };
+  let currentProduct = { id: 0, title: "", price: 0, img: "" };
+  let isOpen = false;
+  let lastFocusedEl: HTMLElement | null = null;
+  let closeTimer: number | null = null;
 
-  const backdrop = document.getElementById('modal-backdrop');
-  const modalWrapper = document.getElementById('modal-wrapper');
-  const formBody = document.getElementById('modal-form-body');
-  const successBody = document.getElementById('modal-success-body');
-  const closeBtn = document.getElementById('close-modal-btn');
-  const doneBtn = document.getElementById('modal-done-btn');
-  const submitBtn = document.getElementById('modal-submit-btn') as HTMLButtonElement | null;
-  const productImgEl = document.getElementById('modal-product-img') as HTMLImageElement | null;
-  const productNameEl = document.getElementById('modal-product-name');
-  const productPriceEl = document.getElementById('modal-product-price');
-  const customerNameEl = document.getElementById('modal-customer-name') as HTMLInputElement | null;
-  const customerPhoneEl = document.getElementById('modal-customer-phone') as HTMLInputElement | null;
-  const errorEl = document.getElementById('modal-form-error');
-  const ticketBadgeEl = document.getElementById('modal-ticket-badge');
-  const successMsgEl = document.getElementById('modal-success-msg');
+  const backdrop = document.getElementById("modal-backdrop");
+  const modalWrapper = document.getElementById("modal-wrapper");
+  const modalCard = document.getElementById("modal-card");
+  const formBody = document.getElementById("modal-form-body") as HTMLFormElement | null;
+  const successBody = document.getElementById("modal-success-body");
+  const closeBtn = document.getElementById("close-modal-btn");
+  const doneBtn = document.getElementById("modal-done-btn");
+  const submitBtn = document.getElementById("modal-submit-btn") as HTMLButtonElement | null;
+  const submitLabel = document.getElementById("modal-submit-label");
+  const productImgEl = document.getElementById("modal-product-img") as HTMLImageElement | null;
+  const productNameEl = document.getElementById("modal-product-name");
+  const productPriceEl = document.getElementById("modal-product-price");
+  const customerNameEl = document.getElementById("modal-customer-name") as HTMLInputElement | null;
+  const customerPhoneEl = document.getElementById("modal-customer-phone") as HTMLInputElement | null;
+  const errorEl = document.getElementById("modal-form-error");
+  const ticketBadgeEl = document.getElementById("modal-ticket-badge");
+  const successMsgEl = document.getElementById("modal-success-msg");
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function escapeHtml(text: string): string {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function clearErrors() {
+    customerNameEl?.removeAttribute("aria-invalid");
+    customerPhoneEl?.removeAttribute("aria-invalid");
+    errorEl?.classList.add("hidden");
+  }
+
+  function getFocusableElements(): HTMLElement[] {
+    if (!modalCard) return [];
+    const selector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(modalCard.querySelectorAll<HTMLElement>(selector)).filter(
+      (el) => el.offsetParent !== null
+    );
+  }
 
   function openModal(id: number, title: string, price: number, img: string) {
+    if (!backdrop || !modalCard) return;
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+
+    lastFocusedEl = document.activeElement as HTMLElement | null;
     currentProduct = { id, title, price, img };
 
-    formBody?.classList.remove('hidden');
-    successBody?.classList.add('hidden');
-    errorEl?.classList.add('hidden');
+    formBody?.classList.remove("hidden");
+    successBody?.classList.add("hidden");
+    clearErrors();
 
     if (productImgEl) {
       productImgEl.src = img;
@@ -135,113 +280,186 @@
     if (productNameEl) productNameEl.textContent = title;
     if (productPriceEl) productPriceEl.textContent = formatPrice(price);
 
-    if (customerNameEl) customerNameEl.value = '';
-    if (customerPhoneEl) customerPhoneEl.value = '';
+    if (customerNameEl) customerNameEl.value = "";
+    if (customerPhoneEl) customerPhoneEl.value = "";
 
-    backdrop?.classList.remove('hidden');
-    customerNameEl?.focus();
+    isOpen = true;
+    backdrop.classList.remove("hidden");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    if (prefersReducedMotion()) {
+      backdrop.classList.remove("opacity-0");
+      modalCard.classList.remove("opacity-0", "translate-y-3", "scale-[0.98]");
+      customerNameEl?.focus();
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          backdrop.classList.remove("opacity-0");
+          modalCard.classList.remove("opacity-0", "translate-y-3", "scale-[0.98]");
+          customerNameEl?.focus();
+        });
+      });
+    }
   }
 
   function closeModal() {
-    backdrop?.classList.add('hidden');
+    if (!backdrop || !modalCard || !isOpen) return;
+    isOpen = false;
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.classList.add("opacity-0");
+    modalCard.classList.add("opacity-0", "translate-y-3", "scale-[0.98]");
+    document.body.style.overflow = "";
+
+    const finishClose = () => {
+      if (!isOpen) {
+        backdrop.classList.add("hidden");
+        lastFocusedEl?.focus();
+      }
+    };
+
+    if (prefersReducedMotion()) {
+      finishClose();
+    } else {
+      closeTimer = window.setTimeout(finishClose, 220);
+    }
   }
 
-  document.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement)?.closest('.btn-quick-buy') as HTMLElement | null;
+  document.addEventListener("click", (e) => {
+    const target = (e.target as HTMLElement)?.closest(".btn-quick-buy") as HTMLElement | null;
     if (!target || (target as HTMLButtonElement).disabled) return;
 
     e.preventDefault();
-    const id = parseInt(target.getAttribute('data-id') || '0');
-    const title = target.getAttribute('data-title') || '';
-    const price = parseFloat(target.getAttribute('data-price') || '0');
-    const img = target.getAttribute('data-img') || '';
+    const id = parseInt(target.getAttribute("data-id") || "0");
+    const title = target.getAttribute("data-title") || "";
+    const price = parseFloat(target.getAttribute("data-price") || "0");
+    const img = target.getAttribute("data-img") || "";
 
     openModal(id, title, price, img);
   });
 
-  closeBtn?.addEventListener('click', closeModal);
-  doneBtn?.addEventListener('click', closeModal);
-  modalWrapper?.addEventListener('click', (e) => {
+  closeBtn?.addEventListener("click", closeModal);
+  doneBtn?.addEventListener("click", closeModal);
+  modalWrapper?.addEventListener("click", (e) => {
     if (e.target === modalWrapper) closeModal();
   });
-  backdrop?.addEventListener('click', (e) => {
+  backdrop?.addEventListener("click", (e) => {
     if (e.target === backdrop) closeModal();
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !backdrop?.classList.contains('hidden')) {
+
+  document.addEventListener("keydown", (e) => {
+    if (!isOpen) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
       closeModal();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
-  window.addEventListener('currency-changed', () => {
-    if (!backdrop?.classList.contains('hidden') && productPriceEl) {
+  [customerNameEl, customerPhoneEl].forEach((field) => {
+    field?.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") {
+        field.removeAttribute("aria-invalid");
+      }
+    });
+  });
+
+  window.addEventListener("currency-changed", () => {
+    if (isOpen && productPriceEl) {
       productPriceEl.textContent = formatPrice(currentProduct.price);
     }
   });
 
-  submitBtn?.addEventListener('click', async () => {
-    const name = customerNameEl?.value.trim() || '';
-    const phone = customerPhoneEl?.value.trim() || '';
+  formBody?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors();
 
-    if (!name || phone.replace(/\D/g, '').length < 8) {
+    const name = customerNameEl?.value.trim() || "";
+    const phone = customerPhoneEl?.value.trim() || "";
+    const invalidName = !name;
+    const invalidPhone = phone.replace(/\D/g, "").length < 8;
+
+    if (invalidName || invalidPhone) {
+      if (invalidName) customerNameEl?.setAttribute("aria-invalid", "true");
+      if (invalidPhone) customerPhoneEl?.setAttribute("aria-invalid", "true");
       if (errorEl) {
-        errorEl.textContent = 'Indica tu nombre completo y un WhatsApp válido con código de país.';
-        errorEl.classList.remove('hidden');
+        errorEl.textContent =
+          "Indica tu nombre completo y un número de WhatsApp válido con código de país.";
+        errorEl.classList.remove("hidden");
       }
+      if (invalidName) customerNameEl?.focus();
+      else customerPhoneEl?.focus();
       return;
     }
 
-    errorEl?.classList.add('hidden');
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Procesando Reserva...';
-    }
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = "Procesando reserva...";
 
-    const ticketCode = `VA-${Math.floor(1000 + Math.random() * 9000)}`;
+    const ticketCode = `VL-${Math.floor(1000 + Math.random() * 9000)}`;
     const curr = getSelectedCurrency();
     const totalFormatted = formatPrice(currentProduct.price, curr);
 
     let backendOk = false;
-    try {
-      const res = await fetch(`${API_BASE}/api/tickets`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ticket: ticketCode,
-          cliente: name,
-          telefono: phone,
-          moneda: curr,
-          total: totalFormatted,
-          total_usd: currentProduct.price,
-          origen: 'compra_rapida',
-          items: [
-            {
-              id: currentProduct.id,
-              nombre: currentProduct.title,
-              precio_usd: currentProduct.price,
-              imagen: currentProduct.img,
-              quantity: 1,
-            },
-          ],
-        }),
-      });
-      backendOk = res.ok;
-    } catch {
-      backendOk = false;
+    if (API_BASE) {
+      try {
+        const res = await fetch(`${API_BASE}/api/tickets`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ticket: ticketCode,
+            cliente: name,
+            telefono: phone,
+            moneda: curr,
+            total: totalFormatted,
+            total_usd: currentProduct.price,
+            origen: "compra_rapida",
+            items: [
+              {
+                id: currentProduct.id,
+                nombre: currentProduct.title,
+                precio_usd: currentProduct.price,
+                imagen: currentProduct.img,
+                quantity: 1,
+              },
+            ],
+          }),
+        });
+        backendOk = res.ok;
+      } catch {
+        backendOk = false;
+      }
     }
 
-    formBody?.classList.add('hidden');
-    successBody?.classList.remove('hidden');
+    formBody.classList.add("hidden");
+    successBody?.classList.remove("hidden");
     if (ticketBadgeEl) ticketBadgeEl.textContent = `TICKET #${ticketCode}`;
+
+    const safeTitle = escapeHtml(currentProduct.title);
+    const safePhone = escapeHtml(phone);
+
     if (successMsgEl) {
       successMsgEl.innerHTML = backendOk
-        ? `Enviamos la confirmación de <strong>${currentProduct.title}</strong> (${totalFormatted}) a tu WhatsApp <strong>${phone}</strong> y a nuestro taller.`
-        : `Ticket <strong>#${ticketCode}</strong> generado para <strong>${currentProduct.title}</strong> (${totalFormatted}). El envío automático por WhatsApp se activará al conectar el microservicio.`;
+        ? `Enviamos la confirmación de <strong>${safeTitle}</strong> (${totalFormatted}) a tu WhatsApp <strong>${safePhone}</strong> y a nuestro taller.`
+        : `Ticket <strong>#${ticketCode}</strong> generado para <strong>${safeTitle}</strong> (${totalFormatted}). El envío automático por WhatsApp se activará al conectar el microservicio.`;
     }
 
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Reservar Pieza & Enviar Ticket';
-    }
+    if (submitBtn) submitBtn.disabled = false;
+    if (submitLabel) submitLabel.textContent = "Reservar pieza y enviar ticket";
+    doneBtn?.focus();
   });
 </script>

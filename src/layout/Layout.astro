@@ -3,19 +3,50 @@ import Nav from "../component/Nav.astro";
 import Footer from "../component/Footer.astro";
 import CartDrawer from "../component/CartDrawer.astro";
 import ModalCompraRapida from "../component/ModalCompraRapida.astro";
+
+interface Props {
+  preloadImage?: {
+    href: string;
+    srcset?: string;
+    sizes?: string;
+  };
+}
+
+const { preloadImage } = Astro.props;
 ---
 
 <html lang="es" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/jpeg" href="/assets/logo/Logo sin letras.jpg" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preload" href="/Fonts/goodnight_london_sans/Goodnight-London-Sans.ttf" as="font" type="font/ttf" crossorigin />
+		{preloadImage && (
+			<link
+				rel="preload"
+				as="image"
+				href={preloadImage.href}
+				imagesrcset={preloadImage.srcset}
+				imagesizes={preloadImage.sizes}
+				fetchpriority="high"
+			/>
+		)}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-		<link rel="preload" href="/Fonts/goodnight_london_sans/Goodnight-London-Sans.ttf" as="font" type="font/ttf" crossorigin />
-		<title>VitroArte | Iluminación de Autor, Cristalería y Vitrales</title>
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			media="print"
+			onload="this.media='all'"
+		/>
+		<noscript>
+			<link
+				rel="stylesheet"
+				href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			/>
+		</noscript>
+		<title>Vitralina | Iluminación de Autor, Cristalería y Vitrales</title>
 	</head>
     <body class="bg-porcelain text-ink font-sans min-h-screen flex flex-col justify-between selection:bg-gold selection:text-sapphire antialiased overflow-x-hidden">
         <Nav />

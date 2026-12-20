@@ -5,9 +5,18 @@ import Manufacturas from "../component/Manufacturas.astro";
 import ValueProps from "../component/ValueProps.astro";
 import CarruselPatrimonio from "../component/CarruselPatrimonio.astro";
 import ConversionFinal from "../component/ConversionFinal.astro";
+import { getOptImage } from "../utils/imgOpt";
+
+const heroImg = getOptImage("/assets/legacy/carousel/Vitral_arreglado/IMG5.jpg");
 ---
 
-<Layout>
+<Layout
+  preloadImage={{
+    href: heroImg.smallUrl,
+    srcset: heroImg.srcset,
+    sizes: "100vw",
+  }}
+>
   <!-- 1. Hero Innovador: Escaparate de Luz Viva -->
   <Hero />
 

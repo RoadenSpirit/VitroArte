@@ -1,4 +1,6 @@
 ---
+import BrandMark from "./BrandMark.astro";
+
 const pathname = Astro.url.pathname;
 const isActive = (path: string) =>
   path === "/" ? pathname === "/" : pathname.startsWith(path);
@@ -7,14 +9,24 @@ const isActive = (path: string) =>
 <header class="sticky top-0 z-40 bg-porcelain/95 backdrop-blur-md transition-all">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 md:grid-cols-12 items-center h-16 sm:h-20 gap-2">
-      <!-- Marca (Solo Nombre, sin logo) -->
+      <!-- Marca con Emblema Artístico de Lámpara Vitralina -->
       <div class="md:col-span-3 flex items-center">
-        <a href="/" class="group inline-flex flex-col">
-          <span class="font-display text-xl sm:text-2xl font-black tracking-wider text-sapphire group-hover:text-cobalt transition-colors leading-none">
-            VITROARTE
-          </span>
-          <span class="text-[10px] sm:text-[11px] tracking-[0.18em] uppercase font-semibold text-gold-dark mt-0.5">
-            Iluminación &amp; Vitrales
+        <a
+          href="/"
+          class="group inline-flex items-center gap-2 sm:gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain"
+        >
+          <BrandMark
+            idPrefix="nav"
+            variant="light"
+            class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
+          />
+          <span class="flex flex-col">
+            <span class="font-display text-lg sm:text-2xl font-black tracking-wider text-sapphire group-hover:text-cobalt transition-colors leading-none">
+              VITRALINA
+            </span>
+            <span class="text-[9px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] uppercase font-semibold text-gold-dark mt-0.5 leading-none">
+              Iluminación &amp; Vitrales
+            </span>
           </span>
         </a>
       </div>
