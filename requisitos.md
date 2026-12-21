@@ -53,8 +53,8 @@
 
 ### Fase G: Limpieza, Despliegue y Verificación E2E
 - [ ] **RF-07.1 — Limpieza de Código Legado:** Retirar archivos JS muertos en `src/utils/` y componentes sin uso que apuntan al antiguo `localhost:8000`.
-- [ ] **RF-07.2 — Despliegue y Proxy:** Configurar `PUBLIC_API_URL` en Astro (Hostinger) + servicio `systemd` y proxy inverso con CORS en Caddy (VPS `carmay-dev`).
-- [ ] **RF-07.3 — Pruebas E2E:** Verificar flujo completo Frontend → FastAPI → SQLite → Baileys WhatsApp.
+- [x] **RF-07.2 — Despliegue y Proxy:** Servicio `systemd --user` (`vitralina-api.service` en `127.0.0.1:8010`), proxy inverso HTTPS en Caddy (`https://vitralina-api.72.62.96.82.nip.io`) y `PUBLIC_API_URL` configurado en Vercel.
+- [ ] **RF-07.3 — Pruebas E2E:** Verificar flujo completo Frontend → FastAPI → SQLite → Baileys WhatsApp con un pedido de prueba real.
 
 ---
 
