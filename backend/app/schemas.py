@@ -69,7 +69,7 @@ class EncargoCreateOut(BaseModel):
 class ConfigOut(BaseModel):
     tasa_cup: int
     monedas: list[str] = ["USD", "CUP"]
-    marca: str = "Vitralina"
+    marca: str = "Vitralia"
 
 
 class AdminStatusUpdateIn(BaseModel):

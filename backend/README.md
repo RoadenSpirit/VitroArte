@@ -1,4 +1,4 @@
-# Vitralina API (FastAPI + SQLite + Baileys)
+# Vitralia API (FastAPI + SQLite + Baileys)
 
 ```bash
 cd backend

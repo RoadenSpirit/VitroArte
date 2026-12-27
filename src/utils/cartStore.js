@@ -1,6 +1,6 @@
 // cartStore.js - Manejo del carrito, multimoneda (USD / CUP) y sincronización con API
-const CART_KEY = 'vitralina_cart';
-const CURRENCY_KEY = 'vitralina_currency';
+const CART_KEY = 'vitralia_cart';
+const CURRENCY_KEY = 'vitralia_currency';
 
 export const API_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.PUBLIC_API_URL) || '';

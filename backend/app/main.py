@@ -32,9 +32,9 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Vitralina API",
+        title="Vitralia API",
         version="1.0.0",
-        description="Microservicio de pedidos, encargos a medida y notificaciones WhatsApp (Baileys) para Vitralina.",
+        description="Microservicio de pedidos, encargos a medida y notificaciones WhatsApp (Baileys) para Vitralia.",
         lifespan=lifespan,
     )
 

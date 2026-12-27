@@ -1,7 +1,7 @@
-# Requisitos del Proyecto: Vitralina (E-commerce + Notificación WhatsApp)
+# Requisitos del Proyecto: Vitralia (E-commerce + Notificación WhatsApp)
 
 **Última actualización:** Diciembre 2026  
-**Identidad de Marca:** [BRAND_VITROARTE.md](./BRAND_VITROARTE.md) (*Porcelana, Zafiro y Bronce Metálico Brillante* — Rebranding oficial a **Vitralina**, con logotipo propio y 19 fotografías locales de alta resolución sin repetición en `public/assets/vitralina/`)  
+**Identidad de Marca:** [BRAND_VITROARTE.md](./BRAND_VITROARTE.md) (*Porcelana, Zafiro y Bronce Metálico Brillante* — Marca oficial **Vitralia**, con logotipo artístico escultórico y fotografías optimizadas WebP)  
 **Público Objetivo:** Caribe y Diáspora (Cuba, República Dominicana y clientes en el exterior), tono editorial de lujo artesanal.  
 **Canal de Notificación:** Doble notificación automática por servidor vía FastAPI → `baileys-sales-api` (`localhost:3000`) al vendedor y al cliente.
 
@@ -52,7 +52,7 @@
 - [x] **RF-06.5 — Tests:** 7 tests `pytest` en verde (`backend/tests/test_api.py`) con WhatsApp simulado.
 
 ### Fase G: Limpieza, Despliegue y Verificación E2E
-- [ ] **RF-07.1 — Limpieza de Código Legado:** Retirar archivos JS muertos en `src/utils/` y componentes sin uso que apuntan al antiguo `localhost:8000`.
+- [x] **RF-07.1 — Limpieza de Código Legado:** Retirados 11 componentes huérfanos en `src/component/` y 14 scripts JS muertos en `src/utils/` (antiguo `localhost:8000`). `astro check` ahora reporta 0 errores, 0 warnings y solo 1 hint menor.
 - [x] **RF-07.2 — Despliegue y Proxy:** Servicio `systemd --user` (`vitralina-api.service` en `127.0.0.1:8010`), proxy inverso HTTPS en Caddy (`https://vitralina-api.72.62.96.82.nip.io`) y `PUBLIC_API_URL` configurado en Vercel.
 - [x] **RF-07.3 — Pruebas E2E:** Flujo completo verificado en producción (Frontend Vercel → Caddy HTTPS → FastAPI → SQLite → Baileys WhatsApp con entrega real confirmada en `+53 59253999`).
 
@@ -69,7 +69,7 @@
 - [ ] **8. Ficha de Producto (`/producto/[product].astro`)** — *Vocabulario alineado a productos y fotos curadas de alta resolución; pendiente aprobación visual final*
 - [ ] **9. Página de Encargos (`/encargos.astro`)** — *Separación estricta aplicada (Hero 100% enfocado en encargos, acceso al catálogo apartado al pie)*
 - [ ] **10. Carrito y Compra Rápida (`CartDrawer.astro` + `ModalCompraRapida.astro`)** — *Rediseñada por swarm y aprobada en doble verificación (A11Y + Unslop); pendiente aprobación visual final*
-- [ ] **10.1. Rediseño de Logo Artístico Vitralina (`BrandMark.astro`, `Nav.astro`, `Footer.astro`, `favicon.svg`)** — *Opción B (Lámpara Escultórica Art Nouveau con rayos de luz en bronce metálico y cristal zafiro) implementada; pendiente aprobación visual*
+- [ ] **10.1. Rediseño de Logo Artístico Vitralia (`BrandMark.astro`, `Nav.astro`, `Footer.astro`, `favicon.svg`)** — *Opción B (Lámpara Escultórica Art Nouveau con rayos de luz en bronce metálico y cristal zafiro) implementada; pendiente aprobación visual*
 - [ ] **10.2. Estilo de Imágenes y Curaduría Real de Productos (`catalogo.astro`, `Card.astro`, `productos.json`)** — *Pinterest Masonry real con altura natural (`0%` recorte) y fotos de mala calidad/vitrales reemplazadas; pendiente aprobación visual*
 - [x] **10.3. Optimización Extrema de Rendimiento (< 500 Kbps — Mercado Cubano):** Conversión de todas las imágenes activas a WebP responsive (`400w`/`760w`/`1440w`) en `public/assets/opt/` (-90% a -98% de peso), eliminación de descarga fantasma de `img_dos` en `Card.astro` (carga solo en hover de escritorio, 0 bytes extra en móvil), carga bajo demanda de vista secundaria en `/producto/[id]`, atributos `width`/`height` + `decoding="async"` + `preloadImage` en LCP, Google Fonts reducido y no bloqueante, y `vercel.json` con `Cache-Control: immutable`.
 - [x] **11. Backend FastAPI + Doble Notificación WhatsApp (`baileys-sales-api`):** Desplegado en producción (`vitralina-api.service` + Caddy HTTPS + `BackgroundTasks` 180s + entrega WhatsApp confirmada en `+53 59253999`).

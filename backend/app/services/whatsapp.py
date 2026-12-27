@@ -61,7 +61,7 @@ def build_ticket_messages(
     items_block = "\n".join(lines)
 
     seller_msg = (
-        f"🏺 *NUEVO PEDIDO VITRALINA* · *#{codigo}*\n"
+        f"🏺 *NUEVO PEDIDO VITRALIA* · *#{codigo}*\n"
         f"━━━━━━━━━━━━━━━━━━\n"
         f"👤 *Cliente:* {cliente}\n"
         f"📱 *WhatsApp:* +{telefono_normalizado}\n"
@@ -77,12 +77,12 @@ def build_ticket_messages(
     )
 
     client_msg = (
-        f"✨ *VITRALINA · Comprobante de Pedido #{codigo}*\n\n"
+        f"✨ *VITRALIA · Comprobante de Pedido #{codigo}*\n\n"
         f"Hola *{cliente}*, recibimos tu solicitud correctamente.\n\n"
         f"*Resumen de tu pedido:*\n{items_block}\n\n"
         f"💰 *Total estimado:* {total_formateado}\n\n"
         f"Nuestro taller revisará tu reserva y se pondrá en contacto contigo por este mismo WhatsApp para confirmar detalles de entrega y pago.\n\n"
-        f"Gracias por elegir *Vitralina* — Iluminación & Vitrales de Autor."
+        f"Gracias por elegir *Vitralia* — Iluminación & Vitrales de Autor."
     )
 
     return seller_msg, client_msg
@@ -101,7 +101,7 @@ def build_encargo_messages(
     now_str = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
 
     seller_msg = (
-        f"📐 *NUEVO ENCARGO A MEDIDA VITRALINA* · *#{codigo}*\n"
+        f"📐 *NUEVO ENCARGO A MEDIDA VITRALIA* · *#{codigo}*\n"
         f"━━━━━━━━━━━━━━━━━━\n"
         f"👤 *Cliente:* {cliente}\n"
         f"📱 *WhatsApp:* +{telefono_normalizado}\n"
@@ -113,13 +113,13 @@ def build_encargo_messages(
     )
 
     client_msg = (
-        f"✨ *VITRALINA · Solicitud de Encargo #{codigo}*\n\n"
+        f"✨ *VITRALIA · Solicitud de Encargo #{codigo}*\n\n"
         f"Hola *{cliente}*, registramos tu solicitud de proyecto a medida.\n\n"
         f"• *Tipo de obra:* {tipo_proyecto}\n"
         f"• *Medidas de referencia:* {dimensiones}\n"
         f"• *Ubicación:* {ubicacion}\n\n"
         f"Nuestro taller revisará tu propuesta y te contactará por esta vía para orientarte en diseño, tiempos y cotización.\n\n"
-        f"Gracias por confiar en *Vitralina*."
+        f"Gracias por confiar en *Vitralia*."
     )
 
     return seller_msg, client_msg
