@@ -1,4 +1,3 @@
-import asyncio
 from datetime import datetime, timezone
 import logging
 import re
@@ -162,8 +161,9 @@ class BaileysWhatsAppService:
             logger.error("Error enviando WhatsApp a %s -> %s", phone, err)
             return False, err
         except Exception as exc:
-            logger.exception("Excepción enviando WhatsApp a %s", phone)
-            return False, str(exc)
+            err = f"{type(exc).__name__}: {exc}" if str(exc) else type(exc).__name__
+            logger.exception("Excepción enviando WhatsApp a %s -> %s", phone, err)
+            return False, err
 
     async def send_dual(
         self,
@@ -173,12 +173,14 @@ class BaileysWhatsAppService:
         client_phone: str,
         client_message: str,
     ) -> tuple[bool, bool, str | None]:
+        """
+        Envía primero al vendedor y luego al cliente de forma secuencial,
+        alineado con la cola FIFO de baileys-sales-api para evitar colisiones de timeout.
+        """
         seller_norm = normalize_phone(seller_phone)
-        # Si el cliente probó con el mismo número del vendedor, igual enviamos ambos mensajes
-        (seller_ok, seller_err), (client_ok, client_err) = await asyncio.gather(
-            self.send_text(seller_norm, seller_message),
-            self.send_text(client_phone, client_message),
-        )
+        seller_ok, seller_err = await self.send_text(seller_norm, seller_message)
+        client_ok, client_err = await self.send_text(client_phone, client_message)
+
         errors = []
         if seller_err:
             errors.append(f"vendedor: {seller_err}")

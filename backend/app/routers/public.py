@@ -1,6 +1,7 @@
+import logging
 import random
 import re
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 
 from ..config import get_settings
 from ..database import get_db, get_tasa_cup
@@ -20,7 +21,74 @@ from ..services.whatsapp import (
     normalize_phone,
 )
 
+logger = logging.getLogger("vitralina.public")
 router = APIRouter(prefix="/api", tags=["public"])
+
+
+async def _dispatch_ticket_notifications(
+    wa_service: BaileysWhatsAppService,
+    *,
+    codigo: str,
+    seller_phone: str,
+    seller_msg: str,
+    client_phone: str,
+    client_msg: str,
+) -> None:
+    seller_ok, client_ok, wa_err = await wa_service.send_dual(
+        seller_phone=seller_phone,
+        seller_message=seller_msg,
+        client_phone=client_phone,
+        client_message=client_msg,
+    )
+    with get_db() as conn:
+        conn.execute(
+            """
+            UPDATE tickets
+            SET wa_vendedor_enviado = ?, wa_cliente_enviado = ?, wa_error = ?, updated_at = datetime('now')
+            WHERE codigo = ?
+            """,
+            (1 if seller_ok else 0, 1 if client_ok else 0, wa_err, codigo),
+        )
+    logger.info(
+        "Notificaciones ticket %s completadas: vendedor=%s cliente=%s error=%s",
+        codigo,
+        seller_ok,
+        client_ok,
+        wa_err,
+    )
+
+
+async def _dispatch_encargo_notifications(
+    wa_service: BaileysWhatsAppService,
+    *,
+    codigo: str,
+    seller_phone: str,
+    seller_msg: str,
+    client_phone: str,
+    client_msg: str,
+) -> None:
+    seller_ok, client_ok, wa_err = await wa_service.send_dual(
+        seller_phone=seller_phone,
+        seller_message=seller_msg,
+        client_phone=client_phone,
+        client_message=client_msg,
+    )
+    with get_db() as conn:
+        conn.execute(
+            """
+            UPDATE encargos
+            SET wa_vendedor_enviado = ?, wa_cliente_enviado = ?, wa_error = ?, updated_at = datetime('now')
+            WHERE codigo = ?
+            """,
+            (1 if seller_ok else 0, 1 if client_ok else 0, wa_err, codigo),
+        )
+    logger.info(
+        "Notificaciones encargo %s completadas: vendedor=%s cliente=%s error=%s",
+        codigo,
+        seller_ok,
+        client_ok,
+        wa_err,
+    )
 
 
 def _get_wa_service(request: Request) -> BaileysWhatsAppService:
@@ -66,7 +134,11 @@ def get_productos_estado() -> dict[str, bool]:
 
 
 @router.post("/tickets", response_model=TicketCreateOut, status_code=201)
-async def create_ticket(payload: TicketCreateIn, request: Request):
+async def create_ticket(
+    payload: TicketCreateIn,
+    background_tasks: BackgroundTasks,
+    request: Request,
+):
     settings = get_settings()
     try:
         client_phone = normalize_phone(payload.telefono)
@@ -165,22 +237,15 @@ async def create_ticket(payload: TicketCreateIn, request: Request):
     )
 
     wa_service = _get_wa_service(request)
-    seller_ok, client_ok, wa_err = await wa_service.send_dual(
+    background_tasks.add_task(
+        _dispatch_ticket_notifications,
+        wa_service,
+        codigo=codigo,
         seller_phone=settings.seller_phone,
-        seller_message=seller_msg,
+        seller_msg=seller_msg,
         client_phone=client_phone,
-        client_message=client_msg,
+        client_msg=client_msg,
     )
-
-    with get_db() as conn:
-        conn.execute(
-            """
-            UPDATE tickets
-            SET wa_vendedor_enviado = ?, wa_cliente_enviado = ?, wa_error = ?, updated_at = datetime('now')
-            WHERE codigo = ?
-            """,
-            (1 if seller_ok else 0, 1 if client_ok else 0, wa_err, codigo),
-        )
 
     return TicketCreateOut(
         ok=True,
@@ -190,15 +255,20 @@ async def create_ticket(payload: TicketCreateIn, request: Request):
         total_usd=total_usd,
         total_formateado=total_formateado,
         notificaciones=NotificationResult(
-            vendedor=seller_ok,
-            cliente=client_ok,
-            detalle=wa_err,
+            estado="encolado",
+            vendedor=False,
+            cliente=False,
+            detalle="Notificaciones WhatsApp encoladas en segundo plano",
         ),
     )
 
 
 @router.post("/encargos", response_model=EncargoCreateOut, status_code=201)
-async def create_encargo(payload: EncargoCreateIn, request: Request):
+async def create_encargo(
+    payload: EncargoCreateIn,
+    background_tasks: BackgroundTasks,
+    request: Request,
+):
     settings = get_settings()
     try:
         client_phone = normalize_phone(payload.telefono)
@@ -242,30 +312,24 @@ async def create_encargo(payload: EncargoCreateIn, request: Request):
     )
 
     wa_service = _get_wa_service(request)
-    seller_ok, client_ok, wa_err = await wa_service.send_dual(
+    background_tasks.add_task(
+        _dispatch_encargo_notifications,
+        wa_service,
+        codigo=codigo,
         seller_phone=settings.seller_phone,
-        seller_message=seller_msg,
+        seller_msg=seller_msg,
         client_phone=client_phone,
-        client_message=client_msg,
+        client_msg=client_msg,
     )
-
-    with get_db() as conn:
-        conn.execute(
-            """
-            UPDATE encargos
-            SET wa_vendedor_enviado = ?, wa_cliente_enviado = ?, wa_error = ?, updated_at = datetime('now')
-            WHERE codigo = ?
-            """,
-            (1 if seller_ok else 0, 1 if client_ok else 0, wa_err, codigo),
-        )
 
     return EncargoCreateOut(
         ok=True,
         codigo=codigo,
         estado="pendiente",
         notificaciones=NotificationResult(
-            vendedor=seller_ok,
-            cliente=client_ok,
-            detalle=wa_err,
+            estado="encolado",
+            vendedor=False,
+            cliente=False,
+            detalle="Notificaciones WhatsApp encoladas en segundo plano",
         ),
     )

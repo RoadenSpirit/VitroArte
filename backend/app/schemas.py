@@ -28,8 +28,9 @@ class TicketCreateIn(BaseModel):
 
 
 class NotificationResult(BaseModel):
-    vendedor: bool
-    cliente: bool
+    estado: Literal["encolado", "enviado", "error"] = "encolado"
+    vendedor: bool = False
+    cliente: bool = False
     detalle: Optional[str] = None
 
 

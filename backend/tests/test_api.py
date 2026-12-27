@@ -64,10 +64,13 @@ def test_ticket_flow_sends_to_seller_and_client(client):
     body = r.json()
     assert body["ticket"] == "VL-1234"
     assert body["total_usd"] == 240.0  # precio oficial de catálogo (120 x 2), no el del cliente
-    assert body["notificaciones"] == {"vendedor": True, "cliente": True, "detalle": None}
+    assert body["notificaciones"]["estado"] == "encolado"
     seller, smsg, cphone, cmsg = client.fake.sent[-1]
     assert seller == "5359253999" and cphone == "5352122630"
     assert "VL-1234" in smsg and "VL-1234" in cmsg
+    admin_tickets = client.get("/api/admin/tickets", headers={"x-admin-key": "test-admin"}).json()["tickets"]
+    t = next(x for x in admin_tickets if x["codigo"] == "VL-1234")
+    assert t["wa_vendedor_enviado"] == 1 and t["wa_cliente_enviado"] == 1
 
 
 def test_ticket_unavailable_product_conflict(client):
@@ -94,7 +97,9 @@ def test_encargo_flow(client):
         json={"cliente": "Marta", "telefono": "+1 809 555 1234", "tipo_proyecto": "Vitral", "mensaje": "Arco 120x85"},
     )
     assert r.status_code == 201
-    assert r.json()["notificaciones"]["vendedor"] is True
+    assert r.json()["notificaciones"]["estado"] == "encolado"
+    admin_enc = client.get("/api/admin/encargos", headers={"x-admin-key": "test-admin"}).json()["encargos"]
+    assert admin_enc[0]["wa_vendedor_enviado"] == 1 and admin_enc[0]["wa_cliente_enviado"] == 1
 
 
 def test_admin_requires_key(client):

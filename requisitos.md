@@ -47,14 +47,14 @@
 ### Fase F: Microservicio Backend (`FastAPI` + `SQLite` + `baileys-sales-api`)
 - [x] **RF-06.1 — Estructura y Base de Datos (`backend/`):** FastAPI modular (`config`, `database`, `schemas`, `routers/public|admin`, `services/whatsapp`) con SQLite WAL (`tickets`, `ticket_items`, `encargos`, `productos_estado`, `configuracion`), seed desde `productos.json`.
 - [x] **RF-06.2 — Endpoints Públicos:** `GET /api/health`, `GET /api/config`, `GET /api/productos/estado`, `POST /api/tickets` (precios oficiales recalculados en servidor, 409 si la pieza está vendida), `POST /api/encargos`.
-- [x] **RF-06.3 — Notificación Automática Doble WhatsApp (código):** `BaileysWhatsAppService` envía en paralelo al vendedor y al cliente vía `POST /send` de Baileys; estado de envío guardado por ticket. *Pendiente: prueba E2E con envío real (requiere aprobación).*
+- [x] **RF-06.3 — Notificación Automática Doble WhatsApp:** `BaileysWhatsAppService` despacha en `BackgroundTasks` de forma secuencial (vendedor `+53 59253999` y cliente) con timeout de `180s` alineado a la cola FIFO de Baileys; respuesta `201 Created` inmediata y persistencia del estado de entrega en SQLite. Entrega real confirmada por WhatsApp.
 - [x] **RF-06.4 — Gestión Ligera de Pedidos y Stock:** `/api/admin/*` protegido con `x-admin-key` (listar/actualizar tickets y encargos, stock por pieza, tasa CUP).
 - [x] **RF-06.5 — Tests:** 7 tests `pytest` en verde (`backend/tests/test_api.py`) con WhatsApp simulado.
 
 ### Fase G: Limpieza, Despliegue y Verificación E2E
 - [ ] **RF-07.1 — Limpieza de Código Legado:** Retirar archivos JS muertos en `src/utils/` y componentes sin uso que apuntan al antiguo `localhost:8000`.
 - [x] **RF-07.2 — Despliegue y Proxy:** Servicio `systemd --user` (`vitralina-api.service` en `127.0.0.1:8010`), proxy inverso HTTPS en Caddy (`https://vitralina-api.72.62.96.82.nip.io`) y `PUBLIC_API_URL` configurado en Vercel.
-- [ ] **RF-07.3 — Pruebas E2E:** Verificar flujo completo Frontend → FastAPI → SQLite → Baileys WhatsApp con un pedido de prueba real.
+- [x] **RF-07.3 — Pruebas E2E:** Flujo completo verificado en producción (Frontend Vercel → Caddy HTTPS → FastAPI → SQLite → Baileys WhatsApp con entrega real confirmada en `+53 59253999`).
 
 ---
 
@@ -72,4 +72,4 @@
 - [ ] **10.1. Rediseño de Logo Artístico Vitralina (`BrandMark.astro`, `Nav.astro`, `Footer.astro`, `favicon.svg`)** — *Opción B (Lámpara Escultórica Art Nouveau con rayos de luz en bronce metálico y cristal zafiro) implementada; pendiente aprobación visual*
 - [ ] **10.2. Estilo de Imágenes y Curaduría Real de Productos (`catalogo.astro`, `Card.astro`, `productos.json`)** — *Pinterest Masonry real con altura natural (`0%` recorte) y fotos de mala calidad/vitrales reemplazadas; pendiente aprobación visual*
 - [x] **10.3. Optimización Extrema de Rendimiento (< 500 Kbps — Mercado Cubano):** Conversión de todas las imágenes activas a WebP responsive (`400w`/`760w`/`1440w`) en `public/assets/opt/` (-90% a -98% de peso), eliminación de descarga fantasma de `img_dos` en `Card.astro` (carga solo en hover de escritorio, 0 bytes extra en móvil), carga bajo demanda de vista secundaria en `/producto/[id]`, atributos `width`/`height` + `decoding="async"` + `preloadImage` en LCP, Google Fonts reducido y no bloqueante, y `vercel.json` con `Cache-Control: immutable`.
-- [ ] **11. Backend FastAPI + Doble Notificación WhatsApp (`baileys-sales-api`)**
+- [x] **11. Backend FastAPI + Doble Notificación WhatsApp (`baileys-sales-api`):** Desplegado en producción (`vitralina-api.service` + Caddy HTTPS + `BackgroundTasks` 180s + entrega WhatsApp confirmada en `+53 59253999`).

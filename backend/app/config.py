@@ -17,7 +17,7 @@ class Settings(BaseSettings):
 
     baileys_api_url: str = "http://localhost:3000"
     baileys_api_key: str = ""
-    baileys_timeout_seconds: float = 10.0
+    baileys_timeout_seconds: float = 180.0
 
     seller_phone: str = "5359253999"
     admin_api_key: str = "vitralina-admin-dev"
