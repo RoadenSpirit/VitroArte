@@ -26,6 +26,7 @@ pnpm-debug.log*
 backend/.venv/
 backend/*.db
 backend/*.db-*
+backend/uploads/
 __pycache__/
 .pytest_cache/
 !backend/.env.example

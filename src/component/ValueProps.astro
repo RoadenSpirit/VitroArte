@@ -34,11 +34,11 @@ const pilares = [
 <section
   id="propuesta-valor"
   aria-labelledby="value-props-heading"
-  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-6 sm:py-10 bg-porcelain-soft border-y border-porcelain-border relative overflow-hidden"
+  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-5 sm:py-6 lg:py-3 xl:py-4 2xl:py-7 bg-porcelain-soft border-y border-porcelain-border relative overflow-hidden"
 >
   <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative">
     <!-- Encabezado Editorial -->
-    <div class="max-w-2xl mb-5 sm:mb-8 reveal-on-scroll">
+    <div class="max-w-2xl mb-4 sm:mb-5 lg:mb-3 xl:mb-4 2xl:mb-6 reveal-on-scroll">
       <div class="inline-flex items-center gap-2 mb-1.5">
         <span class="h-[1.5px] w-5 bg-bronze-metallic inline-block" aria-hidden="true"></span>
         <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
@@ -57,11 +57,11 @@ const pilares = [
     </div>
 
     <!-- Composición Asimétrica: Monolito con Arco de Bronce + Ledger Interactivo de 3 Pilares -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-stretch">
       <!-- Bloque Escultórico Zafiro & Arco de Bronce -->
       <div class="lg:col-span-5 reveal-on-scroll">
         <div class="relative h-full rounded-t-[48px] sm:rounded-t-[64px] lg:rounded-t-[180px] rounded-b-2xl p-[1.5px] bg-bronze-metallic shadow-md">
-          <div class="relative h-full rounded-t-[46.5px] sm:rounded-t-[62.5px] lg:rounded-t-[178.5px] rounded-b-[14.5px] bg-sapphire-radial text-white overflow-hidden flex flex-row lg:flex-col justify-between p-4 sm:p-6 lg:p-7 gap-4">
+          <div class="relative h-full rounded-t-[46.5px] sm:rounded-t-[62.5px] lg:rounded-t-[178.5px] rounded-b-[14.5px] bg-sapphire-radial text-white overflow-hidden flex flex-row lg:flex-col justify-between p-4 sm:p-5 lg:p-4 xl:p-5 2xl:p-7 gap-3 xl:gap-3.5 2xl:gap-4">
             <!-- Calidez lumínica de taller (responde sutilmente al pilar activo) -->
             <div
               id="vp-lamp-glow"
@@ -121,7 +121,7 @@ const pilares = [
             data-note={pilar.notaTaller}
             data-active={index === 0 ? "true" : "false"}
             aria-pressed={index === 0 ? "true" : "false"}
-            class={`vp-pillar group relative w-full text-left py-3.5 sm:py-5 lg:py-6 flex items-start gap-4 sm:gap-6 cursor-pointer transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-inset reveal-on-scroll ${
+            class={`vp-pillar group relative w-full text-left py-3 sm:py-4 lg:py-3 xl:py-4 2xl:py-6 flex items-start gap-4 sm:gap-6 cursor-pointer transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-inset reveal-on-scroll ${
               index === 1 ? "reveal-delay-1" : index === 2 ? "reveal-delay-2" : ""
             }`}
           >

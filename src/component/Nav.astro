@@ -6,25 +6,25 @@ const isActive = (path: string) =>
   path === "/" ? pathname === "/" : pathname.startsWith(path);
 ---
 
-<header class="sticky top-0 z-40 bg-porcelain/95 backdrop-blur-md transition-all">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-2 md:grid-cols-12 items-center h-16 sm:h-20 gap-2">
+<header class="sticky top-0 z-40 bg-porcelain/95 backdrop-blur-md transition-colors">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
       <!-- Marca con Emblema Artístico de Lámpara Vitralia -->
-      <div class="md:col-span-3 flex items-center">
+      <div class="flex items-center shrink-0">
         <a
           href="/"
-          class="group inline-flex items-center gap-2 sm:gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain"
+          class="group inline-flex items-center gap-1.5 sm:gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain"
         >
           <BrandMark
             idPrefix="nav"
             variant="light"
-            class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
+            class="h-8 w-8 sm:h-11 sm:w-11 shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
           />
           <span class="flex flex-col">
-            <span class="font-display text-lg sm:text-2xl font-black tracking-wider text-sapphire group-hover:text-cobalt transition-colors leading-none">
+            <span class="font-display text-base sm:text-2xl font-black tracking-wider text-sapphire group-hover:text-cobalt transition-colors leading-none">
               VITRALIA
             </span>
-            <span class="text-[9px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] uppercase font-semibold text-gold-dark mt-0.5 leading-none">
+            <span class="text-[8.5px] sm:text-[10px] tracking-[0.1em] sm:tracking-[0.14em] uppercase font-semibold text-gold-dark mt-0.5 leading-none whitespace-nowrap">
               Iluminación &amp; Vitrales
             </span>
           </span>
@@ -32,11 +32,11 @@ const isActive = (path: string) =>
       </div>
 
       <!-- Navegación Desktop Centrada -->
-      <nav class="hidden md:flex md:col-span-6 items-center justify-center gap-8" aria-label="Navegación principal">
+      <nav class="hidden md:flex items-center justify-center gap-5 lg:gap-8" aria-label="Navegación principal">
         <a
           href="/"
           aria-current={isActive("/") ? "page" : undefined}
-          class="relative text-xs font-bold tracking-widest uppercase py-2 transition text-ink hover:text-cobalt"
+          class="relative text-xs font-bold tracking-widest uppercase py-2 px-1 whitespace-nowrap transition-colors text-ink hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain rounded-md"
         >
           <span class={isActive("/") ? "text-cobalt" : ""}>Inicio</span>
           {isActive("/") && <span class="absolute bottom-0 inset-x-0 h-[2px] bg-bronze-metallic rounded-full"></span>}
@@ -44,7 +44,7 @@ const isActive = (path: string) =>
         <a
           href="/catalogo"
           aria-current={isActive("/catalogo") ? "page" : undefined}
-          class="relative text-xs font-bold tracking-widest uppercase py-2 transition text-ink hover:text-cobalt"
+          class="relative text-xs font-bold tracking-widest uppercase py-2 px-1 whitespace-nowrap transition-colors text-ink hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain rounded-md"
         >
           <span class={isActive("/catalogo") ? "text-cobalt" : ""}>Catálogo</span>
           {isActive("/catalogo") && <span class="absolute bottom-0 inset-x-0 h-[2px] bg-bronze-metallic rounded-full"></span>}
@@ -52,7 +52,7 @@ const isActive = (path: string) =>
         <a
           href="/encargos"
           aria-current={isActive("/encargos") ? "page" : undefined}
-          class="relative text-xs font-bold tracking-widest uppercase py-2 transition text-ink hover:text-cobalt"
+          class="relative text-xs font-bold tracking-widest uppercase py-2 px-1 whitespace-nowrap transition-colors text-ink hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain rounded-md"
         >
           <span class={isActive("/encargos") ? "text-cobalt" : ""}>Encargos a Medida</span>
           {isActive("/encargos") && <span class="absolute bottom-0 inset-x-0 h-[2px] bg-bronze-metallic rounded-full"></span>}
@@ -60,25 +60,25 @@ const isActive = (path: string) =>
       </nav>
 
       <!-- Selector de Moneda Integrado + Carrito + Menú Móvil -->
-      <div class="md:col-span-3 flex items-center justify-end gap-2 sm:gap-3">
+      <div class="flex items-center justify-end gap-1 sm:gap-3 shrink-0">
         <!-- Selector USD / CUP siempre visible -->
         <div
           id="nav-currency-widget"
-          class="inline-flex items-center rounded-full bg-sapphire p-1 border border-gold/40 shadow-sm"
+          class="inline-flex items-center rounded-full bg-sapphire p-0.5 sm:p-1 border border-gold/40 shadow-sm"
           role="group"
           aria-label="Selector de moneda"
         >
           <button
             type="button"
             data-currency="USD"
-            class="curr-pill min-h-[30px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all cursor-pointer"
+            class="curr-pill min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-0 px-2 sm:px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             USD
           </button>
           <button
             type="button"
             data-currency="CUP"
-            class="curr-pill min-h-[30px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all cursor-pointer"
+            class="curr-pill min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-0 px-2 sm:px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             CUP
           </button>
@@ -89,7 +89,7 @@ const isActive = (path: string) =>
           id="open-cart-btn"
           type="button"
           aria-label="Abrir carrito de compra"
-          class="relative min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] flex items-center justify-center rounded-full bg-white hover:bg-cobalt hover:text-white text-sapphire shadow-sm border border-porcelain-border transition duration-200 cursor-pointer"
+          class="relative min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-white hover:bg-cobalt hover:text-white text-sapphire shadow-sm border border-porcelain-border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -109,7 +109,7 @@ const isActive = (path: string) =>
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobile-menu"
-          class="md:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-sapphire hover:bg-porcelain-soft transition cursor-pointer"
+          class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-sapphire hover:bg-porcelain-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
         >
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -120,9 +120,9 @@ const isActive = (path: string) =>
 
     <!-- Menú Móvil Desplegable -->
     <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-porcelain-border flex flex-col gap-1 bg-porcelain">
-      <a href="/" class={`text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-xl transition ${isActive("/") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Inicio</a>
-      <a href="/catalogo" class={`text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-xl transition ${isActive("/catalogo") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Catálogo</a>
-      <a href="/encargos" class={`text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-xl transition ${isActive("/encargos") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Encargos a Medida</a>
+      <a href="/" class={`min-h-[44px] flex items-center text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ${isActive("/") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Inicio</a>
+      <a href="/catalogo" class={`min-h-[44px] flex items-center text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ${isActive("/catalogo") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Catálogo</a>
+      <a href="/encargos" class={`min-h-[44px] flex items-center text-xs font-bold tracking-widest uppercase py-3 px-3 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ${isActive("/encargos") ? "text-cobalt bg-cobalt-soft/70 border-l-2 border-gold" : "text-ink hover:text-cobalt"}`}>Encargos a Medida</a>
     </div>
   </div>
   <!-- Filete inferior en Bronce Metálico Brillante -->

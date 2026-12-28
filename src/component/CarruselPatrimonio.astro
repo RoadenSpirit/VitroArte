@@ -53,14 +53,14 @@ const obras = [
 <section
   id="galeria-patrimonio"
   aria-labelledby="patrimonio-heading"
-  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-6 sm:py-10 bg-sapphire-radial text-white overflow-hidden relative border-y border-gold/30"
+  class="min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-3 sm:py-5 lg:py-4 xl:py-8 bg-sapphire-radial text-white overflow-hidden relative border-y border-gold/30"
 >
   <!-- Filete arquitectónico superior en bronce -->
   <div class="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-bronze-metallic opacity-80" aria-hidden="true"></div>
 
   <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
     <!-- Encabezado + Controles de Exposición -->
-    <div class="mb-4 sm:mb-7 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 reveal-on-scroll">
+    <div class="mb-2.5 sm:mb-4 lg:mb-4 xl:mb-6 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-5 reveal-on-scroll">
       <div class="max-w-2xl">
         <div class="inline-flex items-center gap-2 mb-1.5">
           <span class="h-[1.5px] w-5 bg-bronze-metallic inline-block" aria-hidden="true"></span>
@@ -94,7 +94,7 @@ const obras = [
             id="carousel-prev"
             aria-label="Ver obra anterior"
             aria-controls="patrimonio-track"
-            class="h-10 w-10 sm:h-11 sm:w-11 rounded-full border border-gold/45 bg-sapphire/70 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire active:scale-95"
+            class="h-11 w-11 rounded-full border border-gold/45 bg-sapphire/70 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire active:scale-95"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5"></path>
@@ -106,7 +106,7 @@ const obras = [
             id="carousel-next"
             aria-label="Ver obra siguiente"
             aria-controls="patrimonio-track"
-            class="h-10 w-10 sm:h-11 sm:w-11 rounded-full border border-gold/45 bg-sapphire/70 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire active:scale-95"
+            class="h-11 w-11 rounded-full border border-gold/45 bg-sapphire/70 hover:bg-gold hover:text-sapphire text-gold-champagne flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire active:scale-95"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path>
@@ -124,7 +124,7 @@ const obras = [
       aria-roledescription="carrusel"
       aria-label="Galería de vitrales arquitectónicos y restauración de Vitralia"
       tabindex="0"
-      class="overflow-x-auto snap-x snap-mandatory flex gap-4 sm:gap-6 pb-3 no-scrollbar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne rounded-2xl"
+      class="overflow-x-auto snap-x snap-mandatory flex gap-4 sm:gap-6 pb-2 no-scrollbar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne rounded-2xl"
     >
       {obras.map((obra, idx) => (
         <article
@@ -158,7 +158,7 @@ const obras = [
             </div>
 
             <!-- Ficha de Museo Bajo el Arco -->
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2.5">
+            <div class="p-3 sm:p-4 xl:p-5 flex-1 flex flex-col justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-champagne">
@@ -186,16 +186,16 @@ const obras = [
       ))}
     </div>
 
-    <!-- Pie de Exposición: Indicadores GPU (scaleX/opacity) con target WCAG >= 28px + CTA -->
-    <div class="mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3.5">
-      <div class="flex items-center gap-1.5" role="group" aria-label="Seleccionar obra de la galería">
+    <!-- Pie de Exposición: Indicadores GPU (scaleX/opacity) con target táctil >= 44px + CTA -->
+    <div class="mt-2.5 sm:mt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3.5">
+      <div class="flex items-center gap-1" role="group" aria-label="Seleccionar obra de la galería">
         {obras.map((obra, idx) => (
           <button
             type="button"
             data-dot-index={idx}
             aria-label={`Ir a ${obra.titulo}`}
             aria-current={idx === 0 ? "true" : undefined}
-            class="patrimonio-dot group min-h-[28px] min-w-[28px] inline-flex items-center justify-center px-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire rounded"
+            class="patrimonio-dot group min-h-[44px] min-w-[44px] flex items-center justify-center px-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire rounded"
           >
             <span
               class="patrimonio-dot-bar block h-1.5 w-7 rounded-full origin-center bg-bronze-metallic transition-[transform,opacity] duration-300"
@@ -207,7 +207,7 @@ const obras = [
 
       <a
         href="/encargos"
-        class="btn-bronze-metallic group inline-flex items-center justify-center gap-2 font-bold px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl text-xs uppercase tracking-widest w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire"
+        class="btn-bronze-metallic group inline-flex items-center justify-center gap-2 min-h-[44px] font-bold px-6 py-2.5 sm:px-7 sm:py-3 rounded-xl text-xs uppercase tracking-widest w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-sapphire"
       >
         <span>Consultar Proyecto Arquitectónico</span>
         <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>

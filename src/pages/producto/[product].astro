@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 const { producto } = Astro.props;
 const relacionados = productos
   .filter((p) => p.id !== producto.id && p.categoria === producto.categoria)
-  .slice(0, 3);
+  .slice(0, 4);
 
 const isLamp = producto.categoria === "Lámparas";
 const primaryViewLabel = isLamp ? "Luz de día" : "Vista principal";
@@ -101,7 +101,7 @@ const cartProductPayload = { ...producto, imagen: optPrimary.smallUrl };
                 height={optSecondary.height}
                 alt={`${producto.nombre} — ${secondaryViewLabel}`}
                 aria-hidden="true"
-                class="gallery-stage-img absolute inset-0 h-full w-full object-cover object-center opacity-0"
+                class="gallery-stage-img hidden absolute inset-0 h-full w-full object-cover object-center opacity-0"
                 decoding="async"
               />
             )}
@@ -339,15 +339,17 @@ const cartProductPayload = { ...producto, imagen: optPrimary.smallUrl };
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-6">
-          {relacionados.map((rel) => (
-            <Card
-              img={rel.imagen}
-              img_dos={rel.imagen_secundaria}
-              tittle={rel.nombre}
-              subcategoria={rel.subcategoria}
-              price={rel.precio_usd}
-              productId={rel.id}
-            />
+          {relacionados.map((rel, idx) => (
+            <div class={idx === 3 ? "sm:hidden" : ""}>
+              <Card
+                img={rel.imagen}
+                img_dos={rel.imagen_secundaria}
+                tittle={rel.nombre}
+                subcategoria={rel.subcategoria}
+                price={rel.precio_usd}
+                productId={rel.id}
+              />
+            </div>
           ))}
         </div>
       </section>
@@ -419,7 +421,7 @@ const cartProductPayload = { ...producto, imagen: optPrimary.smallUrl };
           if (lazySrc) secondaryImg.setAttribute("src", lazySrc);
           if (lazySrcset) secondaryImg.setAttribute("srcset", lazySrcset);
         }
-        secondaryImg.classList.remove("opacity-0");
+        secondaryImg.classList.remove("hidden", "opacity-0");
         secondaryImg.classList.add("opacity-100");
         secondaryImg.setAttribute("aria-hidden", "false");
         primaryImg.classList.remove("opacity-100");

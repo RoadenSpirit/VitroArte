@@ -60,7 +60,7 @@ const categorias = [
             <span
               class:list={[
                 "filter-count text-xs tabular-nums transition-colors duration-200",
-                idx === 0 ? "text-gold-champagne" : "text-ink-subtle",
+                idx === 0 ? "text-gold-champagne" : "text-ink-muted",
               ]}
             >
               {cat.count}
@@ -119,7 +119,7 @@ const categorias = [
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1 max-w-xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
           Apartado de servicios del taller
         </p>
         <p class="text-sm sm:text-base font-medium text-sapphire">
@@ -191,14 +191,14 @@ const categorias = [
         b.classList.remove("bg-white", "text-ink-muted", "border-porcelain-border", "hover:border-cobalt", "hover:text-sapphire");
         if (badge) {
           badge.classList.add("text-gold-champagne");
-          badge.classList.remove("text-ink-subtle");
+          badge.classList.remove("text-ink-muted");
         }
       } else {
         b.classList.remove("bg-sapphire", "text-white", "border-sapphire", "shadow-sm");
         b.classList.add("bg-white", "text-ink-muted", "border-porcelain-border", "hover:border-cobalt", "hover:text-sapphire");
         if (badge) {
           badge.classList.remove("text-gold-champagne");
-          badge.classList.add("text-ink-subtle");
+          badge.classList.add("text-ink-muted");
         }
       }
     });

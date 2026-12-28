@@ -34,7 +34,7 @@ const imgSizes = isNatural
 ---
 
 <article
-  class="product-card group relative flex flex-col justify-between overflow-hidden rounded-xl sm:rounded-2xl bg-white border border-porcelain-border shadow-sm hover:-translate-y-0.5 hover:border-gold hover:shadow-xl transition-all duration-300"
+  class="product-card group relative flex flex-col justify-between overflow-hidden rounded-xl sm:rounded-2xl bg-white border border-porcelain-border shadow-sm hover:-translate-y-0.5 hover:border-gold hover:shadow-xl transition-[transform,border-color,box-shadow] duration-300"
   data-product-id={productId}
 >
   <!-- Contenedor Visual Protagonista (img_dos se carga solo bajo demanda en hover de escritorio) -->
@@ -59,7 +59,7 @@ const imgSizes = isNatural
         fetchpriority={priority ? "high" : "auto"}
         class={
           isNatural
-            ? "block w-full h-auto max-h-[290px] sm:max-h-[460px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            ? "block w-full h-auto min-h-[190px] sm:min-h-[220px] max-h-[260px] sm:max-h-[320px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             : "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         }
       />
@@ -83,22 +83,22 @@ const imgSizes = isNatural
       </a>
     </h3>
 
-    <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-porcelain-border/70">
+    <div class="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center lg:justify-between pt-1.5 border-t border-porcelain-border/70">
       <div class="min-w-0">
         {es_encargo ? (
           <span class="text-xs sm:text-sm font-bold text-gold-dark">A Cotizar</span>
         ) : (
-          <span class="text-sm sm:text-base font-black text-sapphire price-tag truncate block" data-usd={price}>
+          <span class="text-sm sm:text-base font-black text-sapphire price-tag block tabular-nums whitespace-nowrap" data-usd={price}>
             <span class="price-amount">${price}</span> <span class="price-currency text-[10px] sm:text-xs font-medium text-ink-muted">USD</span>
           </span>
         )}
       </div>
 
-      <div class="flex items-center gap-1 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 w-full lg:w-auto">
         {es_encargo ? (
           <a
             href="/encargos"
-            class="inline-flex items-center justify-center bg-porcelain-soft hover:bg-sapphire hover:text-white text-sapphire font-bold text-[10px] sm:text-xs uppercase tracking-wider py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-lg sm:rounded-xl border border-porcelain-border transition"
+            class="w-full lg:w-auto inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] bg-porcelain-soft hover:bg-sapphire hover:text-white text-sapphire font-bold text-[11px] sm:text-xs uppercase tracking-wider py-2 px-3 rounded-lg sm:rounded-xl border border-porcelain-border transition-colors"
           >
             Cotizar
           </a>
@@ -108,27 +108,26 @@ const imgSizes = isNatural
               type="button"
               aria-label={`Añadir ${tittle} al carrito`}
               title="Añadir al carrito"
-              class="btn-add-cart h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg sm:rounded-xl border border-porcelain-border bg-porcelain-soft hover:border-gold hover:bg-cobalt-soft text-sapphire transition cursor-pointer"
+              class="btn-add-cart min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-lg sm:rounded-xl border border-porcelain-border bg-porcelain-soft hover:border-gold hover:bg-cobalt-soft text-sapphire transition-colors cursor-pointer"
               data-id={productId}
               data-title={tittle}
               data-price={price}
               data-img={optPrimary.smallUrl}
               data-cat={subcategoria || ""}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
             </button>
             <button
               type="button"
-              class="btn-quick-buy inline-flex items-center justify-center bg-cobalt hover:bg-sapphire-deep text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider h-8 px-2.5 sm:h-9 sm:px-3.5 rounded-lg sm:rounded-xl shadow-sm transition cursor-pointer"
+              class="btn-quick-buy flex-1 lg:flex-initial inline-flex items-center justify-center bg-cobalt hover:bg-sapphire-deep text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider min-h-[44px] sm:min-h-[40px] px-3 sm:px-3.5 rounded-lg sm:rounded-xl shadow-sm transition-colors cursor-pointer"
               data-id={productId}
               data-title={tittle}
               data-price={price}
               data-img={optPrimary.smallUrl}
             >
-              <span class="sm:hidden">Pedir</span>
-              <span class="hidden sm:inline">Hazla Tuya</span>
+              Reservar
             </button>
           </>
         )}

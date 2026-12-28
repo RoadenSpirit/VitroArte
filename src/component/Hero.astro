@@ -31,7 +31,10 @@ const heroImg = getOptImage("/assets/legacy/carousel/Vitral_arreglado/IMG5.jpg")
 
       <!-- SECCIÓN EN AZUL CENTRADA SOBRE EL ARCO GIGANTE -->
       <div class="absolute inset-0 flex items-center justify-center p-3 sm:p-6">
-        <div class="w-full max-w-2xl rounded-2xl sm:rounded-3xl bg-sapphire-radial/90 backdrop-blur-md border border-gold/50 px-4 py-5 sm:px-10 sm:py-8 text-center shadow-2xl space-y-3 sm:space-y-4">
+        <div
+          class="w-full max-w-2xl rounded-2xl sm:rounded-3xl backdrop-blur-md border border-gold/50 px-4 py-5 sm:px-10 sm:py-8 text-center shadow-xl space-y-3 sm:space-y-4"
+          style="background: radial-gradient(circle at 50% 35%, rgba(29,62,120,0.92) 0%, rgba(15,35,66,0.96) 100%);"
+        >
           <div class="inline-flex items-center justify-center gap-2 sm:gap-3">
             <span class="h-[1.5px] w-4 sm:w-6 bg-bronze-metallic inline-block"></span>
             <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-gold-champagne">
@@ -54,14 +57,14 @@ const heroImg = getOptImage("/assets/legacy/carousel/Vitral_arreglado/IMG5.jpg")
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3.5 pt-1">
             <a
               href="/catalogo"
-              class="btn-bronze-metallic inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-widest px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl"
+              class="btn-bronze-metallic inline-flex items-center justify-center gap-2 min-h-[44px] font-bold text-xs uppercase tracking-widest px-6 py-3 sm:px-7 sm:py-3.5 rounded-xl"
             >
               <span>Ver Piezas Disponibles</span>
               <span>&rarr;</span>
             </a>
             <a
               href="/encargos"
-              class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 sm:py-3.5 rounded-xl border border-gold/45 transition"
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 sm:py-3.5 rounded-xl border border-gold/45 transition-colors"
             >
               <span>Encargar a Medida</span>
             </a>

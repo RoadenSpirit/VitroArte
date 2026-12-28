@@ -73,3 +73,19 @@
 - [ ] **10.2. Estilo de Imágenes y Curaduría Real de Productos (`catalogo.astro`, `Card.astro`, `productos.json`)** — *Pinterest Masonry real con altura natural (`0%` recorte) y fotos de mala calidad/vitrales reemplazadas; pendiente aprobación visual*
 - [x] **10.3. Optimización Extrema de Rendimiento (< 500 Kbps — Mercado Cubano):** Conversión de todas las imágenes activas a WebP responsive (`400w`/`760w`/`1440w`) en `public/assets/opt/` (-90% a -98% de peso), eliminación de descarga fantasma de `img_dos` en `Card.astro` (carga solo en hover de escritorio, 0 bytes extra en móvil), carga bajo demanda de vista secundaria en `/producto/[id]`, atributos `width`/`height` + `decoding="async"` + `preloadImage` en LCP, Google Fonts reducido y no bloqueante, y `vercel.json` con `Cache-Control: immutable`.
 - [x] **11. Backend FastAPI + Doble Notificación WhatsApp (`baileys-sales-api`):** Desplegado en producción (`vitralina-api.service` + Caddy HTTPS + `BackgroundTasks` 180s + entrega WhatsApp confirmada en `+53 59253999`).
+- [x] **12. Panel de Administración Completo (`/admin`) + Telemetría + Analíticas:**
+  - [x] **Autenticación dual y Roles (`owner`, `admin`, `operador`):** Login con usuario/contraseña (PBKDF2-HMAC-SHA256 + sesiones Bearer 24h) y soporte retroactivo `x-admin-key`.
+  - [x] **Gestión de Órdenes (`#VL-XXXX`) y Encargos (`#ENC-XXXX`):** Filtros, búsqueda, cambio de estado inline, notas internas del taller, reenvío manual de WhatsApp, exportación CSV y eliminación con auditoría.
+  - [x] **CRUD Completo de Productos:** Crear, editar, alternar `Disponible / Vendido`, destacar y eliminar piezas sincronizadas con SQLite WAL (`productos` y `productos_estado`).
+  - [x] **Estadísticas de Venta, Tendencias y Telemetría Real:** KPIs en USD/CUP, gráficos SVG nativos ligeros (`< 500 Kbps`), embudo de conversión (`page_view` → `product_view` → `add_to_cart` → `ticket_created`), ranking de tendencia de productos y log de auditoría administrativa.
+  - [x] **Gestión de Usuarios Admin, Directorio de Clientes y Configuración:** CRUD completo de equipo administrativo (con protección del último `owner`), historial consolidado de clientes y ajuste en vivo de `tasa_cup`, horario y banner.
+  - [x] **Pruebas Integrales:** 16/16 `pytest` en verde, `astro check && astro build` con 0 errores y E2E Playwright (Desktop + Mobile, 0 errores de consola, 0 overflow horizontal).
+- [x] **13. Upload de Imágenes con Optimización Automática a WebP y Aspect Ratio (`/admin`):**
+  - [x] `POST /api/admin/upload-image` + `/uploads/*.webp` (`Cache-Control: immutable`) usando Pillow (`exif_transpose`, recorte `auto` Masonry `0.68..1.45` o `4:5`/`1:1`/`4:3`, `max 1200px`, WebP `q=80`), drag & drop en modal de productos y preview + badge de ahorro KB. **17/17 `pytest`** y probado en producción (`28 ms`).
+- [x] **14. Auditorías Multi-Resolución UI/UX y QA Lógica E2E Real (`+53 59253999`):**
+  - [x] [REPORTE_UIUX_STOREFRONT.md](./REPORTE_UIUX_STOREFRONT.md) (6 resoluciones, calificación `7.9/10`, hallazgos priorizados).
+  - [x] [REPORTE_UIUX_ADMIN.md](./REPORTE_UIUX_ADMIN.md) (6 resoluciones, calificación `7.4/10`, hallazgos priorizados).
+  - [x] [REPORTE_LOGICA_E2E_VITRALIA.md](./REPORTE_LOGICA_E2E_VITRALIA.md) (`35/35` endpoints PASS, `17/17` enlaces 200 OK, 3 pruebas reales `#VL-9397`, `#VL-4810`, `#ENC-7301` con `59253999` entregadas al 100% vía WhatsApp).
+- [x] **15. Corrección Integral UI/UX (33/33 ítems) + Re-Validación Multi-Resolución:**
+  - [x] Plan maestro [PLAN_CORRECCIONES_VITRALIA.md](./PLAN_CORRECCIONES_VITRALIA.md) ejecutado al 100% (14 ítems Storefront + 19 ítems Admin + 6 micro-fixes de pulido final).
+  - [x] Re-validación estricta en 6 resoluciones: [REPORTE_REVALIDACION_STOREFRONT.md](./REPORTE_REVALIDACION_STOREFRONT.md) y [REPORTE_REVALIDACION_ADMIN.md](./REPORTE_REVALIDACION_ADMIN.md).

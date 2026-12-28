@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     seller_phone: str = "5359253999"
     admin_api_key: str = "vitralina-admin-dev"
+    allow_quick_admin_login: bool = True
     cors_origins: str = "https://vitro-arte.vercel.app,http://localhost:4321,http://127.0.0.1:4321"
 
     @property

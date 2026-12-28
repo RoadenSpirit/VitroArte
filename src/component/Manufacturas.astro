@@ -27,19 +27,19 @@ const productosDestacados = productos.filter((p) => p.destacado).slice(0, 4);
     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 reveal-on-scroll">
       <a
         href="/catalogo?cat=L%C3%A1mparas"
-        class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl border border-porcelain-border bg-white hover:border-gold text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sapphire transition"
+        class="min-h-[44px] sm:min-h-[38px] inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl border border-porcelain-border bg-white hover:border-gold text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sapphire transition"
       >
         Lámparas
       </a>
       <a
         href="/catalogo?cat=Cristaler%C3%ADa"
-        class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl border border-porcelain-border bg-white hover:border-gold text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sapphire transition"
+        class="min-h-[44px] sm:min-h-[38px] inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl border border-porcelain-border bg-white hover:border-gold text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sapphire transition"
       >
         Cristalería
       </a>
       <a
         href="/catalogo"
-        class="btn-bronze-metallic px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1"
+        class="btn-bronze-metallic min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1"
       >
         <span>Ver Catálogo</span>
         <span>&rarr;</span>
@@ -47,8 +47,8 @@ const productosDestacados = productos.filter((p) => p.destacado).slice(0, 4);
     </div>
   </div>
 
-  <!-- Grid 2x2 en móvil (aspect-square) y 4 columnas en PC (aspect-[4/5]) para caber en 1 viewport -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-6">
+  <!-- Grid 2x2 en móvil, 4 columnas desde Tablet (md) y PC para caber en 1 viewport -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-6">
     {productosDestacados.map((prod) => (
       <Card
         img={prod.imagen}
@@ -57,7 +57,7 @@ const productosDestacados = productos.filter((p) => p.destacado).slice(0, 4);
         subcategoria={prod.subcategoria}
         price={prod.precio_usd}
         productId={prod.id}
-        aspectRatio="aspect-square sm:aspect-[4/5]"
+        aspectRatio="aspect-square md:aspect-[4/4.3] lg:aspect-[4/5]"
       />
     ))}
   </div>

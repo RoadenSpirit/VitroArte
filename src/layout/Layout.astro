@@ -49,8 +49,14 @@ const { preloadImage } = Astro.props;
 		<title>Vitralia | Iluminación de Autor, Cristalería y Vitrales</title>
 	</head>
     <body class="bg-porcelain text-ink font-sans min-h-screen flex flex-col justify-between selection:bg-gold selection:text-sapphire antialiased overflow-x-hidden">
+        <a
+          href="#main-content"
+          class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-sapphire focus:text-white focus:px-4 focus:py-2.5 focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
+        >
+          Saltar al contenido principal
+        </a>
         <Nav />
-        <main class="flex-grow">
+        <main id="main-content" class="flex-grow">
           <slot/>
         </main>
         <CartDrawer />
@@ -59,35 +65,56 @@ const { preloadImage } = Astro.props;
 
         <script>
           import { refreshDomPrices, syncConfigFromApi } from "../utils/cartStore";
+          import { initPageTelemetry } from "../utils/telemetry";
 
           function initApp() {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const elements = document.querySelectorAll('.reveal-on-scroll');
+            const elements = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+
+            const markVisible = (el: Element) => {
+              el.classList.add('revealed', 'is-visible');
+            };
 
             if (prefersReduced || !('IntersectionObserver' in window)) {
-              elements.forEach(el => el.classList.add('revealed'));
+              elements.forEach(markVisible);
             } else {
               const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                   if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
+                    markVisible(entry.target);
                     obs.unobserve(entry.target);
                   }
                 });
-              }, { root: null, rootMargin: '0px 0px -30px 0px', threshold: 0.08 });
+              }, { root: null, rootMargin: '0px 0px 80px 0px', threshold: 0.01 });
+
+              const sweepVisible = () => {
+                const limit = window.innerHeight + 80;
+                elements.forEach(el => {
+                  if (el.classList.contains('is-visible')) return;
+                  if (el.getBoundingClientRect().top < limit) {
+                    markVisible(el);
+                    observer.unobserve(el);
+                  }
+                });
+              };
 
               elements.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight) {
-                  el.classList.add('revealed');
+                if (el.getBoundingClientRect().top < window.innerHeight + 80) {
+                  markVisible(el);
                 } else {
                   observer.observe(el);
                 }
               });
+
+              window.addEventListener('scroll', sweepVisible, { passive: true });
+              window.addEventListener('hashchange', sweepVisible);
+              window.setTimeout(sweepVisible, 350);
+              window.setTimeout(sweepVisible, 1000);
             }
 
             refreshDomPrices();
             syncConfigFromApi();
+            initPageTelemetry();
           }
 
           if (document.readyState === 'loading') {
@@ -147,7 +174,8 @@ h1, h2 {
   transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal-on-scroll.revealed {
+.reveal-on-scroll.revealed,
+.reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
 }

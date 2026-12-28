@@ -1,4 +1,6 @@
 // cartStore.js - Manejo del carrito, multimoneda (USD / CUP) y sincronización con API
+import { trackEvent } from './telemetry';
+
 const CART_KEY = 'vitralia_cart';
 const CURRENCY_KEY = 'vitralia_currency';
 
@@ -21,6 +23,7 @@ export function setSelectedCurrency(currency) {
   if (typeof window !== 'undefined') {
     localStorage.setItem(CURRENCY_KEY, valid);
     window.dispatchEvent(new CustomEvent('currency-changed', { detail: valid }));
+    trackEvent('currency_switch', { metadata: { currency: valid } });
   }
 }
 
@@ -126,6 +129,14 @@ export function addToCart(product, quantity = 1) {
     });
   }
   saveCart(cart);
+  trackEvent('add_to_cart', {
+    producto_id: Number(product.id) || null,
+    metadata: {
+      nombre: product.nombre || '',
+      cantidad: quantity,
+      precio_usd: Number(product.precio_usd || 0),
+    },
+  });
 }
 
 export function removeFromCart(id) {
